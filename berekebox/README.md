@@ -12,7 +12,7 @@ To use the database, copy `.env.example` to `.env.local` and fill in the project
 
 ## Database
 `supabase/migrations` holds the schema, access functions and scheduled jobs; `demo.sql` adds invented venues.
-`supabase/test.sql` and `test2.sql` test them on a local Postgres that has the `anon` and `authenticated` roles (order: 0001, test, 0003, 0004, test2).
+`supabase/test.sql` and `test2.sql` test them on a local Postgres that has the `anon` and `authenticated` roles (order: 0001, test, 0003, 0004, 0005, test2, test3).
 Going live is a button at the bottom of the admin page: it deletes demo venues and test orders, once.
 
 An admin link is `/ru/admin#<secret>`; only the hash is stored. To issue one, generate a long random secret and run:
@@ -21,6 +21,9 @@ An admin link is `/ru/admin#<secret>`; only the hash is stored. To issue one, ge
 ## Telegram alerts (optional)
 1. Create a bot with BotFather. Save its token in Supabase Vault as `telegram_bot_token`, and its username in `private.settings` as `telegram_bot`.
 2. Set `TELEGRAM_WEBHOOK_SECRET` on Vercel, and call Telegram's `setWebhook` with `https://<domain>/api/telegram` and the same `secret_token`.
+
+## Payment by QR transfer
+In the admin page upload a screenshot of your bank's QR code, enter the recipient name, choose "My QR" and save. Buyers transfer to that code and press "I've paid"; each transfer waits under "Transfers to check" until the admin confirms it against the bank account. An unconfirmed transfer never gives out a box. To hear about transfers at once, connect the Telegram bot and press the button in the same section.
 
 ## Online payment (Finik)
 1. In the admin page press "Create Finik keys". Upload `finik_public.pem` in Finik's account, section Keys, client type Web.

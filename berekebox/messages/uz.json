@@ -151,7 +151,23 @@
     "noDeliveryRefund": "Kuryer sizni uyda topmasa, boks joyga qaytadi, pul qaytarilmasligi mumkin.",
     "goPay": "{sum} toʻlash",
     "finikText": "Toʻlov Finik himoyalangan sahifasida bankingiz ilovasi orqali oʻtadi.",
-    "waiting": "Toʻladingizmi? Tasdiq bir necha soniyada keladi, sahifa oʻzi yangilanadi."
+    "waiting": "Toʻladingizmi? Tasdiq bir necha soniyada keladi, sahifa oʻzi yangilanadi.",
+    "qrHint": "Bank ilovasidan QR orqali oʻtkazma",
+    "qrTo": "Oluvchi: {name}",
+    "qrAlt": "Toʻlov uchun QR kod",
+    "qrOpen": "Bank ilovasida ochish",
+    "qrSave": "QR saqlash",
+    "qrSteps": "Aynan {sum} oʻtkazing. Bank ochilmasa, QR kodni saqlab, bank skaneriga galereyadan yuklang.",
+    "payer": "Bankdagi joʻnatuvchi ismi",
+    "payerHint": "Shu ism orqali oʻtkazmangizni topamiz",
+    "iPaid": "Toʻladim",
+    "checking": "Oʻtkazmani tekshiryapmiz",
+    "checkingText": "{sum} kelganda, shu yerda olish kodi chiqadi. Boks siz uchun olib qoʻyilgan.",
+    "rejected": "Oʻtkazma topilmadi",
+    "rejectedText": "Bron bekor qilindi. Pul yechilgan boʻlsa, bank cheki bilan bizga yozing.",
+    "lateChecking": "Oʻtkazmani tekshiryapmiz. Pul kelgan boʻlsa, qaytaramiz.",
+    "late": "Toʻlab qoʻydingizmi?",
+    "lateText": "Bron vaqti tugadi. Pul oʻtkazgan boʻlsangiz, xabar bering, qaytaramiz."
   },
   "order": {
     "title": "Bokslarim",
@@ -315,7 +331,11 @@
     "save": "Saqlash",
     "saved": "Saqlandi",
     "due": "Toʻlanadigan komissiya: {sum}",
-    "dueText": "Xaridorlar sizda toʻlagan bokslar uchun. Qayerga oʻtkazishni yozamiz."
+    "dueText": "Xaridorlar sizda toʻlagan bokslar uchun. Qayerga oʻtkazishni yozamiz.",
+    "balance": "Balansingiz",
+    "b_ready": "Oʻtkazma kutilmoqda",
+    "b_today": "Berildi, kechasi hisoblaymiz",
+    "b_coming": "Toʻlangan, hali olib ketilmagan"
   },
   "admin": {
     "title": "Admin",
@@ -384,7 +404,22 @@
     "goPay": "Ishga tushgandan keyin toʻlov: {mode}",
     "goNeed": "Avval yordam telefoni va YaTT nomini saqlang.",
     "keys": "Finik uchun kalit yaratish",
-    "keysText": "Ikkita fayl yuklanadi. finik_public.pem ni Finik kabinetiga yuklang. finik_private.pem matnini Vercel sozlamalariga qoʻying va hech kimga yubormang."
+    "keysText": "Ikkita fayl yuklanadi. finik_public.pem ni Finik kabinetiga yuklang. finik_private.pem matnini Vercel sozlamalariga qoʻying va hech kimga yubormang.",
+    "checks": "Oʻtkazmalarni tekshirish",
+    "checksNone": "Yangi oʻtkazma yoʻq",
+    "checksText": "Summa va ismni xaridor cheki bilan emas, bank ilovasidagi tarix bilan solishtiring.",
+    "claimedAt": "{time} da xabar berildi",
+    "checkOk": "Pul keldi",
+    "checkNo": "Oʻtkazma yoʻq",
+    "telegram": "Oʻtkazmalarni Telegramda olish",
+    "sOwed": "Joylarga qarzingiz",
+    "p_qr": "Mening QR",
+    "qr": "Toʻlov uchun QR kodingiz",
+    "qrText": "Uni barcha xaridorlar koʻradi. Pul hisobingizga tushadi, har bir oʻtkazmani shu yerda tasdiqlaysiz.",
+    "qrFile": "Bank ilovasidan QR skrinshoti",
+    "qrName": "Bankdagi oluvchi ismi",
+    "qrNameHint": "Xaridor oʻtkazishdan oldin solishtiradi",
+    "qrBad": "Rasmdagi QR oʻqilmadi. Skrinshotni kod chetlaridan kesing."
   },
   "error": {
     "sold_out": "Boshqa birov ulgurdi. Bu boks tugadi.",

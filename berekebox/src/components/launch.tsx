@@ -7,6 +7,7 @@ import useSWR from "swr";
 import { api } from "@/lib/api";
 import { normalizePhone } from "@/lib/phone";
 import type { AdminState, ShopConfig } from "@/lib/types";
+import { qrPng, readQr } from "./qr-pay";
 import { Button, Chip, Field, Notice, Sheet, useErrorText } from "./ui";
 
 /** Everything the owner needs to go from the demo to real orders, without touching the database. */
@@ -21,7 +22,8 @@ export function Launch({ s, token, onDone }: { s: AdminState; token: string; onD
   const [ask, setAsk] = useState(false);
   const edit = (p: Partial<ShopConfig>) => { set({ ...c, ...p }); setSaved(false); };
   const canOnline = !!ready?.server && (s.live ? ready.finik === "prod" : !!ready.finik);
-  const startWith = s.config.payment === "online" && ready?.finik === "prod" ? "online" : "at_pickup";
+  const canQr = !!c.qr?.text && c.qr.name.trim().length > 1;
+  const startWith = s.config.payment === "qr" ? "qr" : s.config.payment === "online" && ready?.finik === "prod" ? "online" : "at_pickup";
   const phone = c.support ? normalizePhone(c.support) : "";
 
   async function run(key: string, fn: () => Promise<unknown>) {
@@ -54,14 +56,32 @@ export function Launch({ s, token, onDone }: { s: AdminState; token: string; onD
       <form className="mt-6 space-y-5" noValidate onSubmit={async (e) => {
         e.preventDefault();
         if (phone === null) return setError(t("error.bad_phone"));
-        if (await run("save", () => api.saveConfig(token, { ...c, support: phone }))) setSaved(true);
+        if (await run("save", async () => {
+          const q = c.qr && canQr ? { text: c.qr.text, name: c.qr.name.trim() } : null;
+          if (q && (q.text !== s.config.qr?.text || q.name !== s.config.qr.name)) await api.savePayQr(token, q);
+          await api.saveConfig(token, { ...c, support: phone });
+        })) setSaved(true);
       }}>
         <div><p className="mb-2 text-[15px] font-medium">{t("admin.payment")}</p><div className="flex flex-wrap gap-2">
-          {(["test", "at_pickup", "online"] as const).filter((m) => m !== "test" || !s.live).map((m) => <Chip key={m} type="button" on={c.payment === m} disabled={m === "online" && !canOnline} className="disabled:opacity-45" onClick={() => edit({ payment: m, delivery: m === "test" ? "test" : "off" })}>{t(`admin.p_${m}`)}</Chip>)}
+          {(["test", "at_pickup", "qr", "online"] as const).filter((m) => m !== "test" || !s.live).map((m) => <Chip key={m} type="button" on={c.payment === m} disabled={(m === "online" && !canOnline) || (m === "qr" && !canQr)} className="disabled:opacity-45" onClick={() => edit({ payment: m, delivery: m === "test" ? "test" : "off" })}>{t(`admin.p_${m}`)}</Chip>)}
         </div></div>
         {c.payment !== "at_pickup" && <div><p className="mb-2 text-[15px] font-medium">{t("pay.delivery")}</p><div className="flex flex-wrap gap-2">
           {(["off", c.payment === "test" ? "test" : "on"] as const).map((m) => <Chip key={m} type="button" on={c.delivery === m} disabled={m === "on" && !ready?.yandex} className="disabled:opacity-45" onClick={() => edit({ delivery: m })}>{t(`admin.d_${m}`)}</Chip>)}
         </div></div>}
+        <div className="space-y-4 rounded-2xl border border-line p-4">
+          <div><p className="font-bold">{t("admin.qr")}</p><p className="mt-1 text-[15px] text-pretty text-muted">{t("admin.qrText")}</p></div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {c.qr?.text && <img src={qrPng(c.qr.text)} alt={t("admin.qr")} className="w-40 rounded-xl" />}
+          <Field label={t("admin.qrFile")}><input type="file" accept="image/*" className="block w-full text-[15px] file:mr-3 file:min-h-11 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:font-semibold file:text-brand" onChange={async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            setError("");
+            const text = await readQr(file);
+            if (text) edit({ qr: { text, name: c.qr?.name ?? "" } });
+            else setError(t("admin.qrBad"));
+          }} /></Field>
+          {c.qr?.text && <Field label={t("admin.qrName")} hint={t("admin.qrNameHint")}><input className="field" maxLength={80} value={c.qr.name} onChange={(e) => edit({ qr: { text: c.qr!.text, name: e.target.value } })} /></Field>}
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t("admin.support")}><input className="field" type="tel" maxLength={24} placeholder="0555 123 456" value={c.support} onChange={(e) => edit({ support: e.target.value })} /></Field>
           <Field label={t("admin.operator")}><input className="field" maxLength={200} value={c.operator} onChange={(e) => edit({ operator: e.target.value })} /></Field>

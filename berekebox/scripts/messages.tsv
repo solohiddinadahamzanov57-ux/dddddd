@@ -376,3 +376,38 @@ error.too_far|Слишком далеко: возим до 15 км от заве
 error.quote_expired|Цена доставки устарела. Узнайте её ещё раз.|Жеткирүү баасы эскирди. Кайра билиңиз.|Yetkazish narxi eskirdi. Qaytadan biling.|The delivery price has expired. Get it again.
 error.changed|Сумма изменилась. Проверьте её ещё раз.|Сумма өзгөрдү. Кайра текшериңиз.|Summa oʻzgardi. Qayta tekshiring.|The amount has changed. Check it again.
 order.dIncl|Из них доставка: {sum}|Анын ичинде жеткирүү: {sum}|Shundan yetkazish: {sum}|Including delivery: {sum}
+pay.qrHint|Переводом по QR из приложения банка|Банктын колдонмосунан QR аркылуу которуу|Bank ilovasidan QR orqali oʻtkazma|QR transfer from your bank app
+pay.qrTo|Получатель: {name}|Алуучу: {name}|Oluvchi: {name}|Recipient: {name}
+pay.qrAlt|QR-код для оплаты|Төлөө үчүн QR код|Toʻlov uchun QR kod|Payment QR code
+pay.qrOpen|Открыть в приложении банка|Банктын колдонмосунда ачуу|Bank ilovasida ochish|Open in your bank app
+pay.qrSave|Сохранить QR|QR сактоо|QR saqlash|Save QR
+pay.qrSteps|Переведите ровно {sum}. Если банк не открылся, сохраните QR и загрузите его в сканер банка из галереи.|Так {sum} которуңуз. Банк ачылбаса, QR сактап, банктын сканерине галереядан жүктөңүз.|Aynan {sum} oʻtkazing. Bank ochilmasa, QR kodni saqlab, bank skaneriga galereyadan yuklang.|Transfer exactly {sum}. If the bank app doesn’t open, save the QR and load it from your gallery in the bank’s scanner.
+pay.payer|Имя отправителя в банке|Банктагы жөнөтүүчүнүн аты|Bankdagi joʻnatuvchi ismi|Sender name in the bank
+pay.payerHint|По нему мы найдём ваш перевод|Ушул ат менен котормоңузду табабыз|Shu ism orqali oʻtkazmangizni topamiz|We use it to find your transfer
+pay.iPaid|Я оплатил(а)|Мен төлөдүм|Toʻladim|I’ve paid
+pay.checking|Проверяем перевод|Котормону текшерип жатабыз|Oʻtkazmani tekshiryapmiz|Checking your transfer
+pay.checkingText|Когда {sum} придут, здесь появится код выдачи. Бокс уже отложен для вас.|{sum} келгенде, бул жерде алуу коду чыгат. Бокс сиз үчүн сакталып турат.|{sum} kelganda, shu yerda olish kodi chiqadi. Boks siz uchun olib qoʻyilgan.|Once {sum} arrives, your pickup code will appear here. Your box is being held.
+pay.rejected|Перевод не найден|Котормо табылган жок|Oʻtkazma topilmadi|Transfer not found
+pay.rejectedText|Бронь отменена. Если деньги списались, напишите нам и приложите чек из банка.|Брон жокко чыкты. Акча алынса, банктын чеги менен бизге жазыңыз.|Bron bekor qilindi. Pul yechilgan boʻlsa, bank cheki bilan bizga yozing.|The booking was cancelled. If money left your account, message us with the bank receipt.
+pay.lateChecking|Проверяем перевод. Если деньги пришли, мы их вернём.|Котормону текшерип жатабыз. Акча келсе, кайтарабыз.|Oʻtkazmani tekshiryapmiz. Pul kelgan boʻlsa, qaytaramiz.|Checking your transfer. If the money arrived, we’ll return it.
+pay.late|Успели оплатить?|Төлөп койдуңузбу?|Toʻlab qoʻydingizmi?|Already paid?
+pay.lateText|Время брони вышло. Если вы перевели деньги, сообщите, и мы их вернём.|Брон убактысы бүттү. Акча которсоңуз, билдириңиз, кайтарабыз.|Bron vaqti tugadi. Pul oʻtkazgan boʻlsangiz, xabar bering, qaytaramiz.|The hold ran out. If you sent the money, tell us and we’ll return it.
+desk.balance|Ваш баланс|Сиздин баланс|Balansingiz|Your balance
+desk.b_ready|Ждёт перевода|Которууну күтүүдө|Oʻtkazma kutilmoqda|Awaiting transfer
+desk.b_today|Выдано, посчитаем ночью|Берилди, түнүндө эсептейбиз|Berildi, kechasi hisoblaymiz|Handed over, counted tonight
+desk.b_coming|Оплачено, ещё не забрали|Төлөндү, али алына элек|Toʻlangan, hali olib ketilmagan|Paid, not collected yet
+admin.checks|Проверить переводы|Котормолорду текшерүү|Oʻtkazmalarni tekshirish|Transfers to check
+admin.checksNone|Новых переводов нет|Жаңы котормо жок|Yangi oʻtkazma yoʻq|No new transfers
+admin.checksText|Сверяйте сумму и имя с историей в приложении банка, а не с чеком покупателя.|Сумманы жана атты кардардын чеги менен эмес, банк колдонмосундагы тарых менен салыштырыңыз.|Summa va ismni xaridor cheki bilan emas, bank ilovasidagi tarix bilan solishtiring.|Compare the sum and name with your bank app’s history, not with the buyer’s receipt.
+admin.claimedAt|Сообщили в {time}|{time} билдиришти|{time} da xabar berildi|Reported at {time}
+admin.checkOk|Деньги пришли|Акча келди|Pul keldi|Money arrived
+admin.checkNo|Перевода нет|Котормо жок|Oʻtkazma yoʻq|No transfer
+admin.telegram|Получать переводы в Telegram|Котормолорду Telegram аркылуу алуу|Oʻtkazmalarni Telegramda olish|Get transfer alerts in Telegram
+admin.sOwed|Вы должны заведениям|Жайларга карызыңыз|Joylarga qarzingiz|You owe venues
+admin.p_qr|Мой QR|Менин QR|Mening QR|My QR
+admin.qr|Ваш QR для оплаты|Төлөө үчүн сиздин QR|Toʻlov uchun QR kodingiz|Your payment QR
+admin.qrText|Его увидят все покупатели. Деньги приходят на ваш счёт, а вы подтверждаете каждый перевод здесь.|Аны бардык кардарлар көрөт. Акча сиздин эсепке түшөт, ар бир котормону ушул жерде ырастайсыз.|Uni barcha xaridorlar koʻradi. Pul hisobingizga tushadi, har bir oʻtkazmani shu yerda tasdiqlaysiz.|Every buyer will see it. Money goes to your account and you confirm each transfer here.
+admin.qrFile|Скриншот QR из приложения банка|Банк колдонмосунан QR скриншоту|Bank ilovasidan QR skrinshoti|Screenshot of the QR from your bank app
+admin.qrName|Имя получателя в банке|Банктагы алуучунун аты|Bankdagi oluvchi ismi|Recipient name in the bank
+admin.qrNameHint|Покупатель сверит его перед переводом|Кардар которуудан мурун текшерет|Xaridor oʻtkazishdan oldin solishtiradi|The buyer checks it before sending
+admin.qrBad|QR на картинке не читается. Обрежьте скриншот по краям кода.|Сүрөттөгү QR окулбайт. Скриншотту коддун чети менен кесиңиз.|Rasmdagi QR oʻqilmadi. Skrinshotni kod chetlaridan kesing.|Can’t read a QR in this picture. Crop the screenshot around the code.

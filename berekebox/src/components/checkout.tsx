@@ -12,6 +12,7 @@ import { deliversIn, deliveryOpen } from "@/lib/delivery";
 import { normalizePhone } from "@/lib/phone";
 import { hhmm, isOpen, windowText } from "@/lib/time";
 import { ApiError, type Box, type Order } from "@/lib/types";
+import { QrPay } from "./qr-pay";
 import { Button, Field, Notice, Sheet, Stepper, useErrorText, useSom } from "./ui";
 
 const LeafletMap = dynamic(() => import("./map"), { ssr: false });
@@ -94,7 +95,7 @@ function Form({ box }: { box: Box }) {
         <p className="mb-1.5 text-[15px] font-medium">{t("pay.method")}</p>
         <div className="flex items-center gap-3 rounded-2xl border-[1.5px] border-brand bg-brand-soft p-4">
           {online ? <Smartphone className="size-6 text-brand" /> : <Banknote className="size-6 text-brand" />}
-          <div><p className="font-semibold">{t(online ? "pay.online" : "pay.atPickup")}</p><p className="text-sm text-muted">{t(online ? "pay.onlineHint" : "pay.atPickupHint")}</p></div>
+          <div><p className="font-semibold">{t(online ? "pay.online" : "pay.atPickup")}</p><p className="text-sm text-muted">{t(config?.payment === "qr" ? "pay.qrHint" : online ? "pay.onlineHint" : "pay.atPickupHint")}</p></div>
         </div>
       </div>
       {delivery && quote && (
@@ -161,6 +162,7 @@ function DeliveryFields({ box, test, quote, onQuote, missing }: { box: Box; test
 export function Pay({ order }: { order: Order }) {
   const { data: config } = useSWR("config", api.config);
   if (!config) return <div className="pulse h-48 rounded-3xl bg-sunken" />;
+  if (config.payment === "qr" || order.claim) return <QrPay order={order} config={config} />;
   return config.payment === "online" ? <OnlinePay order={order} /> : <TestPay order={order} />;
 }
 

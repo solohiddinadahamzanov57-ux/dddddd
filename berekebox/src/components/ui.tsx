@@ -146,7 +146,7 @@ export function useSom() {
   return (n: number) => `${n.toLocaleString("ru-RU")} ${t("som")}`;
 }
 
-const known = ["sold_out", "limit", "too_many", "closed", "too_late", "bad_code", "bad_input", "bad_phone", "bad_window", "no_last", "expired"];
+const known = ["sold_out", "limit", "too_many", "closed", "too_late", "bad_code", "bad_input", "bad_phone", "bad_window", "no_last", "expired", "no_delivery", "too_far", "quote_expired", "changed"];
 export function useErrorText() {
   const t = useTranslations("error");
   return (e: unknown) => t(e instanceof ApiError && known.includes(e.code) ? e.code : "unknown");

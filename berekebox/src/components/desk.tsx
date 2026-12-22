@@ -245,8 +245,16 @@ function Money({ s, token, refresh }: P) {
   const [link, setLink] = useState("");
   const [to, setTo] = useState(s.payoutTo ?? "");
   const w = s.week;
+  const b = s.balance;
   return (
     <div className="pt-5">
+      {b && (
+        <section className="mb-6 rounded-3xl bg-brand p-5 text-on-brand">
+          <h2 className="font-medium">{t("balance")}</h2>
+          <p className="mt-1 text-4xl font-extrabold">{som(b.ready + b.today)}</p>
+          <dl className="mt-4 space-y-1.5 text-[15px]">{(["ready", "today", "coming"] as const).filter((k) => b[k] > 0).map((k) => <div key={k} className="flex justify-between gap-3"><dt>{t(`b_${k}`)}</dt><dd className="shrink-0 font-bold">{som(b[k])}</dd></div>)}</dl>
+        </section>
+      )}
       {w && (
         <section className="mb-5">
           <h2 className="mb-3 text-lg font-bold">{t("week")}</h2>

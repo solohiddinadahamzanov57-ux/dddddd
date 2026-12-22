@@ -1,5 +1,5 @@
 -- Payment, delivery and launch. Runs after test.sql and every migration, on the same scratch database:
--- psql -v ON_ERROR_STOP=1 -f 0001 -f test.sql -f 0003 -f 0004 -f test2.sql
+-- psql -v ON_ERROR_STOP=1 -f 0001 -f test.sql -f 0003 -f 0004 -f 0005 -f test2.sql
 select private.put_setting('server_hash', encode(private.hash('srv'), 'hex'));
 delete from public.orders;
 update public.venues set promo_until = null;

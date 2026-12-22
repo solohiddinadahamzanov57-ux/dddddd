@@ -160,6 +160,47 @@ await p.getByText("Запуск", { exact: true }).scrollIntoViewIfNeeded();
 await shot(p, "45-launch", true);
 }
 
+// Transfer to the platform's own QR code, checked by the admin. Demo data lives in one browser context.
+async function transfer() {
+  const p = await open();
+  const png = Buffer.from(await (await import("qr")).default("https://bank.example/qr/#0002010102", "gif", { scale: 8 }));
+  await p.goto(`${BASE}/ru/admin`);
+  await p.evaluate(() => { localStorage.setItem("bb:welcomed", "1"); localStorage.setItem("bb:city", "osh"); });
+  await p.getByLabel("Скриншот QR из приложения банка").setInputFiles({ name: "qr.gif", mimeType: "image/gif", buffer: png });
+  await p.getByLabel("Имя получателя в банке").fill("Тест Т.");
+  await p.getByRole("button", { name: "Мой QR" }).click();
+  await p.getByRole("button", { name: "Сохранить", exact: true }).click();
+  await p.getByRole("button", { name: "Сохранено" }).waitFor();
+  await shot(p, "50-launch-qr", true);
+  for (const ok of [true, false]) {
+    await p.goto(`${BASE}/ru/box/b1`);
+    await p.getByRole("button", { name: /Забронировать/ }).click();
+    await p.getByLabel("Ваше имя").fill("Айгерим");
+    await p.getByLabel("Телефон").fill("0555 123 45" + (ok ? 6 : 7));
+    await p.getByRole("button", { name: /Оплатить/ }).click();
+    await p.getByText("Получатель: Тест Т.").waitFor();
+    assert.equal(await p.getByRole("link", { name: "Открыть в приложении банка" }).getAttribute("href"), "https://bank.example/qr/#0002010102");
+    if (ok) await shot(p, "51-qr-pay");
+    await p.getByLabel("Имя отправителя в банке").fill("Айгерим К.");
+    await p.getByRole("button", { name: "Я оплатил(а)" }).click();
+    await p.waitForURL(/orders/);
+    await p.getByText("Проверяем перевод", { exact: true }).waitFor();
+    if (ok) await shot(p, "52-qr-checking");
+    const ticket = p.url();
+    await p.goto(`${BASE}/ru/admin`);
+    await p.getByText(/Айгерим К\./).waitFor();
+    if (ok) await shot(p, "53-qr-admin");
+    await p.getByRole("button", { name: ok ? "Деньги пришли" : "Перевода нет" }).click();
+    await p.getByText("Новых переводов нет").waitFor();
+    await p.goto(ticket);
+    await p.getByText(ok ? "Назовите код на кассе" : "Перевод не найден").waitFor();
+  }
+  await p.goto(`${BASE}/ru/partner/app`);
+  await p.getByRole("tab", { name: "Выплаты" }).click();
+  await p.getByText("Ваш баланс").waitFor();
+  await shot(p, "54-balance");
+}
+
 async function language(l) {
   const p = await open();
   await p.goto(`${BASE}/${l}`);
@@ -181,7 +222,7 @@ await d.getByText("All boxes").waitFor();
 await shot(d, "30-desktop-dark");
 }
 
-await Promise.all([buyer(), venueAndAdmin(), delivery(), language("ky"), language("uz"), language("en"), desktop()]);
+await Promise.all([buyer(), venueAndAdmin(), delivery(), transfer(), language("ky"), language("uz"), language("en"), desktop()]);
 await browser.close();
 assert.deepEqual([...new Set(errors)], []);
 console.log("flow ok");

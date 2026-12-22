@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import useSWR from "swr";
 import { api } from "@/lib/api";
 import { takeTokenFromHash, useDevice } from "@/lib/device";
-import { dayMonth, windowText } from "@/lib/time";
+import { dayMonth, hhmm, windowText } from "@/lib/time";
 import type { AdminVenue } from "@/lib/types";
 import { Wordmark } from "./art";
 import { Launch } from "./launch";
@@ -43,16 +43,26 @@ export function Admin() {
   const act = (key: string, label: string, fn: () => Promise<unknown>, variant: "soft" | "ghost" | "danger" | "primary" = "ghost") => <Button key={key} variant={variant} className={small} busy={busy === key} onClick={() => run(key, fn)}>{label}</Button>;
   const pending = s.venues.filter((v) => v.status === "pending");
   const stats: [string, string][] = [
-    [t("admin.sFee"), som(s.stats.commission)], [t("admin.sRevenue"), som(s.stats.revenue)], [t("admin.sPicked"), String(s.stats.pickedUp)], [t("admin.sListed"), String(s.stats.listed)], [t("admin.sNoShow"), String(s.stats.noShow)], [t("admin.sKept"), som(s.stats.kept)], [t("admin.sActive"), String(s.stats.activeVenues)], [t("admin.sRating"), s.stats.avgRating?.toFixed(1) ?? "–"],
+    [t("admin.sFee"), som(s.stats.commission)], [t("admin.sOwed"), som(s.owed)], [t("admin.sRevenue"), som(s.stats.revenue)], [t("admin.sPicked"), String(s.stats.pickedUp)], [t("admin.sListed"), String(s.stats.listed)], [t("admin.sNoShow"), String(s.stats.noShow)], [t("admin.sKept"), som(s.stats.kept)], [t("admin.sActive"), String(s.stats.activeVenues)], [t("admin.sRating"), s.stats.avgRating?.toFixed(1) ?? "–"],
   ];
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-16 md:px-6">
       <header className="flex items-center justify-between py-4"><Wordmark /><h1 className="font-semibold text-muted">{t("admin.title")}</h1></header>
       {error && <Notice>{error}</Notice>}
-      <h2 className="mt-3 mb-3 text-lg font-bold">{t("admin.week")}</h2>
+      {(s.config.payment === "qr" || s.checks.length > 0) && <div className="mt-3 rounded-3xl bg-surface p-5">
+        <Group title={t("admin.checks")} n={s.checks.length} empty={t("admin.checksNone")}>
+          {s.checks.map((o) => <Row key={o.id} title={`${som(o.amount + (o.delivery?.fee ?? 0))} · ${o.payer}`} sub={`${t("admin.claimedAt", { time: hhmm(o.claimedAt) })} · ${o.box.venue.name} · ${windowText(o.box)}`} sub2={<a className="underline" href={`tel:${o.phone}`}>{o.name}, {o.phone}</a>}>
+            {act(`ok${o.id}`, t("admin.checkOk"), () => api.checkPayment(token, o.id, true), "primary")}
+            {act(`no${o.id}`, t("admin.checkNo"), () => api.checkPayment(token, o.id, false), "danger")}
+          </Row>)}
+        </Group>
+        <p className="text-[15px] text-pretty text-muted">{t("admin.checksText")}</p>
+        {s.telegramCode && <a href={s.telegramCode} target="_blank" rel="noopener" className={btn("soft", "mt-3")}>{t("admin.telegram")}</a>}
+      </div>}
+      <h2 className="mt-6 mb-3 text-lg font-bold">{t("admin.week")}</h2>
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line sm:grid-cols-4">
-        {stats.map(([k, v], i) => <div key={k} className={`bg-surface p-4 ${i === 0 ? "sm:col-span-2 max-sm:col-span-2" : ""}`}><dt className="text-sm text-muted">{k}</dt><dd className={`mt-1 font-extrabold ${i === 0 ? "text-4xl text-brand" : "text-2xl"}`}>{v}</dd></div>)}
+        {stats.map(([k, v], i) => <div key={k} className={`bg-surface p-4 ${i === 0 ? "col-span-2 sm:col-span-4" : ""}`}><dt className="text-sm text-muted">{k}</dt><dd className={`mt-1 font-extrabold ${i === 0 ? "text-4xl text-brand" : "text-2xl"}`}>{v}</dd></div>)}
       </dl>
       <div className="mt-8 grid gap-x-8 gap-y-8 lg:grid-cols-2">
         <Group title={t("admin.attention")} n={s.attention.length} empty={t("admin.nothing")}>

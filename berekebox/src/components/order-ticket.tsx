@@ -11,6 +11,7 @@ import { dayMonth, isOpen, isOver, windowText } from "@/lib/time";
 import type { Order } from "@/lib/types";
 import { Ornament } from "./art";
 import { Pay } from "./checkout";
+import { LateClaim } from "./qr-pay";
 import { useBoxName } from "./box-card";
 import { orderLabel, useOrders } from "./orders";
 import { btn, Button, Empty, Notice, PageHead, Sheet, useErrorText, useSom } from "./ui";
@@ -77,6 +78,7 @@ export function OrderTicket({ token: param }: { token: string }) {
           </div>
         </div>
       )}
+      <LateClaim order={o} />
       {live && !o.problemOpen && <p className="mt-3 flex items-center gap-2 px-2 text-[15px] font-medium text-muted">{o.seen && <Check className="size-5 shrink-0 text-brand" />}{t(o.seen ? "order.seen" : "order.unseen")}</p>}
       {o.problem !== null && <div className="mt-3"><Notice tone="brand">{t(o.problemOpen ? "order.problemOpen" : "order.problemDone")}</Notice></div>}
       {error && <div className="mt-4"><Notice>{error}</Notice></div>}

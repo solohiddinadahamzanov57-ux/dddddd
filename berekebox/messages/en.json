@@ -151,7 +151,23 @@
     "noDeliveryRefund": "If the courier can’t reach you, the box goes back to the venue and you may not get a refund.",
     "goPay": "Pay {sum}",
     "finikText": "You pay on Finik’s secure page with your bank’s app.",
-    "waiting": "Already paid? Confirmation takes a few seconds and this page updates by itself."
+    "waiting": "Already paid? Confirmation takes a few seconds and this page updates by itself.",
+    "qrHint": "QR transfer from your bank app",
+    "qrTo": "Recipient: {name}",
+    "qrAlt": "Payment QR code",
+    "qrOpen": "Open in your bank app",
+    "qrSave": "Save QR",
+    "qrSteps": "Transfer exactly {sum}. If the bank app doesn’t open, save the QR and load it from your gallery in the bank’s scanner.",
+    "payer": "Sender name in the bank",
+    "payerHint": "We use it to find your transfer",
+    "iPaid": "I’ve paid",
+    "checking": "Checking your transfer",
+    "checkingText": "Once {sum} arrives, your pickup code will appear here. Your box is being held.",
+    "rejected": "Transfer not found",
+    "rejectedText": "The booking was cancelled. If money left your account, message us with the bank receipt.",
+    "lateChecking": "Checking your transfer. If the money arrived, we’ll return it.",
+    "late": "Already paid?",
+    "lateText": "The hold ran out. If you sent the money, tell us and we’ll return it."
   },
   "order": {
     "title": "My boxes",
@@ -315,7 +331,11 @@
     "save": "Save",
     "saved": "Saved",
     "due": "Commission to pay: {sum}",
-    "dueText": "For boxes buyers paid for at your venue. We’ll tell you where to transfer it."
+    "dueText": "For boxes buyers paid for at your venue. We’ll tell you where to transfer it.",
+    "balance": "Your balance",
+    "b_ready": "Awaiting transfer",
+    "b_today": "Handed over, counted tonight",
+    "b_coming": "Paid, not collected yet"
   },
   "admin": {
     "title": "Admin",
@@ -384,7 +404,22 @@
     "goPay": "Payment after launch: {mode}",
     "goNeed": "Save the support phone and legal name first.",
     "keys": "Create Finik keys",
-    "keysText": "Two files will download. Upload finik_public.pem to your Finik account. Paste the contents of finik_private.pem into Vercel’s settings and send it to no one."
+    "keysText": "Two files will download. Upload finik_public.pem to your Finik account. Paste the contents of finik_private.pem into Vercel’s settings and send it to no one.",
+    "checks": "Transfers to check",
+    "checksNone": "No new transfers",
+    "checksText": "Compare the sum and name with your bank app’s history, not with the buyer’s receipt.",
+    "claimedAt": "Reported at {time}",
+    "checkOk": "Money arrived",
+    "checkNo": "No transfer",
+    "telegram": "Get transfer alerts in Telegram",
+    "sOwed": "You owe venues",
+    "p_qr": "My QR",
+    "qr": "Your payment QR",
+    "qrText": "Every buyer will see it. Money goes to your account and you confirm each transfer here.",
+    "qrFile": "Screenshot of the QR from your bank app",
+    "qrName": "Recipient name in the bank",
+    "qrNameHint": "The buyer checks it before sending",
+    "qrBad": "Can’t read a QR in this picture. Crop the screenshot around the code."
   },
   "error": {
     "sold_out": "Someone got there first. This box is gone.",
