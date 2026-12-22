@@ -50,6 +50,7 @@ await owner.getByRole("tab", { name: "Выплаты" }).click();
 await owner.getByRole("button", { name: "Создать ссылку" }).click();
 await owner.getByRole("button", { name: "Скопировать" }).waitFor();
 const cashierLink = (await owner.locator("dialog p").first().textContent()).trim();
+await owner.goto(`${BASE}/ru/terms`); // an open desk would mark bookings as seen
 step("owner publishes a product and makes a cashier link");
 
 const buyer = await phone("buyer");
@@ -88,6 +89,32 @@ await buyer.goto(`${BASE}/ru/orders`);
 await buyer.getByText("Вы сэкономили 40 сом").waitFor();
 step("cashier hands over, buyer rates");
 
+async function deliver() {
+const [eater, desk] = await Promise.all([phone("delivery"), phone("desk")]);
+await desk.goto(cashierLink);
+await eater.goto(boxUrl);
+await eater.getByRole("button", { name: /Забронировать/ }).click();
+await eater.getByRole("button", { name: "Доставка" }).click();
+await eater.getByLabel("Ваше имя").fill("Проверка");
+await eater.getByLabel("Телефон").fill("0999 000 001");
+await eater.getByLabel("Адрес доставки").fill("ул. Проверочная, 1");
+await eater.locator(".leaflet-container").click({ position: { x: 60, y: 60 } });
+await eater.getByRole("button", { name: "Узнать цену доставки" }).click();
+await eater.getByText(/Доставка: \d+ сом/).waitFor();
+await eater.getByRole("button", { name: /Оплатить/ }).click();
+await eater.getByRole("button", { name: "Имитировать оплату" }).click();
+await eater.getByRole("status").getByText("Заведение собирает бокс").waitFor();
+await desk.reload();
+assert.ok(!(await desk.locator("main").textContent()).includes("Проверочная"), "the venue sees the buyer's address");
+await desk.getByRole("button", { name: "Собрано, вызвать курьера" }).click();
+await desk.getByText("Ищем курьера").waitFor();
+await eater.reload();
+await eater.getByRole("status").getByText("Доставлено").waitFor({ timeout: 110_000 });
+step("delivery is quoted, called by the cashier and tracked to the door (simulated)");
+}
+const delivered = deliver();
+delivered.catch(() => {}); // awaited at the end
+
 await buyer.goto(boxUrl);
 await book();
 await buyer.getByRole("button", { name: "Мне не выдали бокс" }).click();
@@ -101,26 +128,9 @@ await buyer.reload();
 await buyer.getByText("Возврат оформляется").waitFor();
 step("complaint reaches admin and is refunded");
 
-await buyer.goto(boxUrl);
-await buyer.getByRole("button", { name: /Забронировать/ }).click();
-await buyer.getByRole("button", { name: "Доставка" }).click();
-await buyer.getByLabel("Адрес доставки").fill("ул. Проверочная, 1");
-await buyer.locator(".leaflet-container").click({ position: { x: 60, y: 60 } });
-await buyer.getByRole("button", { name: "Узнать цену доставки" }).click();
-await buyer.getByText(/Доставка: \d+ сом/).waitFor();
-await buyer.getByRole("button", { name: /Оплатить/ }).click();
-await buyer.getByRole("button", { name: "Имитировать оплату" }).click();
-await buyer.getByRole("status").getByText("Заведение собирает бокс").waitFor();
-await till.reload();
-assert.ok(!(await till.locator("main").textContent()).includes("Проверочная"), "the venue sees the buyer's address");
-await till.getByRole("button", { name: "Собрано, вызвать курьера" }).click();
-await till.getByText("Ищем курьера").waitFor();
-await buyer.reload();
-await buyer.getByRole("status").getByText("Доставлено").waitFor({ timeout: 110_000 });
-step("delivery is quoted, called by the cashier and tracked to the door (simulated)");
+await delivered;
 
-await owner.getByRole("button", { name: "Закрыть" }).click();
-await owner.getByRole("tab", { name: "Сегодня" }).click();
+await owner.goto(`${BASE}/ru/partner/app`);
 await owner.locator("article", { hasText: name }).getByRole("button", { name: "Снять с продажи" }).click();
 await owner.locator("article", { hasText: name }).getByRole("button").waitFor({ state: "detached" });
 await browser.close();
