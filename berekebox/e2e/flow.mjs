@@ -91,6 +91,7 @@ await p.getByLabel("Обычная цена").fill("90");
 await p.getByRole("button", { name: "Выставить", exact: true }).click();
 await p.getByText("Скидка должна быть").waitFor();
 await p.getByLabel("Обычная цена").fill("120");
+assert.ok(await p.evaluate(() => document.querySelector("dialog[open]").getBoundingClientRect().top) >= 0, "sheet runs off the top");
 await shot(p, "11b-newitem");
 await p.getByRole("button", { name: "Выставить", exact: true }).click();
 await p.getByText("Кефир 2,5%").first().waitFor();

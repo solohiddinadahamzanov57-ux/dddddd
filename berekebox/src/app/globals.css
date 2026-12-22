@@ -41,7 +41,7 @@ button { cursor: pointer; }
 .field[aria-invalid="true"] { border-color: var(--danger); }
 }
 
-dialog { max-width: none; max-height: none; }
+@layer base { dialog { max-width: none; max-height: none; } }
 dialog::backdrop { background: rgb(6 20 12 / 0.55); }
 dialog[open] { animation: sheet 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes sheet { from { transform: translateY(40px); opacity: 0; } }
