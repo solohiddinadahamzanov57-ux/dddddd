@@ -40,6 +40,7 @@ await owner.getByLabel("Что продаёте").fill(name);
 await owner.getByLabel("Годен до").fill(new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10));
 await owner.getByLabel("Цена для покупателя").fill("80");
 await owner.getByLabel("Обычная цена").fill("120");
+for (let i = 0; i < 2; i++) await owner.getByRole("dialog").getByRole("button", { name: "+1" }).click();
 const selects = owner.locator("dialog select");
 await selects.nth(0).selectOption("06:00");
 await selects.nth(1).selectOption("23:30");
