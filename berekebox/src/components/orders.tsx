@@ -14,6 +14,9 @@ import { btn, Button, Empty, PageHead, useSom } from "./ui";
 
 export const isActive = (o: Order) => o.status === "reserved" || o.status === "awaiting_payment";
 
+const RUNNING = ["searching", "to_venue", "on_way"];
+export const courierRunning = (o: Order) => !!o.delivery && RUNNING.includes(o.delivery.state);
+
 /** Last successful answer is kept on the phone, so the code is readable without a connection. */
 export function useOrders() {
   const raw = useDevice("orders");
@@ -23,11 +26,12 @@ export function useOrders() {
     raw === undefined ? null : ["orders", raw],
     async () => {
       if (!tokens.length) return [];
+      if (cached && (JSON.parse(cached) as Order[]).some(courierRunning)) await api.syncDeliveries();
       const list = await api.orders(tokens);
       localStorage.setItem("bb:orders-cache", JSON.stringify(list));
       return list;
     },
-    { refreshInterval: 20_000 },
+    { refreshInterval: (list?: Order[]) => (list?.some((o) => o.status === "awaiting_payment") ? 4_000 : list?.some(courierRunning) ? 10_000 : 20_000) },
   );
   const fallback: Order[] | undefined = swr.error && cached ? JSON.parse(cached) : undefined;
   return { ...swr, data: swr.data ?? fallback, offline: !!swr.error };
@@ -59,6 +63,9 @@ export function Orders() {
   );
 }
 
+/** A delivery has its own steps; "collected" would be wrong while it is still on the road. */
+export const orderLabel = (o: Order, t: ReturnType<typeof useTranslations>) => t(o.delivery && (o.status === "reserved" || o.status === "picked_up") ? `dlv.${o.delivery.state}` : `status.${o.status}`);
+
 function Group({ title, list }: { title: string; list: Order[] }) {
   const t = useTranslations();
   const som = useSom();
@@ -73,7 +80,7 @@ function Group({ title, list }: { title: string; list: Order[] }) {
               <span className="min-w-0 flex-1 p-3.5">
                 <span className="block truncate font-bold">{o.box.venue.name}</span>
                 <span className="block text-[15px] text-muted">{dayMonth(o.box.start)}, {windowText(o.box)}</span>
-                <span className="mt-1 flex flex-wrap items-center gap-x-2 text-[15px]"><b>{som(o.amount)}</b><span className={clsx("font-medium", isActive(o) ? "text-brand" : "text-muted")}>{t(`status.${o.status}`)}</span></span>
+                <span className="mt-1 flex flex-wrap items-center gap-x-2 text-[15px]"><b>{som(o.amount + (o.delivery?.fee ?? 0))}</b><span className={clsx("font-medium", isActive(o) ? "text-brand" : "text-muted")}>{orderLabel(o, t)}</span></span>
               </span>
               <ChevronRight className="mr-3 size-5 shrink-0 text-muted" />
             </Link>

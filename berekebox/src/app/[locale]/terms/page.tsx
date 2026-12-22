@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHead } from "@/components/ui";
+import { LegalNote } from "@/components/launch";
 import type { Locale } from "@/i18n/routing";
 import { terms } from "@/lib/legal";
 
@@ -11,7 +12,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <main className="mx-auto max-w-2xl px-4 pb-16">
       <PageHead title={t("terms")} back="/profile" />
-      <p className="mt-2 rounded-2xl bg-sunken px-4 py-3 text-[15px]">{doc.draft}</p>
+      <LegalNote draft={doc.draft} />
       {doc.items.map(([h, p]) => (
         <section key={h} className="mt-6"><h2 className="text-lg font-bold">{h}</h2><p className="mt-1 text-pretty">{p}</p></section>
       ))}

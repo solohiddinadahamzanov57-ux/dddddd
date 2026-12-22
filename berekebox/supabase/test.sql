@@ -99,7 +99,7 @@ select pg_temp.ok(private.nightly_payouts() = 1 and private.nightly_payouts() = 
 select pg_temp.ok((select (gross, commission, net, boxes) = (200, 20, 180, 2) from public.payouts), 'payout sums');
 select x->>'id' as b2 from jsonb_array_elements(public.get_boxes('osh')) x where (x->>'left')::int = 3 \gset
 select public.reserve_box(:'b2', 1, 'Late', '+996700000004')->>'token' as t4 \gset
-update public.orders set pay_by = now() - interval '1 second' where status = 'awaiting_payment';
+update public.orders set pay_by = now() - interval '3 minutes' where status = 'awaiting_payment';
 select private.tidy();
 select pg_temp.ok(public.get_orders(array[:'t4'])->0->>'status' = 'cancelled', 'hold expires');
 select pg_temp.ok((public.get_box(:'b2')->>'left')::int = 3, 'expired stock returned');

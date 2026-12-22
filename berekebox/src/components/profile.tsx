@@ -1,13 +1,16 @@
 "use client";
 import { ChevronRight, Store } from "lucide-react";
 import { useTranslations } from "next-intl";
+import useSWR from "swr";
 import { Link } from "@/i18n/routing";
+import { api } from "@/lib/api";
 import { useDevice, write } from "@/lib/device";
 import { CityPicker, LanguagePicker } from "./pickers";
 import { Chip, PageHead } from "./ui";
 
 export function Profile() {
   const t = useTranslations();
+  const { data: config } = useSWR("config", api.config);
   const theme = useDevice("theme");
   const partner = useDevice("partner");
   const row = "flex min-h-14 items-center justify-between py-2 font-medium";
@@ -34,6 +37,7 @@ export function Profile() {
       </section>
       <section><h2 className="mb-3 text-lg font-bold">{t("start.city")}</h2><CityPicker /></section>
       <nav className="divide-y divide-line border-y border-line">
+        {config?.support && <a href={`https://wa.me/${config.support.slice(1)}`} target="_blank" rel="noopener" className={row}>{t("profile.support")}<ChevronRight className="size-5 text-muted" /></a>}
         <Link href="/terms" className={row}>{t("profile.terms")}<ChevronRight className="size-5 text-muted" /></Link>
         <Link href="/privacy" className={row}>{t("profile.privacy")}<ChevronRight className="size-5 text-muted" /></Link>
       </nav>

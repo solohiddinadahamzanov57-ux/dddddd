@@ -133,7 +133,25 @@
     "testText": "The payment page will open here. This is a test: no money is taken.",
     "testBtn": "Simulate payment",
     "hold": "Held for you until {time}",
-    "noShow": "If you don’t collect your box, the money isn’t refunded."
+    "noShow": "If you don’t collect your box, the money isn’t refunded.",
+    "how": "How you get it",
+    "pickup": "I’ll pick it up",
+    "delivery": "Delivery",
+    "deliveryText": "A Yandex Delivery courier sets off during the pickup window, once the venue has packed your box.",
+    "address": "Delivery address",
+    "addressPh": "Street and building",
+    "addressNote": "Entrance, floor, flat",
+    "pin": "Mark the building on the map",
+    "here": "I’m here now",
+    "noGeo": "Your phone didn’t share its location. Mark the building on the map.",
+    "quote": "Get delivery price",
+    "sumBoxes": "Boxes",
+    "sumDelivery": "Delivery",
+    "sumTest": "The price and courier aren’t real: this is a test.",
+    "noDeliveryRefund": "If the courier can’t reach you, the box goes back to the venue and you may not get a refund.",
+    "goPay": "Pay {sum}",
+    "finikText": "You pay on Finik’s secure page with your bank’s app.",
+    "waiting": "Already paid? Confirmation takes a few seconds and this page updates by itself."
   },
   "order": {
     "title": "My boxes",
@@ -171,7 +189,13 @@
     "problemOpen": "We’re looking into it and will reach you by phone.",
     "problemDone": "Your report has been reviewed",
     "saved": "You’ve saved {sum}",
-    "savedBoxes": "Boxes rescued: {n}"
+    "savedBoxes": "Boxes rescued: {n}",
+    "dSum": "Delivery: {sum}",
+    "track": "Track courier",
+    "dTo": "Address: {address}",
+    "dCode": "The courier will ask for the code Yandex texts you.",
+    "dProblem": "My box didn’t arrive",
+    "dIncl": "Including delivery: {sum}"
   },
   "status": {
     "awaiting_payment": "Awaiting payment",
@@ -195,7 +219,9 @@
     "how2": "Come during the pickup window",
     "how3": "Say your code and take it home",
     "terms": "Terms of service",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "support": "Message support",
+    "operator": "Service provided by"
   },
   "join": {
     "title": "Leftovers by evening? Sell them in 10 seconds",
@@ -273,7 +299,23 @@
     "wNoShow": "Not collected",
     "cashier": "Link for the cashier",
     "cashierText": "It shows only bookings and code entry, not your earnings. A new link switches off the old one.",
-    "cashierBtn": "Create link"
+    "cashierBtn": "Create link",
+    "dCall": "Packed, call a courier",
+    "dAgain": "Call a courier again",
+    "dFrom": "You can call a courier from {time}",
+    "d_waiting": "Delivery: pack the box",
+    "d_searching": "Finding a courier",
+    "d_to_venue": "Courier is coming. Give them the box",
+    "d_on_way": "The courier has the box",
+    "d_delivered": "Delivered to the buyer",
+    "d_failed": "No courier found",
+    "d_returned": "Courier is bringing the box back",
+    "payoutTo": "Where to send payouts",
+    "payoutToHint": "Finik account, or bank phone number and recipient name",
+    "save": "Save",
+    "saved": "Saved",
+    "due": "Commission to pay: {sum}",
+    "dueText": "For boxes buyers paid for at your venue. We’ll tell you where to transfer it."
   },
   "admin": {
     "title": "Admin",
@@ -311,7 +353,38 @@
     "dismiss": "Close without refund",
     "verify": "Mark as verified",
     "unverify": "Remove verified mark",
-    "sKept": "Paid but not collected"
+    "sKept": "Paid but not collected",
+    "dues": "Commission owed by venues",
+    "duesPaid": "Commission received",
+    "extra": "Extra payment",
+    "payTo": "Send to: {to}",
+    "dFailed": "Delivery: no courier found",
+    "dWaiting": "Delivery: the venue hasn’t called a courier",
+    "launch": "Launch",
+    "live": "The site is taking real orders",
+    "notLive": "Test mode: {n} invented venues",
+    "cServer": "App server",
+    "cFinik": "Finik payments",
+    "cYandex": "Yandex Delivery",
+    "cTelegram": "Telegram bot for venues",
+    "cOk": "Connected",
+    "cBeta": "Test keys",
+    "cNo": "No keys",
+    "payment": "Payment",
+    "p_test": "Simulated",
+    "p_at_pickup": "At the venue",
+    "p_online": "Online, Finik",
+    "d_off": "Off",
+    "d_test": "Simulated",
+    "d_on": "Yandex",
+    "support": "Support phone (WhatsApp)",
+    "operator": "Legal name and tax number of the operator",
+    "go": "Delete demo data and go live",
+    "goText": "This deletes every invented venue, test booking and payout. It can’t be undone. Real venues stay.",
+    "goPay": "Payment after launch: {mode}",
+    "goNeed": "Save the support phone and legal name first.",
+    "keys": "Create Finik keys",
+    "keysText": "Two files will download. Upload finik_public.pem to your Finik account. Paste the contents of finik_private.pem into Vercel’s settings and send it to no one."
   },
   "error": {
     "sold_out": "Someone got there first. This box is gone.",
@@ -325,6 +398,19 @@
     "bad_window": "The end must be after the start and still ahead.",
     "no_last": "There’s no previous box yet. Create your first.",
     "expired": "The time to pay ran out. Reserve again.",
-    "unknown": "That didn’t work. Check your connection and try again."
+    "unknown": "That didn’t work. Check your connection and try again.",
+    "no_delivery": "Delivery isn’t available right now. You can pick the box up yourself.",
+    "too_far": "Too far: we deliver within 15 km of the venue.",
+    "quote_expired": "The delivery price has expired. Get it again.",
+    "changed": "The amount has changed. Check it again."
+  },
+  "dlv": {
+    "waiting": "The venue is packing your box",
+    "searching": "Finding a courier",
+    "to_venue": "Courier heading to the venue",
+    "on_way": "Courier on the way to you",
+    "delivered": "Delivered",
+    "failed": "No courier yet, trying again",
+    "returned": "Courier is returning the box to the venue"
   }
 }

@@ -7,6 +7,7 @@ import { takeTokenFromHash, useDevice } from "@/lib/device";
 import { dayMonth, windowText } from "@/lib/time";
 import type { AdminVenue } from "@/lib/types";
 import { Wordmark } from "./art";
+import { Launch } from "./launch";
 import { btn, Button, Empty, LinkSheet, Notice, partnerLink, Rating, useErrorText, useSom } from "./ui";
 
 export function Admin() {
@@ -55,7 +56,7 @@ export function Admin() {
       </dl>
       <div className="mt-8 grid gap-x-8 gap-y-8 lg:grid-cols-2">
         <Group title={t("admin.attention")} n={s.attention.length} empty={t("admin.nothing")}>
-          {s.attention.map((o) => <Row key={o.id} title={`${o.box.venue.name} · ${windowText(o.box)}`} sub={`${o.name} · ${o.phone} · ${som(o.amount)}`} sub2={<b className="text-danger">{o.problemOpen ? o.problem || t("order.problem") : t("admin.unseen")}</b>}>
+          {s.attention.map((o) => <Row key={o.id} title={`${o.box.venue.name} · ${windowText(o.box)}`} sub={`${o.name} · ${o.phone} · ${som(o.amount)}`} sub2={<b className="text-danger">{o.problemOpen ? o.problem || t(o.delivery ? "order.dProblem" : "order.problem") : t(o.delivery?.state === "failed" ? "admin.dFailed" : o.delivery?.state === "waiting" && o.seen ? "admin.dWaiting" : "admin.unseen")}</b>}>
             <a href={`tel:${o.box.venue.phone}`} className={btn("primary", small)}>{t("admin.callVenue")}</a>
             {o.problemOpen && act(`r${o.id}`, t("admin.refund"), () => api.resolveProblem(token, o.id, true), "soft")}
             {o.problemOpen && act(`d${o.id}`, t("admin.dismiss"), () => api.resolveProblem(token, o.id, false))}
@@ -68,11 +69,14 @@ export function Admin() {
           </Row>)}
         </Group>
         <Group title={t("admin.payouts")} n={s.payouts.filter((p) => p.status === "pending").length} empty={t("admin.nothing")}>
-          {s.payouts.map((p) => <Row key={p.id} title={`${som(p.net)} · ${p.venueName}`} sub={`${dayMonth(`${p.day}T06:00:00Z`)} · ${t("order.boxes", { n: p.boxes })} · ${t("desk.fee", { sum: som(p.commission) })}`} sub2={t(`desk.${p.status}`)}>{p.status === "pending" && act(p.id, t("admin.markSent"), () => api.markPayoutSent(token, p.id), "soft")}</Row>)}
+          {s.payouts.map((p) => <Row key={p.id} title={`${som(p.net)} · ${p.venueName}`} sub={`${dayMonth(`${p.day}T06:00:00Z`)} · ${t("order.boxes", { n: p.boxes })} · ${t("desk.fee", { sum: som(p.commission) })}`} sub2={p.status === "pending" && p.payoutTo ? t("admin.payTo", { to: p.payoutTo }) : t(`desk.${p.status}`)}>{p.status === "pending" && act(p.id, t("admin.markSent"), () => api.markPayoutSent(token, p.id), "soft")}</Row>)}
         </Group>
-        <Group title={t("admin.refunds")} n={s.refunds.length} empty={t("admin.nothing")}>
-          {s.refunds.map((o) => <Row key={o.id} title={`${som(o.amount)} · ${o.name}`} sub={`${o.phone} · ${o.box.venue.name}`}>{act(o.id, t("admin.markRefunded"), () => api.markRefunded(token, o.id), "soft")}</Row>)}
+        <Group title={t("admin.refunds")} n={s.refunds.length + s.extra.length} empty={t("admin.nothing")}>
+          {[...s.extra.map((x) => <Row key={x.txn} title={`${som(x.amount)} · ${x.name}`} sub={`${x.phone} · ${t("admin.extra")}`} sub2={x.txn}>{act(x.txn, t("admin.markRefunded"), () => api.markExtraReturned(token, x.txn), "soft")}</Row>), ...s.refunds.map((o) => <Row key={o.id} title={`${som(o.amount + (o.delivery?.fee ?? 0))} · ${o.name}`} sub={`${o.phone} · ${o.box.venue.name}`}>{act(o.id, t("admin.markRefunded"), () => api.markRefunded(token, o.id), "soft")}</Row>)]}
         </Group>
+        {s.dues.length > 0 && <Group title={t("admin.dues")} n={s.dues.length} empty={t("admin.nothing")}>
+          {s.dues.map((d) => <Row key={d.venueId} title={`${som(d.sum)} · ${d.name}`} sub={d.phone}>{act(`due${d.venueId}`, t("admin.duesPaid"), () => api.markDuesPaid(token, d.venueId, d.sum), "soft")}</Row>)}
+        </Group>}
         <Group title={t("admin.boxes")} n={s.boxes.length} empty={t("admin.nothing")}>
           {s.boxes.map((b) => <Row key={b.id} title={b.venue.name} sub={`${t(`city.${b.venue.city}`)} · ${som(b.price)} · ${windowText(b)} · ${b.left}/${b.total}`}>{act(b.id, t(b.hidden ? "admin.show" : "admin.hide"), () => api.hideBox(token, b.id, !b.hidden), b.hidden ? "soft" : "ghost")}</Row>)}
         </Group>
@@ -82,6 +86,7 @@ export function Admin() {
           </Row>)}
         </Group>
       </div>
+      <Launch s={s} token={token} onDone={mutate} />
       <LinkSheet link={link} onClose={() => setLink("")} title={t("admin.linkTitle")} text={t("admin.linkText")} />
     </main>
   );

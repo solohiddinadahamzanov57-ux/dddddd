@@ -63,20 +63,31 @@ export type Order = {
   seen: boolean;
   problem: string | null;
   problemOpen: boolean;
+  /** null: the buyer comes for it. The fee is on top of `amount`. The address is empty in venue views. */
+  delivery: { state: DeliveryState; fee: number; track: string | null; address: string } | null;
   box: Box;
 };
 
+/** waiting: the venue has not called a courier yet. failed: no courier came, the venue may call again. returned: the courier brought it back. */
+export type DeliveryState = "waiting" | "searching" | "to_venue" | "on_way" | "delivered" | "failed" | "returned";
+export type DeliveryTo = { address: string; note: string; lat: number; lng: number };
+
 export type Review = { name: string; stars: number; comment: string; createdAt: string };
-export type Payout = { id: string; day: string; gross: number; commission: number; net: number; boxes: number; status: "pending" | "sent"; venueName: string };
+export type Payout = { id: string; day: string; gross: number; commission: number; net: number; boxes: number; status: "pending" | "sent"; venueName: string; /** Admin only: where to transfer. */ payoutTo?: string };
 /** at_pickup: pay the venue directly. test: simulated payment page, no money moves. online: a real payment provider. */
 export type PaymentMode = "at_pickup" | "test" | "online";
+
+export type DeliveryMode = "off" | "test" | "on";
+export type ShopConfig = { payment: PaymentMode; delivery: DeliveryMode; /** Phone, "" when unset. */ support: string; /** Legal name of the seller of the service. */ operator: string };
+/** Which services have their keys on the app server. */
+export type ServerStatus = { server: boolean; finik: "beta" | "prod" | null; yandex: boolean };
 
 export type BoxInput = Pick<Box, "kind" | "title" | "bestBefore"> & { price: number; value: number; qty: number; start: string; end: string; note: string; category: Category };
 export type VenueInput = { name: string; category: Category; city: string; address: string; lat: number; lng: number; contact: string; phone: string };
 
 export type WeekStats = { boxes: number; earned: number; noShow: number; buyers: number };
 /** A cashier sees bookings only: no payouts, stats or publishing. */
-export type PartnerState = { role: "partner" | "cashier"; week: WeekStats | null; venue: Venue; closedToday: boolean; boxes: Box[]; last: BoxInput | null; orders: Order[]; payouts: Payout[]; telegramCode: string | null };
+export type PartnerState = { role: "partner" | "cashier"; week: WeekStats | null; venue: Venue; closedToday: boolean; boxes: Box[]; last: BoxInput | null; orders: Order[]; payouts: Payout[]; telegramCode: string | null; /** Commission owed for boxes paid at the venue. Owner only. */ due?: number; payoutTo?: string };
 export type AdminVenue = Venue & { contact: string; boxesToday: number };
 export type AdminState = {
   venues: AdminVenue[];
@@ -86,7 +97,13 @@ export type AdminState = {
   /** Complaints, and bookings a venue has not looked at shortly before pickup. */
   attention: Order[];
   stats: { activeVenues: number; listed: number; pickedUp: number; noShow: number; /** Prepaid no-shows: the platform keeps the whole amount. */ kept: number; revenue: number; commission: number; avgRating: number | null };
-  paymentMode: PaymentMode;
+  config: ShopConfig;
+  live: boolean;
+  demoVenues: number;
+  telegram: boolean;
+  dues: { venueId: string; name: string; phone: string; sum: number }[];
+  /** Paid twice or with a wrong sum. */
+  extra: { txn: string; amount: number; name: string; phone: string }[];
 };
 
 export class ApiError extends Error {

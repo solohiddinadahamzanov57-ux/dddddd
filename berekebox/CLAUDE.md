@@ -9,6 +9,8 @@ This folder is a self-contained project. The rest of the repository (Driver Desk
 - Money is whole som. Commission lives in `src/lib/money.ts` and, authoritatively, in the database.
 - Screens talk only to `src/lib/api` (`contract.ts`). `demo.ts` keeps data on the device, `supabase.ts` is the real backend.
 - The repository is public: no secrets, tokens, personal data or business plans in it.
+- Keys are used only in `src/lib/server` and `src/app/api`. The database trusts the app server by `SERVER_SECRET`, never by origin.
+- `amount` on an order is food only; the courier fee is separate and carries no commission.
 - Colours come from the tokens in `globals.css`; the ram's-horn ornament in `art.tsx` is the only decoration.
 
 ## Checks

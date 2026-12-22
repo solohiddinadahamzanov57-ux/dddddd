@@ -118,11 +118,53 @@ await p.getByRole("button", { name: "Закрыть" }).click();
 await shot(p, "13-admin");
 }
 
+async function delivery() {
+const p = await open({ permissions: ["geolocation"], geolocation: { latitude: 40.52, longitude: 72.8 } });
+await p.goto(`${BASE}/ru/terms`);
+await p.evaluate(() => localStorage.setItem("bb:welcomed", "1"));
+await p.goto(`${BASE}/ru/box/b1`);
+await p.getByRole("button", { name: /Забронировать/ }).click();
+await p.getByRole("button", { name: "Доставка" }).click();
+await p.getByLabel("Ваше имя").fill("Курьерова");
+await p.getByLabel("Телефон").fill("0555 777 888");
+await p.getByRole("button", { name: "Узнать цену доставки" }).click();
+await p.getByText("Проверьте выделенные поля").waitFor();
+await p.getByLabel("Адрес доставки").fill("ул. Масалиева, 10");
+await p.getByRole("button", { name: "Я сейчас здесь" }).click();
+await p.locator(".leaflet-interactive").waitFor();
+await p.getByRole("button", { name: "Узнать цену доставки" }).click();
+await p.getByText(/Доставка: \d+ сом/).waitFor();
+await shot(p, "40-delivery");
+await p.getByRole("button", { name: /Оплатить/ }).scrollIntoViewIfNeeded();
+await shot(p, "41-delivery-sum");
+await p.getByRole("button", { name: /Оплатить/ }).click();
+await p.getByRole("button", { name: "Имитировать оплату" }).click();
+await p.getByRole("status").getByText("Заведение собирает бокс").waitFor();
+await shot(p, "42-ticket-delivery");
+const ticket = p.url();
+await p.goto(`${BASE}/ru/partner/app`);
+await p.getByRole("tab", { name: /Брони/ }).click();
+await p.getByRole("button", { name: "Собрано, вызвать курьера" }).click();
+await p.getByText("Ищем курьера").waitFor();
+await shot(p, "43-desk-delivery");
+await p.clock.fastForward(40_000);
+await p.goto(ticket);
+await p.getByRole("status").getByText("Курьер едет к вам").waitFor();
+await p.clock.fastForward(40_000);
+await p.reload();
+await p.getByRole("heading", { name: "Доставлено" }).waitFor();
+await p.getByText("Как вам бокс?").waitFor();
+await shot(p, "44-delivered");
+await p.goto(`${BASE}/ru/admin`);
+await p.getByText("Запуск", { exact: true }).scrollIntoViewIfNeeded();
+await shot(p, "45-launch", true);
+}
+
 async function language(l) {
   const p = await open();
   await p.goto(`${BASE}/${l}`);
   await p.evaluate(() => localStorage.setItem("bb:welcomed", "1"));
-  for (const path of ["", "/profile", "/partner/app", "/box/b1"]) {
+  for (const path of ["", "/profile", "/partner/app", "/box/b1", "/admin", "/terms"]) {
     await p.goto(`${BASE}/${l}${path}`);
     await p.waitForTimeout(500);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -139,7 +181,7 @@ await d.getByText("All boxes").waitFor();
 await shot(d, "30-desktop-dark");
 }
 
-await Promise.all([buyer(), venueAndAdmin(), language("ky"), language("uz"), language("en"), desktop()]);
+await Promise.all([buyer(), venueAndAdmin(), delivery(), language("ky"), language("uz"), language("en"), desktop()]);
 await browser.close();
 assert.deepEqual([...new Set(errors)], []);
 console.log("flow ok");

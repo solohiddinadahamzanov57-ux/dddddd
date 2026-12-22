@@ -292,3 +292,87 @@ admin.verify|Отметить проверенным|Текшерилди деп
 admin.unverify|Снять отметку|Белгини алып салуу|Belgini olib tashlash|Remove verified mark
 pay.noShow|Если не прийти за боксом, деньги не возвращаются.|Боксту алганы келбесеңиз, акча кайтарылбайт.|Boksni olib ketmasangiz, pul qaytarilmaydi.|If you don't collect your box, the money isn't refunded.
 admin.sKept|Оплачено, но не забрали|Төлөнгөн, бирок алынган жок|Toʻlangan, lekin olib ketilmagan|Paid but not collected
+pay.how|Как получить|Кантип аласыз|Qanday olasiz|How you get it
+pay.pickup|Заберу сам|Өзүм алам|Oʻzim olaman|I’ll pick it up
+pay.delivery|Доставка|Жеткирүү|Yetkazish|Delivery
+pay.deliveryText|Курьер Яндекс Доставки выедет в окно выдачи, когда заведение соберёт бокс.|Жай боксту даярдаганда, Яндекс Доставка курьери берүү убактысында жолго чыгат.|Joy boksni tayyorlagach, Yandex Dostavka kuryeri olish vaqtida yoʻlga chiqadi.|A Yandex Delivery courier sets off during the pickup window, once the venue has packed your box.
+pay.address|Адрес доставки|Жеткирүү дареги|Yetkazish manzili|Delivery address
+pay.addressPh|Улица и дом|Көчө жана үй|Koʻcha va uy|Street and building
+pay.addressNote|Подъезд, этаж, квартира|Подъезд, кабат, батир|Podyezd, qavat, xonadon|Entrance, floor, flat
+pay.pin|Отметьте дом на карте|Үйдү картада белгилеңиз|Uyni xaritada belgilang|Mark the building on the map
+pay.here|Я сейчас здесь|Азыр ушул жердемин|Hozir shu yerdaman|I’m here now
+pay.noGeo|Телефон не дал доступ к геопозиции. Отметьте дом на карте.|Телефон геопозицияга уруксат берген жок. Үйдү картада белгилеңиз.|Telefon joylashuvga ruxsat bermadi. Uyni xaritada belgilang.|Your phone didn’t share its location. Mark the building on the map.
+pay.quote|Узнать цену доставки|Жеткирүү баасын билүү|Yetkazish narxini bilish|Get delivery price
+pay.sumBoxes|Боксы|Бокстор|Bokslar|Boxes
+pay.sumDelivery|Доставка|Жеткирүү|Yetkazish|Delivery
+pay.sumTest|Цена и курьер ненастоящие: это проверка.|Баасы жана курьери чыныгы эмес: бул текшерүү.|Narx va kuryer haqiqiy emas: bu sinov.|The price and courier aren’t real: this is a test.
+pay.noDeliveryRefund|Если курьер не застанет вас дома, бокс вернётся в заведение, а деньги могут не вернуться.|Курьер сизди үйдөн таппаса, бокс жайга кайтат, акча кайтарылбай калышы мүмкүн.|Kuryer sizni uyda topmasa, boks joyga qaytadi, pul qaytarilmasligi mumkin.|If the courier can’t reach you, the box goes back to the venue and you may not get a refund.
+pay.goPay|Оплатить {sum}|{sum} төлөө|{sum} toʻlash|Pay {sum}
+pay.finikText|Оплата проходит на защищённой странице Finik через приложение вашего банка.|Төлөм Finik корголгон барагында банкыңыздын колдонмосу аркылуу жүрөт.|Toʻlov Finik himoyalangan sahifasida bankingiz ilovasi orqali oʻtadi.|You pay on Finik’s secure page with your bank’s app.
+pay.waiting|Уже оплатили? Подтверждение приходит за несколько секунд, страница обновится сама.|Төлөдүңүзбү? Ырастоо бир нече секундда келет, барак өзү жаңырат.|Toʻladingizmi? Tasdiq bir necha soniyada keladi, sahifa oʻzi yangilanadi.|Already paid? Confirmation takes a few seconds and this page updates by itself.
+order.dSum|Доставка: {sum}|Жеткирүү: {sum}|Yetkazish: {sum}|Delivery: {sum}
+order.track|Где курьер|Курьер кайда|Kuryer qayerda|Track courier
+order.dTo|Адрес: {address}|Дарек: {address}|Manzil: {address}|Address: {address}
+order.dCode|Курьер попросит код из СМС от Яндекса.|Курьер Яндекстен келген СМС кодду сурайт.|Kuryer Yandexdan kelgan SMS kodni soʻraydi.|The courier will ask for the code Yandex texts you.
+order.dProblem|Бокс не привезли|Боксту алып келишкен жок|Boksni olib kelishmadi|My box didn’t arrive
+dlv.waiting|Заведение собирает бокс|Жай боксту даярдап жатат|Joy boksni tayyorlamoqda|The venue is packing your box
+dlv.searching|Ищем курьера|Курьер издеп жатабыз|Kuryer qidiryapmiz|Finding a courier
+dlv.to_venue|Курьер едет в заведение|Курьер жайга баратат|Kuryer joyga ketyapti|Courier heading to the venue
+dlv.on_way|Курьер едет к вам|Курьер сизге баратат|Kuryer sizga kelyapti|Courier on the way to you
+dlv.delivered|Доставлено|Жеткирилди|Yetkazildi|Delivered
+dlv.failed|Курьер не нашёлся, пробуем ещё раз|Курьер табылган жок, кайра аракет кылабыз|Kuryer topilmadi, yana urinib koʻramiz|No courier yet, trying again
+dlv.returned|Курьер возвращает бокс в заведение|Курьер боксту жайга кайтарып жатат|Kuryer boksni joyga qaytaryapti|Courier is returning the box to the venue
+desk.dCall|Собрано, вызвать курьера|Даяр, курьер чакыруу|Tayyor, kuryer chaqirish|Packed, call a courier
+desk.dAgain|Вызвать курьера ещё раз|Курьерди кайра чакыруу|Kuryerni yana chaqirish|Call a courier again
+desk.dFrom|Курьера можно вызвать с {time}|Курьерди {time} тартып чакырса болот|Kuryerni {time} dan chaqirish mumkin|You can call a courier from {time}
+desk.d_waiting|Доставка: соберите бокс|Жеткирүү: боксту даярдаңыз|Yetkazish: boksni tayyorlang|Delivery: pack the box
+desk.d_searching|Ищем курьера|Курьер издеп жатабыз|Kuryer qidiryapmiz|Finding a courier
+desk.d_to_venue|Курьер едет к вам. Отдайте ему бокс|Курьер сизге баратат. Боксту ага бериңиз|Kuryer sizga kelyapti. Boksni unga bering|Courier is coming. Give them the box
+desk.d_on_way|Бокс у курьера|Бокс курьерде|Boks kuryerda|The courier has the box
+desk.d_delivered|Доставлено покупателю|Кардарга жеткирилди|Xaridorga yetkazildi|Delivered to the buyer
+desk.d_failed|Курьер не нашёлся|Курьер табылган жок|Kuryer topilmadi|No courier found
+desk.d_returned|Курьер везёт бокс обратно|Курьер боксту кайра алып келатат|Kuryer boksni qaytarib kelyapti|Courier is bringing the box back
+desk.payoutTo|Куда переводить выплаты|Төлөмдөрдү кайда которуу|Toʻlovlarni qayerga oʻtkazish|Where to send payouts
+desk.payoutToHint|Счёт Finik или телефон банка и имя получателя|Finik эсеби же банк телефону жана алуучунун аты|Finik hisobi yoki bank telefoni va oluvchi ismi|Finik account, or bank phone number and recipient name
+desk.save|Сохранить|Сактоо|Saqlash|Save
+desk.saved|Сохранено|Сакталды|Saqlandi|Saved
+desk.due|Комиссия к оплате: {sum}|Төлөнүүчү комиссия: {sum}|Toʻlanadigan komissiya: {sum}|Commission to pay: {sum}
+desk.dueText|За боксы, которые покупатели оплатили у вас. Мы напишем, куда перевести.|Кардарлар сизде төлөгөн бокстор үчүн. Кайда которууну жазабыз.|Xaridorlar sizda toʻlagan bokslar uchun. Qayerga oʻtkazishni yozamiz.|For boxes buyers paid for at your venue. We’ll tell you where to transfer it.
+admin.dues|Заведения должны комиссию|Комиссия карыз жайлар|Komissiya qarzdor joylar|Commission owed by venues
+admin.duesPaid|Комиссия получена|Комиссия алынды|Komissiya olindi|Commission received
+admin.extra|Лишняя оплата|Ашыкча төлөм|Ortiqcha toʻlov|Extra payment
+admin.payTo|Перевести: {to}|Которуу: {to}|Oʻtkazish: {to}|Send to: {to}
+admin.dFailed|Доставка: курьер не нашёлся|Жеткирүү: курьер табылган жок|Yetkazish: kuryer topilmadi|Delivery: no courier found
+admin.dWaiting|Доставка: заведение не вызвало курьера|Жеткирүү: жай курьер чакырган жок|Yetkazish: joy kuryer chaqirmadi|Delivery: the venue hasn’t called a courier
+admin.launch|Запуск|Ишке киргизүү|Ishga tushirish|Launch
+admin.live|Сайт работает с настоящими заказами|Сайт чыныгы буйрутмалар менен иштеп жатат|Sayt haqiqiy buyurtmalar bilan ishlayapti|The site is taking real orders
+admin.notLive|Сейчас тестовый режим: {n} выдуманных заведений|Азыр сынак режими: {n} ойлоп табылган жай|Hozir sinov rejimi: {n} ta oʻylab topilgan joy|Test mode: {n} invented venues
+admin.cServer|Сервер приложения|Колдонмо сервери|Ilova serveri|App server
+admin.cFinik|Finik, приём оплаты|Finik, төлөм кабыл алуу|Finik, toʻlov qabul qilish|Finik payments
+admin.cYandex|Яндекс Доставка|Яндекс Доставка|Yandex Dostavka|Yandex Delivery
+admin.cTelegram|Telegram-бот для заведений|Жайлар үчүн Telegram-бот|Joylar uchun Telegram-bot|Telegram bot for venues
+admin.cOk|Подключено|Туташтырылды|Ulangan|Connected
+admin.cBeta|Тестовые ключи|Сынак ачкычтары|Sinov kalitlari|Test keys
+admin.cNo|Нет ключей|Ачкычтар жок|Kalitlar yoʻq|No keys
+admin.payment|Оплата|Төлөм|Toʻlov|Payment
+admin.p_test|Имитация|Имитация|Imitatsiya|Simulated
+admin.p_at_pickup|В заведении|Жайда|Joyda|At the venue
+admin.p_online|Онлайн, Finik|Онлайн, Finik|Onlayn, Finik|Online, Finik
+admin.d_off|Выключена|Өчүк|Oʻchiq|Off
+admin.d_test|Имитация|Имитация|Imitatsiya|Simulated
+admin.d_on|Яндекс|Яндекс|Yandex|Yandex
+admin.support|Телефон поддержки (WhatsApp)|Колдоо телефону (WhatsApp)|Yordam telefoni (WhatsApp)|Support phone (WhatsApp)
+admin.operator|Кто оказывает услугу: ИП или ОсОО, ИНН|Кызматты ким көрсөтөт: ЖИ же ЖЧК, ИНН|Xizmatni kim koʻrsatadi: YaTT yoki MChJ, INN|Legal name and tax number of the operator
+admin.go|Удалить демо и начать работу|Демону өчүрүп, ишти баштоо|Demoni oʻchirib, ishni boshlash|Delete demo data and go live
+admin.goText|Удалятся все выдуманные заведения, все тестовые брони и выплаты. Вернуть их нельзя. Настоящие заведения останутся.|Бардык ойлоп табылган жайлар, сынак брондору жана төлөмдөрү өчөт. Аларды кайтарууга болбойт. Чыныгы жайлар калат.|Barcha oʻylab topilgan joylar, sinov bronlari va toʻlovlari oʻchadi. Ularni qaytarib boʻlmaydi. Haqiqiy joylar qoladi.|This deletes every invented venue, test booking and payout. It can’t be undone. Real venues stay.
+admin.goPay|Оплата после запуска: {mode}|Ишке киргенден кийинки төлөм: {mode}|Ishga tushgandan keyin toʻlov: {mode}|Payment after launch: {mode}
+admin.goNeed|Сначала сохраните телефон поддержки и название ИП.|Адегенде колдоо телефонун жана ЖИ атын сактаңыз.|Avval yordam telefoni va YaTT nomini saqlang.|Save the support phone and legal name first.
+admin.keys|Создать ключи для Finik|Finik үчүн ачкыч түзүү|Finik uchun kalit yaratish|Create Finik keys
+admin.keysText|Скачаются два файла. finik_public.pem загрузите в кабинет Finik. Содержимое finik_private.pem вставьте в настройки Vercel и никому не отправляйте.|Эки файл жүктөлөт. finik_public.pem файлын Finik кабинетине жүктөңүз. finik_private.pem мазмунун Vercel жөндөөлөрүнө коюп, эч кимге жибербеңиз.|Ikkita fayl yuklanadi. finik_public.pem ni Finik kabinetiga yuklang. finik_private.pem matnini Vercel sozlamalariga qoʻying va hech kimga yubormang.|Two files will download. Upload finik_public.pem to your Finik account. Paste the contents of finik_private.pem into Vercel’s settings and send it to no one.
+profile.support|Написать в поддержку|Колдоого жазуу|Yordamga yozish|Message support
+profile.operator|Услугу оказывает|Кызматты көрсөтөт|Xizmatni koʻrsatadi|Service provided by
+error.no_delivery|Доставка сейчас недоступна. Бокс можно забрать самому.|Жеткирүү азыр жеткиликтүү эмес. Боксту өзүңүз алсаңыз болот.|Yetkazish hozir mavjud emas. Boksni oʻzingiz olishingiz mumkin.|Delivery isn’t available right now. You can pick the box up yourself.
+error.too_far|Слишком далеко: возим до 15 км от заведения.|Өтө алыс: жайдан 15 км чейин жеткиребиз.|Juda uzoq: joydan 15 km gacha yetkazamiz.|Too far: we deliver within 15 km of the venue.
+error.quote_expired|Цена доставки устарела. Узнайте её ещё раз.|Жеткирүү баасы эскирди. Кайра билиңиз.|Yetkazish narxi eskirdi. Qaytadan biling.|The delivery price has expired. Get it again.
+error.changed|Сумма изменилась. Проверьте её ещё раз.|Сумма өзгөрдү. Кайра текшериңиз.|Summa oʻzgardi. Qayta tekshiring.|The amount has changed. Check it again.
+order.dIncl|Из них доставка: {sum}|Анын ичинде жеткирүү: {sum}|Shundan yetkazish: {sum}|Including delivery: {sum}

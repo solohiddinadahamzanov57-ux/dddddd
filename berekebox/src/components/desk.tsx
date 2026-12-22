@@ -1,6 +1,6 @@
 "use client";
 import clsx from "clsx";
-import { ArrowLeft, BellRing, CircleCheck, Moon, PackagePlus, RotateCcw } from "lucide-react";
+import { ArrowLeft, BellRing, Bike, CircleCheck, Moon, PackagePlus, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
@@ -12,13 +12,20 @@ import { bishkekDay, bishkekISO, dayMonth, hhmm, isOver, isToday, windowText } f
 import { categories, type BoxInput, type Order, type PartnerState } from "@/lib/types";
 import { BoxArt } from "./art";
 import { useBoxName } from "./box-card";
+import { courierRunning } from "./orders";
 import { btn, Button, Chip, Empty, Field, LinkSheet, Notice, partnerLink, Sheet, Stepper, useErrorText, useSom } from "./ui";
 
 export function Desk() {
   const t = useTranslations();
   const token = useDevice("partner");
   useEffect(() => takeTokenFromHash("partner"), []);
-  const { data, mutate, error } = useSWR(token === undefined ? null : ["partner", token], () => (api.demo || token ? api.partner(token ?? "") : null), { refreshInterval: 15_000 });
+  const { data, mutate, error } = useSWR(token === undefined ? null : ["partner", token], async () => {
+    if (!api.demo && !token) return null;
+    const s = await api.partner(token ?? "");
+    if (!s?.orders.some(courierRunning)) return s;
+    await api.syncDeliveries();
+    return api.partner(token ?? "");
+  }, { refreshInterval: 12_000 });
   const [tab, setTab] = useState<"today" | "bookings" | "money">("today");
   if (error && !data) return <Empty title={t("app.offline")} text={t("error.unknown")}><Button onClick={() => mutate()}>{t("app.retry")}</Button></Empty>;
   if (data === undefined) return <div className="pulse mx-auto mt-20 h-80 max-w-2xl bg-sunken sm:rounded-3xl" />;
@@ -42,7 +49,7 @@ export function Desk() {
       </div>}
       {!cashier && tab === "today" && <Today s={data} token={token ?? ""} refresh={mutate} />}
       {(cashier || tab === "bookings") && <Bookings s={data} token={token ?? ""} refresh={mutate} />}
-      {!cashier && tab === "money" && <Money s={data} token={token ?? ""} />}
+      {!cashier && tab === "money" && <Money s={data} token={token ?? ""} refresh={mutate} />}
     </main>
   );
 }
@@ -187,6 +194,8 @@ function TimeSelect({ value, onChange, label }: { value: string; onChange: (v: s
   );
 }
 
+const canCall = (o: Order) => o.delivery?.state === "waiting" || o.delivery?.state === "failed";
+
 function Bookings({ s, token, refresh }: P) {
   const t = useTranslations();
   const som = useSom();
@@ -215,9 +224,9 @@ function Bookings({ s, token, refresh }: P) {
       <ul className="divide-y divide-line">
         {orders.map((o) => (
           <li key={o.id} className="py-4"><div className="flex items-center justify-between gap-3">
-            <div className="min-w-0"><p className="truncate font-bold">{o.name} <span className="font-medium text-muted">{t("order.boxes", { n: o.qty })}</span></p><p className="text-[15px] text-muted">{windowText(o.box)} · {o.payment === "paid" ? t("desk.prepaid") : som(o.amount)}</p></div>
+            <div className="min-w-0"><p className="truncate font-bold">{o.name} <span className="font-medium text-muted">{t("order.boxes", { n: o.qty })}</span></p><p className="text-[15px] text-muted">{windowText(o.box)} · {o.payment === "paid" ? t("desk.prepaid") : som(o.amount)}</p>{o.delivery && (o.status === "reserved" || o.status === "picked_up") && <p className="mt-1 flex items-center gap-1.5 font-semibold text-brand"><Bike className="size-5 shrink-0" />{t(`desk.d_${o.delivery.state}`)}</p>}</div>
             <span className={clsx("shrink-0 rounded-full px-3 py-1 text-sm font-semibold", o.status === "reserved" ? "bg-sun text-on-sun" : "bg-sunken text-muted")}>{t(`status.${o.status}`)}</span></div>
-            {o.status === "reserved" && <div className="mt-2 flex flex-wrap gap-2">{!s.venue.demo && <a href={`tel:${o.phone}`} className={btn("ghost", "min-h-11! px-4! text-[15px]!")}>{o.phone}</a>}<Button variant="ghost" className="min-h-11! px-4! text-[15px]! text-danger!" onClick={() => setCant(o)}>{t("desk.cant")}</Button></div>}
+            {o.status === "reserved" && <div className="mt-2 flex flex-wrap gap-2">{o.delivery && canCall(o) && (new Date(o.box.start) <= new Date() ? <Button className="min-h-12! basis-full" busy={busy === o.id} onClick={() => run(o.id, async () => { await api.callCourier(token, o.id); await api.syncDeliveries(); })}>{t(o.delivery.state === "failed" ? "desk.dAgain" : "desk.dCall")}</Button> : <p className="basis-full text-[15px] text-muted">{t("desk.dFrom", { time: hhmm(o.box.start) })}</p>)}{!s.venue.demo && <a href={`tel:${o.phone}`} className={btn("ghost", "min-h-11! px-4! text-[15px]!")}>{o.phone}</a>}{(!o.delivery || canCall(o)) && <Button variant="ghost" className="min-h-11! px-4! text-[15px]! text-danger!" onClick={() => setCant(o)}>{t("desk.cant")}</Button>}</div>}
           </li>
         ))}
       </ul>
@@ -229,11 +238,12 @@ function Bookings({ s, token, refresh }: P) {
   );
 }
 
-function Money({ s, token }: { s: PartnerState; token: string }) {
+function Money({ s, token, refresh }: P) {
   const t = useTranslations("desk");
   const som = useSom();
-  const { busy, error, run } = useAction(async () => {});
+  const { busy, error, run } = useAction(refresh);
   const [link, setLink] = useState("");
+  const [to, setTo] = useState(s.payoutTo ?? "");
   const w = s.week;
   return (
     <div className="pt-5">
@@ -246,6 +256,7 @@ function Money({ s, token }: { s: PartnerState; token: string }) {
           </dl>
         </section>
       )}
+      {!!s.due && <div className="mb-3 rounded-3xl bg-sun p-5 text-on-sun"><p className="text-xl font-bold">{t("due", { sum: som(s.due) })}</p><p className="mt-1 text-[15px]">{t("dueText")}</p></div>}
       <p className="rounded-2xl bg-sunken px-4 py-3 text-[15px] text-pretty">{t("payoutInfo")}</p>
       {!s.payouts.length && <p className="py-8 text-center text-muted">{t("noPayouts")}</p>}
       <ul className="mt-3 divide-y divide-line">
@@ -253,7 +264,11 @@ function Money({ s, token }: { s: PartnerState; token: string }) {
           <li key={p.id} className="flex items-center justify-between gap-3 py-4"><div><p className="font-bold">{dayMonth(`${p.day}T06:00:00Z`)}</p><p className="text-[15px] text-muted">{som(p.gross)}, {t("fee", { sum: som(p.commission) })}</p></div><div className="text-right"><p className="text-lg font-bold">{som(p.net)}</p><p className={clsx("text-sm font-medium", p.status === "sent" ? "text-brand" : "text-muted")}>{t(p.status)}</p></div></li>
         ))}
       </ul>
-      <section className="mt-6 rounded-3xl bg-surface p-5">
+      <form className="mt-6 rounded-3xl bg-surface p-5" onSubmit={(e) => { e.preventDefault(); run("to", () => api.setPayoutTo(token, to)); }}>
+        <Field label={t("payoutTo")} hint={t("payoutToHint")}><input className="field" maxLength={200} value={to} onChange={(e) => setTo(e.target.value)} /></Field>
+        <Button type="submit" variant="soft" className="mt-3 w-full" busy={busy === "to"} disabled={to.trim().length < 4 || to.trim() === s.payoutTo}>{t(to.trim() && to.trim() === s.payoutTo ? "saved" : "save")}</Button>
+      </form>
+      <section className="mt-4 rounded-3xl bg-surface p-5">
         <h2 className="text-lg font-bold">{t("cashier")}</h2>
         <p className="mt-1 mb-4 text-[15px] text-muted">{t("cashierText")}</p>
         <Button variant="soft" className="w-full" busy={busy === "link"} onClick={() => run("link", async () => setLink(partnerLink(await api.newCashierLink(token))))}>{t("cashierBtn")}</Button>

@@ -1,15 +1,19 @@
-import type { AdminState, Box, BoxInput, Order, PartnerState, PaymentMode, Review, VenueInput, VenueStatus } from "../types";
+import type { AdminState, Box, BoxInput, DeliveryTo, Order, PartnerState, Review, ServerStatus, ShopConfig, VenueInput, VenueStatus } from "../types";
 
 /** Everything the screens need. Implemented by `demo.ts` (on-device data) and `supabase.ts`. Failures throw ApiError. */
 export interface Api {
   demo: boolean;
-  paymentMode(): Promise<PaymentMode>;
+  config(): Promise<ShopConfig>;
   boxes(city: string): Promise<Box[]>;
   box(id: string): Promise<Box | null>;
   reviews(venueId: string): Promise<Review[]>;
   applyVenue(v: VenueInput): Promise<void>;
 
-  reserve(p: { boxId: string; qty: number; name: string; phone: string }): Promise<Order>;
+  /** The price of a courier, valid for ten minutes. */
+  quote(boxId: string, to: DeliveryTo): Promise<{ id: string; fee: number }>;
+  reserve(p: { boxId: string; qty: number; name: string; phone: string; quoteId?: string }): Promise<Order>;
+  /** Address of the provider's payment page. */
+  payUrl(token: string, lang: string): Promise<string>;
   payTest(token: string): Promise<void>;
   orders(tokens: string[]): Promise<Order[]>;
   cancel(token: string): Promise<void>;
@@ -24,6 +28,10 @@ export interface Api {
   setClosedToday(token: string, closed: boolean): Promise<void>;
   removeBox(token: string, boxId: string): Promise<void>;
   redeem(token: string, code: string): Promise<Order>;
+  callCourier(token: string, orderId: string): Promise<void>;
+  /** Asks the server to refresh running deliveries. Never fails. */
+  syncDeliveries(): Promise<void>;
+  setPayoutTo(token: string, text: string): Promise<void>;
   cancelBooking(token: string, orderId: string): Promise<void>;
   /** Issues a till-only link secret and revokes the previous one. */
   newCashierLink(token: string): Promise<string>;
@@ -37,4 +45,10 @@ export interface Api {
   hideBox(token: string, boxId: string, hidden: boolean): Promise<void>;
   markPayoutSent(token: string, payoutId: string): Promise<void>;
   markRefunded(token: string, orderId: string): Promise<void>;
+  markDuesPaid(token: string, venueId: string, sum: number): Promise<void>;
+  markExtraReturned(token: string, txn: string): Promise<void>;
+  serverStatus(): Promise<ServerStatus>;
+  saveConfig(token: string, c: ShopConfig): Promise<void>;
+  /** Once: deletes demo venues and test orders. */
+  goLive(token: string, payment: "at_pickup" | "online"): Promise<void>;
 }

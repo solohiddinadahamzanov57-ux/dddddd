@@ -1,11 +1,13 @@
+import { distanceKm } from "../cities";
+import { MAX_KM, simFee, simState } from "../delivery";
 import { commission, PROMO_MONTHS, PROMO_VENUES } from "../money";
 import { bishkekDay, bishkekISO, isOver, isToday } from "../time";
-import { ApiError, type AdminVenue, type Box, type BoxInput, type Order, type PaymentMode, type Payout, type PublicVenue, type Review, type Venue, type VenueStatus } from "../types";
+import { ApiError, type AdminVenue, type Box, type BoxInput, type Order, type DeliveryTo, type Payout, type PublicVenue, type Review, type Venue, type VenueStatus } from "../types";
 import type { Api } from "./contract";
 import { demoBoxes, demoReviews, demoVenues } from "./seed";
 
 type Row = Omit<Box, "venue"> & { venueId: string };
-type DB = { day: string; venues: AdminVenue[]; boxes: Row[]; orders: (Omit<Order, "box"> & { boxId: string })[]; reviews: Record<string, Review[]>; payouts: Payout[]; closed: string[] };
+type DB = { quotes?: Record<string, { fee: number; to: DeliveryTo }>; day: string; venues: AdminVenue[]; boxes: Row[]; orders: (Omit<Order, "box"> & { boxId: string; courierAt?: string })[]; reviews: Record<string, Review[]>; payouts: Payout[]; closed: string[] };
 
 const uid = () => crypto.randomUUID().replaceAll("-", "");
 const in2Months = () => new Date(Date.now() + PROMO_MONTHS * 30.4 * 864e5).toISOString();
@@ -27,7 +29,7 @@ function seed(): DB {
     orders: [
       ["4821", "Айгерим", 1], ["7350", "Нурлан", 2], ["1946", "Bekzod", 1],
     ].map(([code, name, qty], i) => ({
-      token: `seed${i}`, id: `seed${i}`, code: String(code), status: "reserved" as const, payment: i === 2 ? ("unpaid" as const) : ("paid" as const), qty: Number(qty), amount: 100 * Number(qty), commission: 10 * Number(qty), name: String(name), phone: "+996555000000", stars: null, createdAt: now(), payBy: null, seen: true, problem: null, problemOpen: false, boxId: "b1",
+      token: `seed${i}`, id: `seed${i}`, code: String(code), status: "reserved" as const, payment: i === 2 ? ("unpaid" as const) : ("paid" as const), qty: Number(qty), amount: 100 * Number(qty), commission: 10 * Number(qty), name: String(name), phone: "+996555000000", stars: null, createdAt: now(), payBy: null, seen: true, problem: null, problemOpen: false, delivery: null, boxId: "b1",
     })),
     reviews: Object.fromEntries(venues.map((v) => [v.id, v.reviews ? demoReviews.map(([name, stars, comment]) => ({ name, stars, comment, createdAt: yesterday })) : []])),
     payouts: [{ id: "p1", day: bishkekDay(new Date(Date.now() - 864e5)), gross: 600, commission: 60, net: 540, boxes: 6, status: "sent", venueName: venues[0].name }],
@@ -59,9 +61,17 @@ const toOrder = (db: DB, o: DB["orders"][number]): Order => {
   const { boxId, ...rest } = o;
   return { ...rest, box: toBox(db, db.boxes.find((b) => b.id === boxId)!) };
 };
+function moveCouriers(db: DB) {
+  for (const o of db.orders) {
+    if (!o.delivery || !o.courierAt || o.delivery.state === "delivered") continue;
+    o.delivery.state = simState(o.courierAt);
+    if (o.status === "reserved" && (o.delivery.state === "on_way" || o.delivery.state === "delivered")) o.status = "picked_up";
+  }
+}
 async function tx<T>(fn: (db: DB) => T): Promise<T> {
   await wait();
   const db = load();
+  moveCouriers(db);
   const out = fn(db);
   save(db);
   return out;
@@ -84,13 +94,23 @@ const lastOf = (db: DB): BoxInput | null => {
 
 export const demoApi: Api = {
   demo: true,
-  paymentMode: async (): Promise<PaymentMode> => "test",
+  config: async () => ({ payment: "test", delivery: "test", support: "", operator: "" }),
+  quote: (boxId, to) =>
+    tx((db) => {
+      const km = distanceKm(venueOf(db, (db.boxes.find((b) => b.id === boxId) ?? fail("sold_out")).venueId), to);
+      if (km > MAX_KM) fail("too_far");
+      const id = uid();
+      const fee = simFee(km);
+      (db.quotes ??= {})[id] = { fee, to };
+      return { id, fee };
+    }),
+  payUrl: async () => fail("unknown"),
   boxes: (city) => tx((db) => db.boxes.filter((b) => !b.hidden && !isOver(b) && venueOf(db, b.venueId).city === city && venueOf(db, b.venueId).status === "active").map((b) => toBox(db, b))),
   box: (id) => tx((db) => { const r = db.boxes.find((b) => b.id === id && !b.hidden); return r ? toBox(db, r) : null; }),
   reviews: (id) => tx((db) => db.reviews[id] ?? []),
   applyVenue: (v) => tx((db) => { db.venues.push({ ...v, id: uid(), rating: null, reviews: 0, verified: false, status: "pending", promoUntil: null, demo: true, boxesToday: 0 }); }),
 
-  reserve: ({ boxId, qty, name, phone }) =>
+  reserve: ({ boxId, qty, name, phone, quoteId }) =>
     tx((db) => {
       const r = db.boxes.find((b) => b.id === boxId) ?? fail("sold_out");
       if (isOver(r)) fail("closed");
@@ -98,7 +118,8 @@ export const demoApi: Api = {
       if (db.orders.filter((o) => o.phone === phone && (o.status === "reserved" || o.status === "awaiting_payment")).length >= 2) fail("limit");
       r.left -= qty;
       const promo = !!venueOf(db, r.venueId).promoUntil;
-      const o = { token: uid(), id: uid(), code: String(Math.floor(1000 + Math.random() * 9000)), status: "awaiting_payment" as const, payment: "unpaid" as const, qty, amount: r.price * qty, commission: commission(r.price, qty, promo), name, phone, stars: null, createdAt: now(), payBy: new Date(Date.now() + 10 * 6e4).toISOString(), seen: false, problem: null, problemOpen: false, boxId };
+      const q = quoteId ? (db.quotes?.[quoteId] ?? fail("quote_expired")) : null;
+      const o: DB["orders"][number] = { token: uid(), id: uid(), code: String(Math.floor(1000 + Math.random() * 9000)), status: "awaiting_payment" as const, payment: "unpaid" as const, qty, amount: r.price * qty, commission: commission(r.price, qty, promo), name, phone, stars: null, createdAt: now(), payBy: new Date(Date.now() + 10 * 6e4).toISOString(), seen: false, problem: null, problemOpen: false, delivery: q && { state: "waiting", fee: q.fee, track: null, address: q.to.address }, boxId };
       db.orders.unshift(o);
       return toOrder(db, o);
     }),
@@ -131,7 +152,7 @@ export const demoApi: Api = {
       mine.forEach((o) => (o.seen = true));
       const done = mine.filter((o) => o.status === "picked_up");
       const week = { boxes: 14 + done.reduce((a, o) => a + o.qty, 0), earned: 1260 + done.reduce((a, o) => a + o.amount - o.commission, 0), noShow: 1, buyers: 11 + done.length };
-      return { role: "partner", week, venue: venueOf(db, MINE), closedToday: db.closed.includes(MINE), boxes, last: lastOf(db), orders: mine.map((o) => ({ ...toOrder(db, o), token: "" })), payouts: db.payouts, telegramCode: null };
+      return { role: "partner", week, venue: venueOf(db, MINE), closedToday: db.closed.includes(MINE), boxes, last: lastOf(db), orders: mine.map((o) => ({ ...toOrder(db, o), token: "" })), payouts: db.payouts, telegramCode: null, due: 0, payoutTo: "Finik 0555 000 000" };
     }),
   publish: (_t, b) => tx((db) => insertBox(db, b)),
   repeatLast: () => tx((db) => insertBox(db, lastOf(db) ?? fail("no_last"))),
@@ -139,11 +160,14 @@ export const demoApi: Api = {
   removeBox: (_t, id) => tx((db) => { const r = db.boxes.find((b) => b.id === id)!; r.total -= r.left; r.left = 0; }),
   redeem: (_t, code) =>
     tx((db) => {
-      const o = db.orders.find((x) => x.code === code && x.status === "reserved" && db.boxes.find((b) => b.id === x.boxId)?.venueId === MINE) ?? fail("bad_code");
+      const o = db.orders.find((x) => x.code === code && x.status === "reserved" && !x.delivery && db.boxes.find((b) => b.id === x.boxId)?.venueId === MINE) ?? fail("bad_code");
       const before = toOrder(db, o);
       o.status = "picked_up";
       return before;
     }),
+  callCourier: (_t, id) => tx((db) => { const o = db.orders.find((x) => x.id === id)!; o.courierAt = now(); o.delivery!.state = "searching"; }),
+  syncDeliveries: async () => {},
+  setPayoutTo: async () => {},
   cancelBooking: (_t, id) =>
     tx((db) => {
       const o = db.orders.find((x) => x.id === id)!;
@@ -162,7 +186,7 @@ export const demoApi: Api = {
         refunds: db.orders.filter((o) => o.payment === "refund_due").map((o) => toOrder(db, o)),
         attention: db.orders.filter((o) => o.problemOpen).map((o) => toOrder(db, o)),
         stats: { activeVenues: db.venues.filter((v) => v.status === "active").length, listed: db.boxes.reduce((a, b) => a + b.total, 0), pickedUp: done.reduce((a, o) => a + o.qty, 0), noShow: 0, kept: 0, revenue: done.reduce((a, o) => a + o.amount, 0), commission: done.reduce((a, o) => a + o.commission, 0), avgRating: 4.6 },
-        paymentMode: "test",
+        config: { payment: "test", delivery: "test", support: "", operator: "" }, live: false, demoVenues: db.venues.length, telegram: false, dues: [], extra: [],
       };
     }),
   setVenueStatus: (_t, id, status: VenueStatus) =>
@@ -181,5 +205,10 @@ export const demoApi: Api = {
   newVenueLink: async () => uid(),
   hideBox: (_t, id, hidden) => tx((db) => { db.boxes.find((b) => b.id === id)!.hidden = hidden; }),
   markPayoutSent: (_t, id) => tx((db) => { db.payouts.find((p) => p.id === id)!.status = "sent"; }),
+  markDuesPaid: async () => {},
+  markExtraReturned: async () => {},
+  serverStatus: async () => ({ server: false, finik: null, yandex: false }),
+  saveConfig: async () => {},
+  goLive: async () => {},
   markRefunded: (_t, id) => tx((db) => { db.orders.find((o) => o.id === id)!.payment = "refunded"; }),
 };

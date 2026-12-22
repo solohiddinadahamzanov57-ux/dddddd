@@ -133,7 +133,25 @@
     "testText": "Bu yerda toʻlov sahifasi ochiladi. Hozir bu sinov: pul yechilmaydi.",
     "testBtn": "Toʻlovni imitatsiya qilish",
     "hold": "Boks {time} gacha sizda",
-    "noShow": "Boksni olib ketmasangiz, pul qaytarilmaydi."
+    "noShow": "Boksni olib ketmasangiz, pul qaytarilmaydi.",
+    "how": "Qanday olasiz",
+    "pickup": "Oʻzim olaman",
+    "delivery": "Yetkazish",
+    "deliveryText": "Joy boksni tayyorlagach, Yandex Dostavka kuryeri olish vaqtida yoʻlga chiqadi.",
+    "address": "Yetkazish manzili",
+    "addressPh": "Koʻcha va uy",
+    "addressNote": "Podyezd, qavat, xonadon",
+    "pin": "Uyni xaritada belgilang",
+    "here": "Hozir shu yerdaman",
+    "noGeo": "Telefon joylashuvga ruxsat bermadi. Uyni xaritada belgilang.",
+    "quote": "Yetkazish narxini bilish",
+    "sumBoxes": "Bokslar",
+    "sumDelivery": "Yetkazish",
+    "sumTest": "Narx va kuryer haqiqiy emas: bu sinov.",
+    "noDeliveryRefund": "Kuryer sizni uyda topmasa, boks joyga qaytadi, pul qaytarilmasligi mumkin.",
+    "goPay": "{sum} toʻlash",
+    "finikText": "Toʻlov Finik himoyalangan sahifasida bankingiz ilovasi orqali oʻtadi.",
+    "waiting": "Toʻladingizmi? Tasdiq bir necha soniyada keladi, sahifa oʻzi yangilanadi."
   },
   "order": {
     "title": "Bokslarim",
@@ -171,7 +189,13 @@
     "problemOpen": "Tekshiryapmiz. Telefoningizga javob beramiz.",
     "problemDone": "Murojaatingiz koʻrib chiqildi",
     "saved": "Siz {sum} tejadingiz",
-    "savedBoxes": "Asralgan bokslar: {n}"
+    "savedBoxes": "Asralgan bokslar: {n}",
+    "dSum": "Yetkazish: {sum}",
+    "track": "Kuryer qayerda",
+    "dTo": "Manzil: {address}",
+    "dCode": "Kuryer Yandexdan kelgan SMS kodni soʻraydi.",
+    "dProblem": "Boksni olib kelishmadi",
+    "dIncl": "Shundan yetkazish: {sum}"
   },
   "status": {
     "awaiting_payment": "Toʻlov kutilmoqda",
@@ -195,7 +219,9 @@
     "how2": "Koʻrsatilgan vaqtda keling",
     "how3": "Kodni aytib, olib keting",
     "terms": "Xizmat qoidalari",
-    "privacy": "Maxfiylik"
+    "privacy": "Maxfiylik",
+    "support": "Yordamga yozish",
+    "operator": "Xizmatni koʻrsatadi"
   },
   "join": {
     "title": "Kechga qoldimi? 10 soniyada soting",
@@ -273,7 +299,23 @@
     "wNoShow": "Olinmadi",
     "cashier": "Kassir uchun havola",
     "cashierText": "Unda faqat bronlar va kod kiritish koʻrinadi, daromad koʻrinmaydi. Yangi havola eskisini oʻchiradi.",
-    "cashierBtn": "Havola yaratish"
+    "cashierBtn": "Havola yaratish",
+    "dCall": "Tayyor, kuryer chaqirish",
+    "dAgain": "Kuryerni yana chaqirish",
+    "dFrom": "Kuryerni {time} dan chaqirish mumkin",
+    "d_waiting": "Yetkazish: boksni tayyorlang",
+    "d_searching": "Kuryer qidiryapmiz",
+    "d_to_venue": "Kuryer sizga kelyapti. Boksni unga bering",
+    "d_on_way": "Boks kuryerda",
+    "d_delivered": "Xaridorga yetkazildi",
+    "d_failed": "Kuryer topilmadi",
+    "d_returned": "Kuryer boksni qaytarib kelyapti",
+    "payoutTo": "Toʻlovlarni qayerga oʻtkazish",
+    "payoutToHint": "Finik hisobi yoki bank telefoni va oluvchi ismi",
+    "save": "Saqlash",
+    "saved": "Saqlandi",
+    "due": "Toʻlanadigan komissiya: {sum}",
+    "dueText": "Xaridorlar sizda toʻlagan bokslar uchun. Qayerga oʻtkazishni yozamiz."
   },
   "admin": {
     "title": "Admin",
@@ -311,7 +353,38 @@
     "dismiss": "Qaytarmasdan yopish",
     "verify": "Tekshirilgan deb belgilash",
     "unverify": "Belgini olib tashlash",
-    "sKept": "Toʻlangan, lekin olib ketilmagan"
+    "sKept": "Toʻlangan, lekin olib ketilmagan",
+    "dues": "Komissiya qarzdor joylar",
+    "duesPaid": "Komissiya olindi",
+    "extra": "Ortiqcha toʻlov",
+    "payTo": "Oʻtkazish: {to}",
+    "dFailed": "Yetkazish: kuryer topilmadi",
+    "dWaiting": "Yetkazish: joy kuryer chaqirmadi",
+    "launch": "Ishga tushirish",
+    "live": "Sayt haqiqiy buyurtmalar bilan ishlayapti",
+    "notLive": "Hozir sinov rejimi: {n} ta oʻylab topilgan joy",
+    "cServer": "Ilova serveri",
+    "cFinik": "Finik, toʻlov qabul qilish",
+    "cYandex": "Yandex Dostavka",
+    "cTelegram": "Joylar uchun Telegram-bot",
+    "cOk": "Ulangan",
+    "cBeta": "Sinov kalitlari",
+    "cNo": "Kalitlar yoʻq",
+    "payment": "Toʻlov",
+    "p_test": "Imitatsiya",
+    "p_at_pickup": "Joyda",
+    "p_online": "Onlayn, Finik",
+    "d_off": "Oʻchiq",
+    "d_test": "Imitatsiya",
+    "d_on": "Yandex",
+    "support": "Yordam telefoni (WhatsApp)",
+    "operator": "Xizmatni kim koʻrsatadi: YaTT yoki MChJ, INN",
+    "go": "Demoni oʻchirib, ishni boshlash",
+    "goText": "Barcha oʻylab topilgan joylar, sinov bronlari va toʻlovlari oʻchadi. Ularni qaytarib boʻlmaydi. Haqiqiy joylar qoladi.",
+    "goPay": "Ishga tushgandan keyin toʻlov: {mode}",
+    "goNeed": "Avval yordam telefoni va YaTT nomini saqlang.",
+    "keys": "Finik uchun kalit yaratish",
+    "keysText": "Ikkita fayl yuklanadi. finik_public.pem ni Finik kabinetiga yuklang. finik_private.pem matnini Vercel sozlamalariga qoʻying va hech kimga yubormang."
   },
   "error": {
     "sold_out": "Boshqa birov ulgurdi. Bu boks tugadi.",
@@ -325,6 +398,19 @@
     "bad_window": "Tugash vaqti boshlanishidan keyin va kelajakda boʻlishi kerak.",
     "no_last": "Oldingi boks yoʻq. Birinchisini yarating.",
     "expired": "Toʻlov vaqti tugadi. Qayta bron qiling.",
-    "unknown": "Boʻlmadi. Internetni tekshirib, qayta urining."
+    "unknown": "Boʻlmadi. Internetni tekshirib, qayta urining.",
+    "no_delivery": "Yetkazish hozir mavjud emas. Boksni oʻzingiz olishingiz mumkin.",
+    "too_far": "Juda uzoq: joydan 15 km gacha yetkazamiz.",
+    "quote_expired": "Yetkazish narxi eskirdi. Qaytadan biling.",
+    "changed": "Summa oʻzgardi. Qayta tekshiring."
+  },
+  "dlv": {
+    "waiting": "Joy boksni tayyorlamoqda",
+    "searching": "Kuryer qidiryapmiz",
+    "to_venue": "Kuryer joyga ketyapti",
+    "on_way": "Kuryer sizga kelyapti",
+    "delivered": "Yetkazildi",
+    "failed": "Kuryer topilmadi, yana urinib koʻramiz",
+    "returned": "Kuryer boksni joyga qaytaryapti"
   }
 }

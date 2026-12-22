@@ -1,5 +1,5 @@
 // The whole journey against the real database: buyer, owner, cashier and admin on separate phones.
-// Needs payment mode "test", demo venues and an admin secret. Leaves test orders behind (supabase/go-live.sql removes them).
+// Needs payment mode "test", demo venues and an admin secret. Leaves test orders behind (going live removes them).
 // Usage: BASE=... ADMIN_FILE=/path/to/secret [SHARE=<vercel share url>] node e2e/live.mjs
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -100,6 +100,24 @@ await boss.getByText(`Жалоба ${name}`).waitFor({ state: "detached" });
 await buyer.reload();
 await buyer.getByText("Возврат оформляется").waitFor();
 step("complaint reaches admin and is refunded");
+
+await buyer.goto(boxUrl);
+await buyer.getByRole("button", { name: /Забронировать/ }).click();
+await buyer.getByRole("button", { name: "Доставка" }).click();
+await buyer.getByLabel("Адрес доставки").fill("ул. Проверочная, 1");
+await buyer.locator(".leaflet-container").click({ position: { x: 60, y: 60 } });
+await buyer.getByRole("button", { name: "Узнать цену доставки" }).click();
+await buyer.getByText(/Доставка: \d+ сом/).waitFor();
+await buyer.getByRole("button", { name: /Оплатить/ }).click();
+await buyer.getByRole("button", { name: "Имитировать оплату" }).click();
+await buyer.getByRole("status").getByText("Заведение собирает бокс").waitFor();
+await till.reload();
+assert.ok(!(await till.locator("main").textContent()).includes("Проверочная"), "the venue sees the buyer's address");
+await till.getByRole("button", { name: "Собрано, вызвать курьера" }).click();
+await till.getByText("Ищем курьера").waitFor();
+await buyer.reload();
+await buyer.getByRole("status").getByText("Доставлено").waitFor({ timeout: 110_000 });
+step("delivery is quoted, called by the cashier and tracked to the door (simulated)");
 
 await owner.getByRole("button", { name: "Закрыть" }).click();
 await owner.getByRole("tab", { name: "Сегодня" }).click();
