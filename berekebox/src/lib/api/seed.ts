@@ -19,14 +19,16 @@ export const demoVenues: [string, string, Category, string, string, number, numb
   ["v15", "Самса-Центр", "samsa", "jalal-abad", "ул. Эркин-Тоо, 40", 40.9302, 72.9969, 4.5, 24],
 ];
 
-/** [venue, price, value, total, left, start, end, note], times in Bishkek. */
-export const demoBoxes: [string, number, number, number, number, string, string, string][] = [
+/** [venue, price, value, total, left, start, end, note, exact product name?, days until best-before?], times in Bishkek. */
+export const demoBoxes: [string, number, number, number, number, string, string, string, string?, number?][] = [
   ["v1", 100, 240, 6, 2, "18:00", "21:00", "4–5 шт."],
   ["v2", 150, 360, 8, 5, "17:30", "20:30", "3–4 шт."],
   ["v3", 250, 560, 4, 1, "19:00", "21:30", ""],
   ["v4", 150, 420, 5, 3, "20:00", "22:00", "2–3 шт."],
   ["v5", 150, 330, 10, 7, "20:30", "22:30", "≈ 500 г"],
   ["v6", 250, 600, 5, 4, "09:00", "23:30", "≈ 3 кг"],
+  ["v6", 90, 140, 12, 9, "09:00", "23:30", "0,9 л", "Кефир 2,5%", 2],
+  ["v6", 120, 190, 6, 5, "09:00", "23:30", "1 кг", "Бананы", 1],
   ["v7", 100, 220, 8, 6, "10:00", "23:00", "4–6 шт."],
   ["v8", 250, 700, 3, 0, "18:30", "20:30", ""],
   ["v9", 150, 380, 7, 3, "19:00", "21:00", ""],
@@ -34,6 +36,7 @@ export const demoBoxes: [string, number, number, number, number, string, string,
   ["v11", 100, 260, 9, 8, "09:00", "23:30", "3 шт."],
   ["v12", 150, 340, 6, 4, "20:00", "22:00", ""],
   ["v13", 250, 640, 4, 1, "18:00", "22:00", ""],
+  ["v13", 150, 240, 8, 6, "09:00", "23:00", "200 г", "Сыр сулугуни", 3],
   ["v14", 100, 230, 6, 4, "10:00", "23:00", "4–5 шт."],
   ["v15", 100, 250, 5, 2, "17:00", "20:00", ""],
 ];
