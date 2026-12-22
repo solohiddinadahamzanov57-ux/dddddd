@@ -35,6 +35,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 // Runs before paint so a dark-theme phone never flashes white.
 const themeScript = `(function(){try{var t=localStorage.getItem("bb:theme")}catch(e){}var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=d?"dark":"light"})()`;
 
+// Chrome may offer installation before React starts; components/install.tsx picks the event up.
+const installScript = `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.bbInstall=e;dispatchEvent(new Event("bb:install"))});addEventListener("appinstalled",function(){window.bbInstall=null;dispatchEvent(new Event("bb:install"))})`;
+
 export default async function Layout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -42,7 +45,8 @@ export default async function Layout({ children, params }: { children: React.Rea
   return (
     <html lang={locale} className={`${onest.variable} ${unbounded.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + ";" + installScript }} />
+        <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
       </head>
       <body className="min-h-dvh antialiased">
         <NextIntlClientProvider>

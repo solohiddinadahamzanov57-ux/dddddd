@@ -411,3 +411,13 @@ admin.qrFile|Скриншот QR из приложения банка|Банк �
 admin.qrName|Имя получателя в банке|Банктагы алуучунун аты|Bankdagi oluvchi ismi|Recipient name in the bank
 admin.qrNameHint|Покупатель сверит его перед переводом|Кардар которуудан мурун текшерет|Xaridor oʻtkazishdan oldin solishtiradi|The buyer checks it before sending
 admin.qrBad|QR на картинке не читается. Обрежьте скриншот по краям кода.|Сүрөттөгү QR окулбайт. Скриншотту коддун чети менен кесиңиз.|Rasmdagi QR oʻqilmadi. Skrinshotni kod chetlaridan kesing.|Can’t read a QR in this picture. Crop the screenshot around the code.
+install.title|BerekeBox на вашем телефоне|BerekeBox телефонуңузда|BerekeBox telefoningizda|BerekeBox on your phone
+install.text|Откроется с иконки, как обычное приложение. Код выдачи виден даже без интернета.|Иконкадан кадимки колдонмодой ачылат. Алуу коду интернетсиз да көрүнөт.|Oddiy ilova kabi ikonkadan ochiladi. Olish kodi internetsiz ham koʻrinadi.|Opens from an icon like any app. Your pickup code shows even offline.
+install.btn|Установить приложение|Колдонмону орнотуу|Ilovani oʻrnatish|Install the app
+install.ios1|Откройте сайт в Safari и нажмите «Поделиться»: квадрат со стрелкой вверх|Сайтты Safari’де ачып, «Бөлүшүү» баскычын басыңыз: өйдө караган жебелүү чарчы|Saytni Safari’da ochib, «Ulashish» tugmasini bosing: yuqoriga qaragan strelkali kvadrat|Open the site in Safari and tap Share: the square with an arrow pointing up
+install.ios2|Выберите «На экран «Домой»»|«На экран «Домой»» дегенди тандаңыз|«На экран «Домой»» bandini tanlang|Choose “Add to Home Screen”
+install.ios3|Нажмите «Добавить»|«Добавить» дегенди басыңыз|«Добавить» tugmasini bosing|Tap “Add”
+install.app1|Откройте меню этого окна: три точки в углу|Бул терезенин менюсун ачыңыз: бурчтагы үч чекит|Shu oynaning menyusini oching: burchakdagi uch nuqta|Open this window’s menu: the three dots in the corner
+install.app2|Выберите «Открыть в браузере» и установите приложение оттуда|«Браузерде ачуу» дегенди тандап, колдонмону ошол жерден орнотуңуз|«Brauzerda ochish» ni tanlab, ilovani oʻsha yerdan oʻrnating|Choose “Open in browser” and install the app from there
+install.menu1|Откройте меню браузера: обычно это три точки в углу|Браузердин менюсун ачыңыз: көбүнчө бурчтагы үч чекит|Brauzer menyusini oching: odatda burchakdagi uch nuqta|Open the browser menu: usually three dots in the corner
+install.menu2|Выберите «Установить приложение» или «Добавить на главный экран»|«Колдонмону орнотуу» же «Башкы экранга кошуу» дегенди тандаңыз|«Ilovani oʻrnatish» yoki «Asosiy ekranga qoʻshish» ni tanlang|Choose “Install app” or “Add to Home screen”

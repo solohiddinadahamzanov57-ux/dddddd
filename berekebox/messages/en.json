@@ -447,5 +447,17 @@
     "delivered": "Delivered",
     "failed": "No courier yet, trying again",
     "returned": "Courier is returning the box to the venue"
+  },
+  "install": {
+    "title": "BerekeBox on your phone",
+    "text": "Opens from an icon like any app. Your pickup code shows even offline.",
+    "btn": "Install the app",
+    "ios1": "Open the site in Safari and tap Share: the square with an arrow pointing up",
+    "ios2": "Choose “Add to Home Screen”",
+    "ios3": "Tap “Add”",
+    "app1": "Open this window’s menu: the three dots in the corner",
+    "app2": "Choose “Open in browser” and install the app from there",
+    "menu1": "Open the browser menu: usually three dots in the corner",
+    "menu2": "Choose “Install app” or “Add to Home screen”"
   }
 }

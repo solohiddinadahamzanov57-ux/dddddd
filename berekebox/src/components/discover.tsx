@@ -13,6 +13,7 @@ import { isOpen } from "@/lib/time";
 import { categories, type Category } from "@/lib/types";
 import { BoxArt } from "./art";
 import { BoxCard, CardSkeleton, useBoxName } from "./box-card";
+import { InstallBar } from "./install";
 import { CityPicker, useCity } from "./pickers";
 import { btn, Button, Chip, Empty, Notice, Sheet, useSom } from "./ui";
 
@@ -73,6 +74,7 @@ export function Discover() {
         </header>
 
         {view === "list" && <h1 className="mt-2 mb-4 text-[1.75rem] leading-tight font-extrabold text-balance md:text-4xl">{t("home.hello")}</h1>}
+        {view === "list" && <InstallBar />}
         <div className="relative mt-2">
           <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" />
           <input value={q} onChange={(e) => setQ(e.target.value)} type="search" enterKeyHint="search" aria-label={t("home.search")} placeholder={t("home.search")} className="field pr-12 pl-12 [&::-webkit-search-cancel-button]:hidden" />

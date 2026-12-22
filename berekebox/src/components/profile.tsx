@@ -5,6 +5,7 @@ import useSWR from "swr";
 import { Link } from "@/i18n/routing";
 import { api } from "@/lib/api";
 import { useDevice, write } from "@/lib/device";
+import { InstallCard } from "./install";
 import { CityPicker, LanguagePicker } from "./pickers";
 import { Chip, PageHead } from "./ui";
 
@@ -22,6 +23,7 @@ export function Profile() {
         <span className="flex-1"><b className="block text-lg leading-snug">{t(partner ? "profile.partnerApp" : "profile.partner")}</b>{!partner && <span className="mt-1 block text-[15px]">{t("profile.partnerText")}</span>}</span>
         <ChevronRight className="size-6" />
       </Link>
+      <InstallCard />
       <section><h2 className="mb-3 text-lg font-bold">{t("start.language")}</h2><LanguagePicker /></section>
       <section>
         <h2 className="mb-3 text-lg font-bold">{t("profile.theme")}</h2>

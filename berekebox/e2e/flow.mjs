@@ -24,6 +24,12 @@ await shot(p, "01-welcome");
 await p.getByRole("button", { name: "Показать боксы" }).click();
 await p.getByText("Все боксы").waitFor();
 await shot(p, "02-home");
+await p.getByRole("button", { name: "Установить приложение" }).click();
+await p.getByText("Откройте меню браузера").waitFor();
+await p.getByRole("button", { name: "Закрыть" }).last().click();
+await p.evaluate(() => dispatchEvent(Object.assign(new Event("beforeinstallprompt", { cancelable: true }), { prompt: async () => { window.asked = true; }, userChoice: Promise.resolve({ outcome: "accepted" }) })));
+await p.getByRole("button", { name: "Установить приложение" }).click();
+assert.ok(await p.evaluate(() => window.asked), "the browser's install dialog was not opened");
 await p.getByRole("button", { name: "Карта" }).click();
 await p.locator(".pin").first().click();
 await shot(p, "03-map");
@@ -201,6 +207,17 @@ async function transfer() {
   await shot(p, "54-balance");
 }
 
+async function iphone() {
+  const p = await open({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1" });
+  await p.goto(`${BASE}/ru/profile`);
+  await p.evaluate(() => localStorage.setItem("bb:welcomed", "1"));
+  await p.reload();
+  await shot(p, "60-profile-install");
+  await p.getByRole("button", { name: "Установить приложение" }).click();
+  await p.getByText("На экран «Домой»").waitFor();
+  await shot(p, "61-install-ios");
+}
+
 async function language(l) {
   const p = await open();
   await p.goto(`${BASE}/${l}`);
@@ -222,7 +239,7 @@ await d.getByText("All boxes").waitFor();
 await shot(d, "30-desktop-dark");
 }
 
-await Promise.all([buyer(), venueAndAdmin(), delivery(), transfer(), language("ky"), language("uz"), language("en"), desktop()]);
+await Promise.all([buyer(), venueAndAdmin(), delivery(), transfer(), iphone(), language("ky"), language("uz"), language("en"), desktop()]);
 await browser.close();
 assert.deepEqual([...new Set(errors)], []);
 console.log("flow ok");

@@ -447,5 +447,17 @@
     "delivered": "Yetkazildi",
     "failed": "Kuryer topilmadi, yana urinib koʻramiz",
     "returned": "Kuryer boksni joyga qaytaryapti"
+  },
+  "install": {
+    "title": "BerekeBox telefoningizda",
+    "text": "Oddiy ilova kabi ikonkadan ochiladi. Olish kodi internetsiz ham koʻrinadi.",
+    "btn": "Ilovani oʻrnatish",
+    "ios1": "Saytni Safari’da ochib, «Ulashish» tugmasini bosing: yuqoriga qaragan strelkali kvadrat",
+    "ios2": "«На экран «Домой»» bandini tanlang",
+    "ios3": "«Добавить» tugmasini bosing",
+    "app1": "Shu oynaning menyusini oching: burchakdagi uch nuqta",
+    "app2": "«Brauzerda ochish» ni tanlab, ilovani oʻsha yerdan oʻrnating",
+    "menu1": "Brauzer menyusini oching: odatda burchakdagi uch nuqta",
+    "menu2": "«Ilovani oʻrnatish» yoki «Asosiy ekranga qoʻshish» ni tanlang"
   }
 }
