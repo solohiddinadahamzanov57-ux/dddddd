@@ -119,8 +119,8 @@
     "phone": "Phone",
     "phoneHint": "The venue will only call if something changes",
     "method": "Payment",
-    "mbank": "MBank",
-    "mbankHint": "Pay now, in the app",
+    "online": "Online",
+    "onlineHint": "By card or with your bank app",
     "atPickup": "At pickup",
     "atPickupHint": "Cash or the venue’s QR code",
     "total": "Total",
@@ -130,9 +130,10 @@
     "noCancel": "Pickup has started, so this can’t be cancelled.",
     "agree": "By reserving you accept the",
     "testTitle": "Test payment",
-    "testText": "MBank will open here. This is a test: no money is taken.",
+    "testText": "The payment page will open here. This is a test: no money is taken.",
     "testBtn": "Simulate payment",
-    "hold": "Held for you until {time}"
+    "hold": "Held for you until {time}",
+    "noShow": "If you don’t collect your box, the money isn’t refunded."
   },
   "order": {
     "title": "My boxes",
@@ -152,7 +153,7 @@
     "cancel": "Cancel reservation",
     "cancelAsk": "Cancel this reservation?",
     "cancelText": "The box will go back on sale.",
-    "cancelRefund": "The box will go back on sale and the money to your MBank account.",
+    "cancelRefund": "The box will go back on sale and the money will go back the way you paid.",
     "keep": "Keep it",
     "rate": "How was your box?",
     "comment": "What was inside? (optional)",
@@ -246,7 +247,7 @@
     "takeCash": "Collect payment: {sum}",
     "prepaid": "Already paid",
     "noBookings": "No bookings yet",
-    "payoutInfo": "Every night we total the collected boxes paid through MBank and transfer your share.",
+    "payoutInfo": "Every night we total the collected boxes paid online and transfer your share. Uncollected boxes are not paid out.",
     "noPayouts": "Your first payout appears the night after your first handover",
     "pending": "Awaiting transfer",
     "sent": "Transferred",
@@ -309,7 +310,8 @@
     "refund": "Refund",
     "dismiss": "Close without refund",
     "verify": "Mark as verified",
-    "unverify": "Remove verified mark"
+    "unverify": "Remove verified mark",
+    "sKept": "Paid but not collected"
   },
   "error": {
     "sold_out": "Someone got there first. This box is gone.",

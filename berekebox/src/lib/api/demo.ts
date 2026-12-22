@@ -161,7 +161,7 @@ export const demoApi: Api = {
         payouts: db.payouts,
         refunds: db.orders.filter((o) => o.payment === "refund_due").map((o) => toOrder(db, o)),
         attention: db.orders.filter((o) => o.problemOpen).map((o) => toOrder(db, o)),
-        stats: { activeVenues: db.venues.filter((v) => v.status === "active").length, listed: db.boxes.reduce((a, b) => a + b.total, 0), pickedUp: done.reduce((a, o) => a + o.qty, 0), noShow: 0, revenue: done.reduce((a, o) => a + o.amount, 0), commission: done.reduce((a, o) => a + o.commission, 0), avgRating: 4.6 },
+        stats: { activeVenues: db.venues.filter((v) => v.status === "active").length, listed: db.boxes.reduce((a, b) => a + b.total, 0), pickedUp: done.reduce((a, o) => a + o.qty, 0), noShow: 0, kept: 0, revenue: done.reduce((a, o) => a + o.amount, 0), commission: done.reduce((a, o) => a + o.commission, 0), avgRating: 4.6 },
         paymentMode: "test",
       };
     }),

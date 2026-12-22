@@ -68,8 +68,8 @@ export type Order = {
 
 export type Review = { name: string; stars: number; comment: string; createdAt: string };
 export type Payout = { id: string; day: string; gross: number; commission: number; net: number; boxes: number; status: "pending" | "sent"; venueName: string };
-/** at_pickup: pay the venue directly. test: simulated MBank screen, no money moves. mbank: real acquiring. */
-export type PaymentMode = "at_pickup" | "test" | "mbank";
+/** at_pickup: pay the venue directly. test: simulated payment page, no money moves. online: a real payment provider. */
+export type PaymentMode = "at_pickup" | "test" | "online";
 
 export type BoxInput = Pick<Box, "kind" | "title" | "bestBefore"> & { price: number; value: number; qty: number; start: string; end: string; note: string; category: Category };
 export type VenueInput = { name: string; category: Category; city: string; address: string; lat: number; lng: number; contact: string; phone: string };
@@ -85,7 +85,7 @@ export type AdminState = {
   refunds: Order[];
   /** Complaints, and bookings a venue has not looked at shortly before pickup. */
   attention: Order[];
-  stats: { activeVenues: number; listed: number; pickedUp: number; noShow: number; revenue: number; commission: number; avgRating: number | null };
+  stats: { activeVenues: number; listed: number; pickedUp: number; noShow: number; /** Prepaid no-shows: the platform keeps the whole amount. */ kept: number; revenue: number; commission: number; avgRating: number | null };
   paymentMode: PaymentMode;
 };
 

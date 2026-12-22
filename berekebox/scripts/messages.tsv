@@ -90,8 +90,8 @@ pay.name|Ваше имя|Атыңыз|Ismingiz|Your name
 pay.phone|Телефон|Телефон|Telefon|Phone
 pay.phoneHint|Заведение позвонит, только если что-то изменится|Жай бир нерсе өзгөрсө гана чалат|Joy faqat biror narsa oʻzgarsa qoʻngʻiroq qiladi|The venue will only call if something changes
 pay.method|Оплата|Төлөм|Toʻlov|Payment
-pay.mbank|MBank|MBank|MBank|MBank
-pay.mbankHint|Оплата сразу, в приложении|Дароо, колдонмодо төлөө|Darhol, ilovada toʻlash|Pay now, in the app
+pay.online|Онлайн|Онлайн|Onlayn|Online
+pay.onlineHint|Картой или через приложение банка|Карта же банктын колдонмосу аркылуу|Karta yoki bank ilovasi orqali|By card or with your bank app
 pay.atPickup|При получении|Алып жатканда|Olishda|At pickup
 pay.atPickupHint|Наличными или по QR заведения|Накталай же жайдын QR коду менен|Naqd yoki joyning QR kodi orqali|Cash or the venue's QR code
 pay.total|Итого|Жалпы|Jami|Total
@@ -101,7 +101,7 @@ pay.cancelRule|Отменить можно бесплатно до {time}.|{time
 pay.noCancel|Выдача уже идёт, отменить бронь будет нельзя.|Берүү башталды, бронду жокко чыгарууга болбойт.|Berish boshlangan, bronni bekor qilib boʻlmaydi.|Pickup has started, so this can't be cancelled.
 pay.agree|Бронируя, вы принимаете|Брондоо менен сиз кабыл аласыз:|Bron qilish bilan siz qabul qilasiz:|By reserving you accept the
 pay.testTitle|Тестовая оплата|Сыноо төлөмү|Sinov toʻlovi|Test payment
-pay.testText|Здесь откроется MBank. Сейчас это проверка: деньги не списываются.|Бул жерде MBank ачылат. Азыр бул сыноо: акча алынбайт.|Bu yerda MBank ochiladi. Hozir bu sinov: pul yechilmaydi.|MBank will open here. This is a test: no money is taken.
+pay.testText|Здесь откроется страница оплаты. Сейчас это проверка: деньги не списываются.|Бул жерде төлөм барагы ачылат. Азыр бул сыноо: акча алынбайт.|Bu yerda toʻlov sahifasi ochiladi. Hozir bu sinov: pul yechilmaydi.|The payment page will open here. This is a test: no money is taken.
 pay.testBtn|Имитировать оплату|Төлөмдү имитациялоо|Toʻlovni imitatsiya qilish|Simulate payment
 pay.hold|Бокс за вами до {time}|Бокс {time} чейин сизде|Boks {time} gacha sizda|Held for you until {time}
 order.title|Мои боксы|Боксторум|Bokslarim|My boxes
@@ -121,7 +121,7 @@ order.boxes|{n} шт.|{n} даана|{n} dona|×{n}
 order.cancel|Отменить бронь|Бронду жокко чыгаруу|Bronni bekor qilish|Cancel reservation
 order.cancelAsk|Отменить бронь?|Бронду жокко чыгарасызбы?|Bronni bekor qilasizmi?|Cancel this reservation?
 order.cancelText|Бокс вернётся в продажу.|Бокс кайра сатууга чыгат.|Boks yana sotuvga chiqadi.|The box will go back on sale.
-order.cancelRefund|Бокс вернётся в продажу, а деньги на ваш счёт MBank.|Бокс кайра сатууга чыгат, акча MBank эсебиңизге кайтат.|Boks yana sotuvga chiqadi, pul MBank hisobingizga qaytadi.|The box will go back on sale and the money to your MBank account.
+order.cancelRefund|Бокс вернётся в продажу, а деньги вернутся тем же способом, каким вы платили.|Бокс кайра сатууга чыгат, акча кандай төлөсөңүз, ошондой жол менен кайтат.|Boks yana sotuvga chiqadi, pul qanday toʻlagan boʻlsangiz, shunday qaytadi.|The box will go back on sale and the money will go back the way you paid.
 order.keep|Оставить|Калтыруу|Qoldirish|Keep it
 order.rate|Как вам бокс?|Бокс жактыбы?|Boks yoqdimi?|How was your box?
 order.comment|Что было внутри? (необязательно)|Ичинде эмне бар экен? (милдеттүү эмес)|Ichida nima bor ekan? (ixtiyoriy)|What was inside? (optional)
@@ -197,7 +197,7 @@ desk.given|Выдано: {name}, {n} шт.|Берилди: {name}, {n} даан�
 desk.takeCash|Возьмите оплату: {sum}|Төлөм алыңыз: {sum}|Toʻlov oling: {sum}|Collect payment: {sum}
 desk.prepaid|Уже оплачено|Төлөнгөн|Toʻlangan|Already paid
 desk.noBookings|Броней пока нет|Азырынча брон жок|Hozircha bron yoʻq|No bookings yet
-desk.payoutInfo|Каждую ночь считаем выданные боксы, оплаченные через MBank, и переводим вашу долю.|Ар түнү MBank аркылуу төлөнгөн, берилген боксторду эсептеп, үлүшүңүздү которобуз.|Har kecha MBank orqali toʻlangan va berilgan bokslarni hisoblab, ulushingizni oʻtkazamiz.|Every night we total the collected boxes paid through MBank and transfer your share.
+desk.payoutInfo|Каждую ночь считаем выданные боксы, оплаченные онлайн, и переводим вашу долю. За боксы, которые не забрали, выплаты нет.|Ар түнү онлайн төлөнгөн, берилген боксторду эсептеп, үлүшүңүздү которобуз. Алынбаган бокстор үчүн төлөм жок.|Har kecha onlayn toʻlangan va berilgan bokslarni hisoblab, ulushingizni oʻtkazamiz. Olib ketilmagan bokslar uchun toʻlov yoʻq.|Every night we total the collected boxes paid online and transfer your share. Uncollected boxes are not paid out.
 desk.noPayouts|Первая выплата появится ночью после первой выдачи|Биринчи төлөм биринчи берүүдөн кийинки түнү чыгат|Birinchi toʻlov birinchi berishdan keyingi kechada chiqadi|Your first payout appears the night after your first handover
 desk.pending|Ожидает перевода|Которууну күтүүдө|Oʻtkazma kutilmoqda|Awaiting transfer
 desk.sent|Переведено|Которулду|Oʻtkazildi|Transferred
@@ -290,3 +290,5 @@ admin.refund|Вернуть деньги|Акчаны кайтаруу|Pulni qay
 admin.dismiss|Закрыть без возврата|Кайтарбай жабуу|Qaytarmasdan yopish|Close without refund
 admin.verify|Отметить проверенным|Текшерилди деп белгилөө|Tekshirilgan deb belgilash|Mark as verified
 admin.unverify|Снять отметку|Белгини алып салуу|Belgini olib tashlash|Remove verified mark
+pay.noShow|Если не прийти за боксом, деньги не возвращаются.|Боксту алганы келбесеңиз, акча кайтарылбайт.|Boksni olib ketmasangiz, pul qaytarilmaydi.|If you don't collect your box, the money isn't refunded.
+admin.sKept|Оплачено, но не забрали|Төлөнгөн, бирок алынган жок|Toʻlangan, lekin olib ketilmagan|Paid but not collected

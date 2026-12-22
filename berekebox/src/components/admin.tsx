@@ -42,7 +42,7 @@ export function Admin() {
   const act = (key: string, label: string, fn: () => Promise<unknown>, variant: "soft" | "ghost" | "danger" | "primary" = "ghost") => <Button key={key} variant={variant} className={small} busy={busy === key} onClick={() => run(key, fn)}>{label}</Button>;
   const pending = s.venues.filter((v) => v.status === "pending");
   const stats: [string, string][] = [
-    [t("admin.sFee"), som(s.stats.commission)], [t("admin.sRevenue"), som(s.stats.revenue)], [t("admin.sPicked"), String(s.stats.pickedUp)], [t("admin.sListed"), String(s.stats.listed)], [t("admin.sNoShow"), String(s.stats.noShow)], [t("admin.sActive"), String(s.stats.activeVenues)], [t("admin.sRating"), s.stats.avgRating?.toFixed(1) ?? "–"],
+    [t("admin.sFee"), som(s.stats.commission)], [t("admin.sRevenue"), som(s.stats.revenue)], [t("admin.sPicked"), String(s.stats.pickedUp)], [t("admin.sListed"), String(s.stats.listed)], [t("admin.sNoShow"), String(s.stats.noShow)], [t("admin.sKept"), som(s.stats.kept)], [t("admin.sActive"), String(s.stats.activeVenues)], [t("admin.sRating"), s.stats.avgRating?.toFixed(1) ?? "–"],
   ];
 
   return (

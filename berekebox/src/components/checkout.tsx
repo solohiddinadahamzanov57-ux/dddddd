@@ -72,10 +72,10 @@ function Form({ box }: { box: Box }) {
         <p className="mb-1.5 text-[15px] font-medium">{t("pay.method")}</p>
         <div className="flex items-center gap-3 rounded-2xl border-[1.5px] border-brand bg-brand-soft p-4">
           {online ? <Smartphone className="size-6 text-brand" /> : <Banknote className="size-6 text-brand" />}
-          <div><p className="font-semibold">{t(online ? "pay.mbank" : "pay.atPickup")}</p><p className="text-sm text-muted">{t(online ? "pay.mbankHint" : "pay.atPickupHint")}</p></div>
+          <div><p className="font-semibold">{t(online ? "pay.online" : "pay.atPickup")}</p><p className="text-sm text-muted">{t(online ? "pay.onlineHint" : "pay.atPickupHint")}</p></div>
         </div>
       </div>
-      <p className="text-[15px] text-muted">{isOpen(box) ? t("pay.noCancel") : t("pay.cancelRule", { time: hhmm(box.start) })} {t("pay.agree")} <Link href="/terms" className="underline">{t("profile.terms")}</Link>.</p>
+      <p className="text-[15px] text-muted">{isOpen(box) ? t("pay.noCancel") : t("pay.cancelRule", { time: hhmm(box.start) })} {online && <b className="font-semibold text-ink">{t("pay.noShow")} </b>}{t("pay.agree")} <Link href="/terms" className="underline">{t("profile.terms")}</Link>.</p>
       {error && <Notice>{error}</Notice>}
       <Button type="submit" busy={busy} disabled={!mode} className="w-full">{t(online ? "pay.payBtn" : "pay.reserveBtn", { sum: total })}</Button>
     </form>

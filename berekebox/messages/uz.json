@@ -119,8 +119,8 @@
     "phone": "Telefon",
     "phoneHint": "Joy faqat biror narsa oʻzgarsa qoʻngʻiroq qiladi",
     "method": "Toʻlov",
-    "mbank": "MBank",
-    "mbankHint": "Darhol, ilovada toʻlash",
+    "online": "Onlayn",
+    "onlineHint": "Karta yoki bank ilovasi orqali",
     "atPickup": "Olishda",
     "atPickupHint": "Naqd yoki joyning QR kodi orqali",
     "total": "Jami",
@@ -130,9 +130,10 @@
     "noCancel": "Berish boshlangan, bronni bekor qilib boʻlmaydi.",
     "agree": "Bron qilish bilan siz qabul qilasiz:",
     "testTitle": "Sinov toʻlovi",
-    "testText": "Bu yerda MBank ochiladi. Hozir bu sinov: pul yechilmaydi.",
+    "testText": "Bu yerda toʻlov sahifasi ochiladi. Hozir bu sinov: pul yechilmaydi.",
     "testBtn": "Toʻlovni imitatsiya qilish",
-    "hold": "Boks {time} gacha sizda"
+    "hold": "Boks {time} gacha sizda",
+    "noShow": "Boksni olib ketmasangiz, pul qaytarilmaydi."
   },
   "order": {
     "title": "Bokslarim",
@@ -152,7 +153,7 @@
     "cancel": "Bronni bekor qilish",
     "cancelAsk": "Bronni bekor qilasizmi?",
     "cancelText": "Boks yana sotuvga chiqadi.",
-    "cancelRefund": "Boks yana sotuvga chiqadi, pul MBank hisobingizga qaytadi.",
+    "cancelRefund": "Boks yana sotuvga chiqadi, pul qanday toʻlagan boʻlsangiz, shunday qaytadi.",
     "keep": "Qoldirish",
     "rate": "Boks yoqdimi?",
     "comment": "Ichida nima bor ekan? (ixtiyoriy)",
@@ -246,7 +247,7 @@
     "takeCash": "Toʻlov oling: {sum}",
     "prepaid": "Toʻlangan",
     "noBookings": "Hozircha bron yoʻq",
-    "payoutInfo": "Har kecha MBank orqali toʻlangan va berilgan bokslarni hisoblab, ulushingizni oʻtkazamiz.",
+    "payoutInfo": "Har kecha onlayn toʻlangan va berilgan bokslarni hisoblab, ulushingizni oʻtkazamiz. Olib ketilmagan bokslar uchun toʻlov yoʻq.",
     "noPayouts": "Birinchi toʻlov birinchi berishdan keyingi kechada chiqadi",
     "pending": "Oʻtkazma kutilmoqda",
     "sent": "Oʻtkazildi",
@@ -309,7 +310,8 @@
     "refund": "Pulni qaytarish",
     "dismiss": "Qaytarmasdan yopish",
     "verify": "Tekshirilgan deb belgilash",
-    "unverify": "Belgini olib tashlash"
+    "unverify": "Belgini olib tashlash",
+    "sKept": "Toʻlangan, lekin olib ketilmagan"
   },
   "error": {
     "sold_out": "Boshqa birov ulgurdi. Bu boks tugadi.",

@@ -1,5 +1,5 @@
 -- Run once, by hand, before the public launch. DELETES demo venues and every test order.
--- payment_mode: 'at_pickup' (buyer pays the venue) until MBank acquiring is connected, then 'mbank'.
+-- payment_mode: 'at_pickup' (buyer pays the venue) until a payment provider is connected, then 'online'.
 begin;
 select cron.unschedule('demo-day');
 drop function private.demo_day();
