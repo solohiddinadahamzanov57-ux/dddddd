@@ -238,7 +238,7 @@ error.sold_out|Кто-то успел раньше. Этот бокс закон
 error.limit|На один номер можно держать две активные брони.|Бир номерге эки активдүү брон болот.|Bir raqamga ikkita faol bron mumkin.|You can have two active reservations per phone number.
 error.too_many|Слишком много попыток. Попробуйте позже.|Аракет өтө көп. Кийинчерээк кайталаңыз.|Urinishlar juda koʻp. Keyinroq urinib koʻring.|Too many attempts. Try again later.
 error.closed|Окно выдачи уже закончилось.|Алуу убактысы бүттү.|Olish vaqti tugagan.|The pickup window has closed.
-error.too_late|Выдача началась, отменить уже нельзя.|Берүү башталды, жокко чыгарууга болбойт.|Berish boshlandi, bekor qilib boʻlmaydi.|Pickup has started, so it can't be cancelled.
+error.too_late|Время для этого действия уже прошло.|Бул аракеттин убактысы өтүп кетти.|Bu amal uchun vaqt oʻtib ketdi.|It is too late to do this.
 error.bad_code|Код не найден среди сегодняшних броней.|Код бүгүнкү брондордо табылган жок.|Kod bugungi bronlarda topilmadi.|That code isn't in today's bookings.
 error.bad_input|Проверьте выделенные поля.|Белгиленген талааларды текшериңиз.|Belgilangan maydonlarni tekshiring.|Check the highlighted fields.
 error.bad_phone|Введите номер целиком, например 0555 123 456|Номерди толук жазыңыз, мисалы 0555 123 456|Raqamni toʻliq kiriting, masalan 0555 123 456|Enter the full number, e.g. 0555 123 456
@@ -246,3 +246,47 @@ error.bad_window|Окончание должно быть позже начал�
 error.no_last|Прошлого бокса ещё нет. Создайте первый.|Мурунку бокс жок. Биринчисин түзүңүз.|Oldingi boks yoʻq. Birinchisini yarating.|There's no previous box yet. Create your first.
 error.expired|Время на оплату вышло. Забронируйте ещё раз.|Төлөө убактысы бүттү. Кайра брондоңуз.|Toʻlov vaqti tugadi. Qayta bron qiling.|The time to pay ran out. Reserve again.
 error.unknown|Не получилось. Проверьте интернет и повторите.|Болбой калды. Интернетти текшерип, кайталаңыз.|Boʻlmadi. Internetni tekshirib, qayta urining.|That didn't work. Check your connection and try again.
+detail.verified|Проверенное место|Текшерилген жай|Tekshirilgan joy|Verified venue
+detail.verifiedText|Мы побывали здесь и проверили адрес и условия хранения|Биз бул жерге барып, дарегин жана сактоо шарттарын текшердик|Biz bu yerga borib, manzili va saqlash sharoitini tekshirdik|We visited and checked the address and how food is stored
+detail.product|О товаре|Товар жөнүндө|Mahsulot haqida|About this product
+detail.bestBefore|Годен до {date}|{date} чейин жарактуу|{date} gacha yaroqli|Best before {date}
+detail.exact|Вы получите именно этот товар, это не сюрприз.|Сиз так ушул товарды аласыз, бул сюрприз эмес.|Siz aynan shu mahsulotni olasiz, bu syurpriz emas.|You get exactly this product, not a surprise.
+detail.guarantee|Не выдали бокс? Вернём деньги полностью.|Бокс берилген жокпу? Акчаңызды толук кайтарабыз.|Boks berilmadimi? Pulingizni toʻliq qaytaramiz.|Didn't get your box? We refund you in full.
+detail.fav|В любимые|Сүйүктүүлөргө|Sevimlilarga|Add to favourites
+detail.unfav|Убрать из любимых|Сүйүктүүлөрдөн алып салуу|Sevimlilardan olib tashlash|Remove from favourites
+home.favs|Любимые|Сүйүктүүлөр|Sevimlilar|Favourites
+order.seen|Заведение видит вашу бронь|Жай брондоңузду көрдү|Joy broningizni koʻrdi|The venue has seen your booking
+order.unseen|Бронь принята. Ждём, когда заведение её откроет.|Брон кабыл алынды. Жай аны ачканын күтүп жатабыз.|Bron qabul qilindi. Joy uni ochishini kutyapmiz.|Booked. Waiting for the venue to open it.
+order.problem|Мне не выдали бокс|Мага бокс беришкен жок|Menga boks berishmadi|I didn't get my box
+order.problemText|Расскажите, что случилось. Мы свяжемся с заведением и вернём деньги, если бокс не выдали.|Эмне болгонун айтыңыз. Жай менен байланышып, бокс берилбесе акчаңызды кайтарабыз.|Nima boʻlganini yozing. Joy bilan bogʻlanamiz va boks berilmagan boʻlsa, pulingizni qaytaramiz.|Tell us what happened. We'll contact the venue and refund you if the box wasn't handed over.
+order.problemPh|Например: заведение было закрыто|Мисалы: жай жабык болчу|Masalan: joy yopiq edi|For example: the venue was closed
+order.problemSend|Отправить|Жөнөтүү|Yuborish|Send
+order.problemOpen|Разбираемся. Ответим по вашему телефону.|Текшерип жатабыз. Телефонуңузга жооп беребиз.|Tekshiryapmiz. Telefoningizga javob beramiz.|We're looking into it and will reach you by phone.
+order.problemDone|Обращение рассмотрено|Кайрылууңуз каралды|Murojaatingiz koʻrib chiqildi|Your report has been reviewed
+order.saved|Вы сэкономили {sum}|Сиз {sum} үнөмдөдүңүз|Siz {sum} tejadingiz|You've saved {sum}
+order.savedBoxes|Спасено боксов: {n}|Сакталган бокстор: {n}|Asralgan bokslar: {n}|Boxes rescued: {n}
+desk.kindBox|Сюрприз-бокс|Сюрприз-бокс|Syurpriz-boks|Surprise box
+desk.kindItem|Конкретный товар|Белгилүү товар|Aniq mahsulot|Exact product
+desk.itemName|Что продаёте|Эмне сатасыз|Nima sotasiz|What are you selling
+desk.itemNamePh|Например: кефир 2,5%, 0,9 л|Мисалы: кефир 2,5%, 0,9 л|Masalan: kefir 2,5%, 0,9 l|For example: kefir 2.5%, 0.9 l
+desk.bestBefore|Годен до|Жарактуулук мөөнөтү|Yaroqlilik muddati|Best before
+desk.itemWorth|Обычная цена|Кадимки баасы|Odatdagi narxi|Usual price
+desk.itemWorthHint|Скидка должна быть не меньше 20%|Арзандатуу 20%дан кем эмес болушу керек|Chegirma kamida 20% boʻlishi kerak|The discount must be at least 20%
+desk.qtyItem|Сколько штук|Канча даана|Nechta dona|How many
+desk.cant|Не можем выдать|Бере албайбыз|Bera olmaymiz|Can't hand it over
+desk.cantText|Покупатель увидит отмену, а оплаченные деньги мы вернём. Лучше ещё и позвонить.|Кардар жокко чыгарууну көрөт, төлөнгөн акчаны кайтарабыз. Чалып да койгонуңуз жакшы.|Xaridor bekor qilinganini koʻradi, toʻlangan pulni qaytaramiz. Qoʻngʻiroq qilganingiz ham yaxshi.|The customer will see the cancellation and we refund any payment. It's best to call them too.
+desk.week|За 7 дней|7 күндө|7 kunda|Last 7 days
+desk.wEarned|Вы заработали|Сиз таптыңыз|Siz topdingiz|You earned
+desk.wBoxes|Выдано|Берилди|Berildi|Handed over
+desk.wBuyers|Покупателей|Кардарлар|Xaridorlar|Customers
+desk.wNoShow|Не забрали|Алынган жок|Olinmadi|Not collected
+desk.cashier|Ссылка для кассира|Кассир үчүн шилтеме|Kassir uchun havola|Link for the cashier
+desk.cashierText|По ней видны только брони и ввод кода, ваш доход не виден. Новая ссылка отключает прежнюю.|Анда брондор жана код киргизүү гана көрүнөт, кирешеңиз көрүнбөйт. Жаңы шилтеме мурункусун өчүрөт.|Unda faqat bronlar va kod kiritish koʻrinadi, daromad koʻrinmaydi. Yangi havola eskisini oʻchiradi.|It shows only bookings and code entry, not your earnings. A new link switches off the old one.
+desk.cashierBtn|Создать ссылку|Шилтеме түзүү|Havola yaratish|Create link
+admin.attention|Нужен звонок|Чалуу керек|Qoʻngʻiroq kerak|Needs a call
+admin.unseen|Заведение не открыло бронь, скоро выдача|Жай бронду ачкан жок, алуу убактысы жакын|Joy bronni ochmagan, olish vaqti yaqin|The venue hasn't opened this booking and pickup is close
+admin.callVenue|Позвонить заведению|Жайга чалуу|Joyga qoʻngʻiroq|Call the venue
+admin.refund|Вернуть деньги|Акчаны кайтаруу|Pulni qaytarish|Refund
+admin.dismiss|Закрыть без возврата|Кайтарбай жабуу|Qaytarmasdan yopish|Close without refund
+admin.verify|Отметить проверенным|Текшерилди деп белгилөө|Tekshirilgan deb belgilash|Mark as verified
+admin.unverify|Снять отметку|Белгини алып салуу|Belgini olib tashlash|Remove verified mark

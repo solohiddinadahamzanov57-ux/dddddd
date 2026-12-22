@@ -2,7 +2,7 @@
 import clsx from "clsx";
 import { ChevronLeft, Minus, Plus, Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { ApiError } from "@/lib/types";
 import { useRouter } from "@/i18n/routing";
 
@@ -56,6 +56,20 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     </dialog>
   );
 }
+
+/** Shows a freshly issued secret link once. */
+export function LinkSheet({ link, onClose, title, text }: { link: string; onClose: () => void; title: string; text: string }) {
+  const t = useTranslations("admin");
+  const [copied, setCopied] = useState("");
+  return (
+    <Sheet open={!!link} onClose={onClose} title={title}>
+      <p className="rounded-2xl bg-surface p-4 text-sm break-all">{link}</p>
+      <p className="my-4 text-muted">{text}</p>
+      <Button className="w-full" onClick={() => navigator.clipboard.writeText(link).then(() => setCopied(link))}>{t(copied === link ? "copied" : "copy")}</Button>
+    </Sheet>
+  );
+}
+export const partnerLink = (secret: string) => `${location.origin}/${document.documentElement.lang}/partner/app#${secret}`;
 
 export function Stepper({ value, min = 1, max, onChange, label }: { value: number; min?: number; max: number; onChange: (n: number) => void; label: string }) {
   return (

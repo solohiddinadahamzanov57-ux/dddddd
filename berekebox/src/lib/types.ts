@@ -13,6 +13,8 @@ export type Venue = {
   phone: string;
   rating: number | null;
   reviews: number;
+  /** Someone from the team visited the venue. */
+  verified: boolean;
   status: VenueStatus;
   /** Reduced 10% commission applies until this moment. */
   promoUntil: string | null;
@@ -25,6 +27,10 @@ export type PublicVenue = Omit<Venue, "status" | "promoUntil">;
 export type Box = {
   id: string;
   venue: PublicVenue;
+  /** surprise: unknown contents. item: one named product close to its best-before date. */
+  kind: "surprise" | "item";
+  title: string;
+  bestBefore: string | null;
   category: Category;
   note: string;
   price: number;
@@ -53,6 +59,10 @@ export type Order = {
   stars: number | null;
   createdAt: string;
   payBy: string | null;
+  /** The venue's screen has shown this booking. */
+  seen: boolean;
+  problem: string | null;
+  problemOpen: boolean;
   box: Box;
 };
 
@@ -61,16 +71,20 @@ export type Payout = { id: string; day: string; gross: number; commission: numbe
 /** at_pickup: pay the venue directly. test: simulated MBank screen, no money moves. mbank: real acquiring. */
 export type PaymentMode = "at_pickup" | "test" | "mbank";
 
-export type BoxInput = { price: number; value: number; qty: number; start: string; end: string; note: string; category: Category };
+export type BoxInput = Pick<Box, "kind" | "title" | "bestBefore"> & { price: number; value: number; qty: number; start: string; end: string; note: string; category: Category };
 export type VenueInput = { name: string; category: Category; city: string; address: string; lat: number; lng: number; contact: string; phone: string };
 
-export type PartnerState = { venue: Venue; closedToday: boolean; boxes: Box[]; last: BoxInput | null; orders: Order[]; payouts: Payout[]; telegramCode: string | null };
+export type WeekStats = { boxes: number; earned: number; noShow: number; buyers: number };
+/** A cashier sees bookings only: no payouts, stats or publishing. */
+export type PartnerState = { role: "partner" | "cashier"; week: WeekStats | null; venue: Venue; closedToday: boolean; boxes: Box[]; last: BoxInput | null; orders: Order[]; payouts: Payout[]; telegramCode: string | null };
 export type AdminVenue = Venue & { contact: string; boxesToday: number };
 export type AdminState = {
   venues: AdminVenue[];
   boxes: Box[];
   payouts: Payout[];
   refunds: Order[];
+  /** Complaints, and bookings a venue has not looked at shortly before pickup. */
+  attention: Order[];
   stats: { activeVenues: number; listed: number; pickedUp: number; noShow: number; revenue: number; commission: number; avgRating: number | null };
   paymentMode: PaymentMode;
 };

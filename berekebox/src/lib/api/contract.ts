@@ -13,6 +13,8 @@ export interface Api {
   payTest(token: string): Promise<void>;
   orders(tokens: string[]): Promise<Order[]>;
   cancel(token: string): Promise<void>;
+  /** The box was not handed over. */
+  report(token: string, text: string): Promise<void>;
   rate(token: string, stars: number, comment: string): Promise<void>;
 
   /** null means the link is missing, revoked or wrong. */
@@ -22,9 +24,14 @@ export interface Api {
   setClosedToday(token: string, closed: boolean): Promise<void>;
   removeBox(token: string, boxId: string): Promise<void>;
   redeem(token: string, code: string): Promise<Order>;
+  cancelBooking(token: string, orderId: string): Promise<void>;
+  /** Issues a till-only link secret and revokes the previous one. */
+  newCashierLink(token: string): Promise<string>;
 
   admin(token: string): Promise<AdminState | null>;
   setVenueStatus(token: string, venueId: string, status: VenueStatus): Promise<void>;
+  setVerified(token: string, venueId: string, on: boolean): Promise<void>;
+  resolveProblem(token: string, orderId: string, refund: boolean): Promise<void>;
   /** Issues a new venue link secret and revokes the previous one. */
   newVenueLink(token: string, venueId: string): Promise<string>;
   hideBox(token: string, boxId: string, hidden: boolean): Promise<void>;

@@ -11,7 +11,6 @@
     "test:e2e": "node e2e/flow.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.121.0",
     "clsx": "^2.1.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.94.0",

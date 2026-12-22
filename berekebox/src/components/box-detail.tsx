@@ -1,16 +1,17 @@
 "use client";
-import { ChevronLeft, Clock, MapPin, Navigation, PackageOpen, Phone, Share2, Star } from "lucide-react";
+import { CalendarClock, ChevronLeft, Clock, Heart, MapPin, Navigation, PackageOpen, Phone, Share2, ShieldCheck, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import useSWR from "swr";
 import { Link, useRouter } from "@/i18n/routing";
 import { api } from "@/lib/api";
+import { useFavourites } from "@/lib/device";
 import { routeUrl } from "@/lib/cities";
 import { seedOf } from "@/lib/hash";
 import { discount } from "@/lib/money";
 import { dayMonth, isOver } from "@/lib/time";
 import { BoxArt } from "./art";
-import { Stock, usePickupText } from "./box-card";
+import { Stock, useBoxName, usePickupText, Verified } from "./box-card";
 import { Checkout } from "./checkout";
 import { btn, Button, Empty, Rating, useSom } from "./ui";
 
@@ -19,6 +20,8 @@ export function BoxDetail({ id }: { id: string }) {
   const som = useSom();
   const router = useRouter();
   const pickup = usePickupText();
+  const name = useBoxName();
+  const favs = useFavourites();
   const { data: box, error, mutate } = useSWR(["box", id], () => api.box(id), { refreshInterval: 20_000 });
   const { data: reviews } = useSWR(box ? ["reviews", box.venue.id] : null, ([, v]) => api.reviews(v));
   const [checkout, setCheckout] = useState(false);
@@ -28,6 +31,8 @@ export function BoxDetail({ id }: { id: string }) {
   if (box === null) return <Empty art={<BoxArt category="samsa" dim />} title={t("detail.gone")} text={t("detail.goneText")}><Link href="/" className={btn("soft")}>{t("detail.toList")}</Link></Empty>;
 
   const v = box.venue;
+  const item = box.kind === "item";
+  const fav = favs.ids.includes(v.id);
   const off = !box.left || isOver(box);
   const share = () => {
     const data = { title: `${v.name}: ${som(box.price)}`, url: location.href };
@@ -42,7 +47,10 @@ export function BoxDetail({ id }: { id: string }) {
         <BoxArt category={box.category} seed={seedOf(v.id)} dim={off} className="h-72 w-full md:rounded-3xl" />
         <div className="absolute inset-x-4 top-[max(1rem,env(safe-area-inset-top))] flex justify-between">
           <button type="button" aria-label={t("app.back")} onClick={() => router.push("/")} className={round}><ChevronLeft className="size-6" /></button>
-          <button type="button" aria-label={t("detail.share")} onClick={share} className={round}><Share2 className="size-5" /></button>
+          <span className="flex gap-2">
+            <button type="button" aria-label={t(fav ? "detail.unfav" : "detail.fav")} aria-pressed={fav} onClick={() => favs.toggle(v.id)} className={round}><Heart className={fav ? "size-5 fill-[#c2410c] text-[#c2410c]" : "size-5"} /></button>
+            <button type="button" aria-label={t("detail.share")} onClick={share} className={round}><Share2 className="size-5" /></button>
+          </span>
         </div>
         <div className="absolute bottom-10 left-4 md:bottom-4"><Stock left={box.left} /></div>
       </div>
@@ -51,7 +59,7 @@ export function BoxDetail({ id }: { id: string }) {
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h1 className="text-2xl font-extrabold text-balance">{v.name}</h1>
-            <p className="mt-1 flex flex-wrap items-center gap-x-2 text-muted">{t(`box.${box.category}`)} <Rating value={v.rating} count={v.reviews} /></p>
+            <p className="mt-1 flex flex-wrap items-center gap-x-2 text-muted">{name(box)} <Rating value={v.rating} count={v.reviews} /></p>
           </div>
           <div className="shrink-0 text-right">
             <p className="text-2xl font-extrabold text-price">{som(box.price)}</p>
@@ -62,17 +70,19 @@ export function BoxDetail({ id }: { id: string }) {
         <dl className="mt-6 divide-y divide-line rounded-3xl bg-surface px-4">
           <div className="flex gap-3 py-4"><Clock className="mt-0.5 size-5 shrink-0 text-brand" /><div><dt className="text-sm text-muted">{t("detail.pickup")}</dt><dd className="font-semibold">{pickup(box)}</dd></div></div>
           <div className="flex gap-3 py-4"><MapPin className="mt-0.5 size-5 shrink-0 text-brand" /><div><dt className="text-sm text-muted">{t(`city.${v.city}`)}</dt><dd className="font-semibold">{v.address}</dd></div></div>
-          <div className="grid grid-cols-2 gap-2 py-4">
+          {v.verified && <div className="flex gap-3 py-4"><Verified className="mt-0.5 size-5" /><div><dt className="font-semibold">{t("detail.verified")}</dt><dd className="text-[15px] text-muted">{t("detail.verifiedText")}</dd></div></div>}
+          <div className="flex gap-3 py-4"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-brand" /><p className="font-semibold">{t("detail.guarantee")}</p></div>
+          <div className="flex gap-2 py-4 *:flex-1">
             <a href={routeUrl(v)} target="_blank" rel="noopener" className={btn("soft", "px-3! text-[15px]!")}><Navigation className="size-4 shrink-0" />{t("detail.route")}</a>
-            <a href={`tel:${v.phone}`} className={btn("ghost", "px-3! text-[15px]!")}><Phone className="size-4 shrink-0" />{t("detail.call")}</a>
+            {!v.demo && <a href={`tel:${v.phone}`} className={btn("ghost", "px-3! text-[15px]!")}><Phone className="size-4 shrink-0" />{t("detail.call")}</a>}
           </div>
         </dl>
 
         <section className="mt-7">
-          <h2 className="mb-2 flex items-center gap-2 text-xl font-bold"><PackageOpen className="size-6 text-brand" />{t("detail.inside")}</h2>
-          <p className="text-pretty">{t(`inside.${box.category}`)}</p>
+          <h2 className="mb-2 flex items-center gap-2 text-xl font-bold"><PackageOpen className="size-6 text-brand" />{t(item ? "detail.product" : "detail.inside")}</h2>
+          {item ? <p className="flex items-center gap-2 text-lg font-bold"><CalendarClock className="size-5 text-price" />{t("detail.bestBefore", { date: dayMonth(`${box.bestBefore}T06:00:00Z`) })}</p> : <p className="text-pretty">{t(`inside.${box.category}`)}</p>}
           {box.note && <p className="mt-2 font-semibold">{box.note}</p>}
-          <p className="mt-3 text-[15px] text-pretty text-muted">{t("detail.surprise")}</p>
+          <p className="mt-3 text-[15px] text-pretty text-muted">{t(item ? "detail.exact" : "detail.surprise")}</p>
           <p className="mt-3 rounded-2xl bg-sunken px-4 py-3 text-[15px]">{t("detail.allergy")}</p>
         </section>
 

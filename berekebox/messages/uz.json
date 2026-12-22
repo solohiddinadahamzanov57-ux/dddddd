@@ -78,7 +78,8 @@
     "emptyFilterText": "Filtrni olib tashlang yoki boshqa turkumni koʻring.",
     "reset": "Filtrni tozalash",
     "invite": "Joyni taklif qilish",
-    "loadFail": "Bokslar yuklanmadi"
+    "loadFail": "Bokslar yuklanmadi",
+    "favs": "Sevimlilar"
   },
   "start": {
     "title": "Til va shaharni tanlang",
@@ -101,7 +102,15 @@
     "gone": "Boks topilmadi",
     "goneText": "Uni olib ketishgan yoki joy sotuvdan olgan.",
     "toList": "Bokslar roʻyxatiga",
-    "share": "Ulashish"
+    "share": "Ulashish",
+    "verified": "Tekshirilgan joy",
+    "verifiedText": "Biz bu yerga borib, manzili va saqlash sharoitini tekshirdik",
+    "product": "Mahsulot haqida",
+    "bestBefore": "{date} gacha yaroqli",
+    "exact": "Siz aynan shu mahsulotni olasiz, bu syurpriz emas.",
+    "guarantee": "Boks berilmadimi? Pulingizni toʻliq qaytaramiz.",
+    "fav": "Sevimlilarga",
+    "unfav": "Sevimlilardan olib tashlash"
   },
   "pay": {
     "title": "Bron",
@@ -151,7 +160,17 @@
     "thanks": "Bahoingiz uchun rahmat!",
     "payNow": "Toʻlovga oʻtish",
     "payAt": "Olishda toʻlanadi: {sum}",
-    "paid": "Toʻlandi: {sum}"
+    "paid": "Toʻlandi: {sum}",
+    "seen": "Joy broningizni koʻrdi",
+    "unseen": "Bron qabul qilindi. Joy uni ochishini kutyapmiz.",
+    "problem": "Menga boks berishmadi",
+    "problemText": "Nima boʻlganini yozing. Joy bilan bogʻlanamiz va boks berilmagan boʻlsa, pulingizni qaytaramiz.",
+    "problemPh": "Masalan: joy yopiq edi",
+    "problemSend": "Yuborish",
+    "problemOpen": "Tekshiryapmiz. Telefoningizga javob beramiz.",
+    "problemDone": "Murojaatingiz koʻrib chiqildi",
+    "saved": "Siz {sum} tejadingiz",
+    "savedBoxes": "Asralgan bokslar: {n}"
   },
   "status": {
     "awaiting_payment": "Toʻlov kutilmoqda",
@@ -235,7 +254,25 @@
     "promo": "{date} gacha komissiya 10%",
     "telegram": "Telegram xabarlari",
     "telegramText": "Har bir yangi bron haqida xabar beramiz",
-    "logout": "Chiqish"
+    "logout": "Chiqish",
+    "kindBox": "Syurpriz-boks",
+    "kindItem": "Aniq mahsulot",
+    "itemName": "Nima sotasiz",
+    "itemNamePh": "Masalan: kefir 2,5%, 0,9 l",
+    "bestBefore": "Yaroqlilik muddati",
+    "itemWorth": "Odatdagi narxi",
+    "itemWorthHint": "Chegirma kamida 20% boʻlishi kerak",
+    "qtyItem": "Nechta dona",
+    "cant": "Bera olmaymiz",
+    "cantText": "Xaridor bekor qilinganini koʻradi, toʻlangan pulni qaytaramiz. Qoʻngʻiroq qilganingiz ham yaxshi.",
+    "week": "7 kunda",
+    "wEarned": "Siz topdingiz",
+    "wBoxes": "Berildi",
+    "wBuyers": "Xaridorlar",
+    "wNoShow": "Olinmadi",
+    "cashier": "Kassir uchun havola",
+    "cashierText": "Unda faqat bronlar va kod kiritish koʻrinadi, daromad koʻrinmaydi. Yangi havola eskisini oʻchiradi.",
+    "cashierBtn": "Havola yaratish"
   },
   "admin": {
     "title": "Admin",
@@ -265,14 +302,21 @@
     "markSent": "Oʻtkazildi deb belgilash",
     "markRefunded": "Qaytarildi",
     "noAccess": "Adminni oʻz havolangiz orqali oching",
-    "nothing": "Boʻsh"
+    "nothing": "Boʻsh",
+    "attention": "Qoʻngʻiroq kerak",
+    "unseen": "Joy bronni ochmagan, olish vaqti yaqin",
+    "callVenue": "Joyga qoʻngʻiroq",
+    "refund": "Pulni qaytarish",
+    "dismiss": "Qaytarmasdan yopish",
+    "verify": "Tekshirilgan deb belgilash",
+    "unverify": "Belgini olib tashlash"
   },
   "error": {
     "sold_out": "Boshqa birov ulgurdi. Bu boks tugadi.",
     "limit": "Bir raqamga ikkita faol bron mumkin.",
     "too_many": "Urinishlar juda koʻp. Keyinroq urinib koʻring.",
     "closed": "Olish vaqti tugagan.",
-    "too_late": "Berish boshlandi, bekor qilib boʻlmaydi.",
+    "too_late": "Bu amal uchun vaqt oʻtib ketdi.",
     "bad_code": "Kod bugungi bronlarda topilmadi.",
     "bad_input": "Belgilangan maydonlarni tekshiring.",
     "bad_phone": "Raqamni toʻliq kiriting, masalan 0555 123 456",

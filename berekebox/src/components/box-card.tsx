@@ -1,6 +1,6 @@
 "use client";
 import clsx from "clsx";
-import { Clock } from "lucide-react";
+import { BadgeCheck, Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { seedOf } from "@/lib/hash";
@@ -19,13 +19,23 @@ export function useDistanceText() {
   return (km: number) => (km < 1 ? t("m", { n: Math.max(50, Math.round(km * 20) * 50) }) : t("km", { n: km.toFixed(1) }));
 }
 
+/** What is on offer: the product's own name, or the kind of surprise box. */
+export function useBoxName() {
+  const t = useTranslations("box");
+  return (b: Box) => (b.kind === "item" ? b.title : t(b.category));
+}
+export function Verified({ className }: { className?: string }) {
+  const t = useTranslations("detail");
+  return <BadgeCheck role="img" aria-label={t("verified")} className={clsx("shrink-0 text-brand", className)} />;
+}
+
 export function Stock({ left }: { left: number }) {
   const t = useTranslations("home");
   return <span className={clsx("rounded-full px-3 py-1 text-sm font-bold", left === 0 ? "bg-[#14261c] text-white" : left <= 2 ? "bg-[#c2410c] text-white" : "bg-white text-[#14261c]")}>{left ? t("left", { n: left }) : t("soldOut")}</span>;
 }
 
 export function BoxCard({ box, km, compact }: { box: Box; km?: number; compact?: boolean }) {
-  const t = useTranslations("box");
+  const name = useBoxName();
   const som = useSom();
   const pickup = usePickupText();
   const dist = useDistanceText();
@@ -37,10 +47,10 @@ export function BoxCard({ box, km, compact }: { box: Box; km?: number; compact?:
       </div>
       <div className="relative bg-surface p-4">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="truncate text-lg font-bold">{box.venue.name}</h3>
+          <h3 className="flex min-w-0 items-center gap-1.5 text-lg font-bold"><span className="truncate">{box.venue.name}</span>{box.venue.verified && <Verified className="size-4.5" />}</h3>
           <span className="shrink-0 text-[15px]"><Rating value={box.venue.rating} /></span>
         </div>
-        <p className="mt-0.5 truncate text-[15px] text-muted">{t(box.category)}{km != null && ` · ${dist(km)}`}</p>
+        <p className="mt-0.5 truncate text-[15px] text-muted">{name(box)}{km != null && ` · ${dist(km)}`}</p>
         <div className="mt-3 flex items-end justify-between gap-2">
           <p className="flex items-center gap-1.5 text-[15px] font-medium"><Clock className="size-4 shrink-0 text-muted" />{pickup(box)}</p>
           <p className="shrink-0 text-right leading-tight">

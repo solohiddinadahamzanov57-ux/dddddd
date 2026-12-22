@@ -30,6 +30,12 @@ const subscribe = (l: () => void) => {
 /** undefined while rendering on the server, null when unset. */
 export const useDevice = (key: string) => useSyncExternalStore(subscribe, () => read(key), () => undefined);
 
+export function useFavourites() {
+  const raw = useDevice("favs");
+  const ids: string[] = raw ? JSON.parse(raw) : [];
+  return { ids, toggle: (id: string) => write("favs", JSON.stringify(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id])) };
+}
+
 export const device = {
   get: read,
   orderTokens: (): string[] => JSON.parse(read("orders") ?? "[]"),

@@ -13,3 +13,4 @@ This folder is a self-contained project. The rest of the repository (Driver Desk
 
 ## Checks
 `npm test`, `npm run typecheck`, `npm run build`, then `npx next start -p 3100` and `BASE=http://localhost:3100 npm run test:e2e`.
+`e2e/live.mjs` walks buyer, owner, cashier and admin through the real database (test payment mode only).

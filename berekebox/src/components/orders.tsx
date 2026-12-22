@@ -37,6 +37,9 @@ export function Orders() {
   const t = useTranslations();
   const { data, error, mutate } = useOrders();
   const active = data?.filter(isActive) ?? [];
+  const got = data?.filter((o) => o.status === "picked_up") ?? [];
+  const saved = got.reduce((a, o) => a + o.box.value * o.qty - o.amount, 0);
+  const som = useSom();
   const past = data?.filter((o) => !isActive(o)) ?? [];
   return (
     <div className="mx-auto max-w-2xl pb-28">
@@ -47,6 +50,7 @@ export function Orders() {
         <Empty art={<BoxArt category="sweets" />} title={t("order.empty")} text={t("order.emptyText")}><Link href="/" className={btn()}>{t("order.find")}</Link></Empty>
       ) : (
         <>
+          {saved > 0 && <p className="mt-3 rounded-3xl bg-brand-soft p-5 text-brand"><b className="block text-2xl font-extrabold">{t("order.saved", { sum: som(saved) })}</b>{t("order.savedBoxes", { n: got.reduce((a, o) => a + o.qty, 0) })}</p>}
           {active.length > 0 && <Group title={t("order.active")} list={active} />}
           {past.length > 0 && <Group title={t("order.past")} list={past} />}
         </>

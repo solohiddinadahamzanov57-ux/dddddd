@@ -15,19 +15,19 @@ function seed(): DB {
   const day = bishkekDay();
   const yesterday = new Date(Date.now() - 864e5).toISOString();
   const venues = demoVenues.map(([id, name, category, city, address, lat, lng, rating, reviews], i): AdminVenue => ({
-    id, name, category, city, address, lat, lng, rating, reviews, phone: "+996555000000", status: "active", promoUntil: i < 8 ? in2Months() : null, demo: true, contact: "Demo", boxesToday: 0,
+    id, name, category, city, address, lat, lng, rating, reviews, phone: "+996555000000", status: "active", promoUntil: i < 8 ? in2Months() : null, verified: true, demo: true, contact: "Demo", boxesToday: 0,
   }));
-  venues.push({ ...venues[0], id: "v90", name: "Чайхана «Сулайман»", category: "meals", address: "ул. Курманжан-Датка, 5", lat: 40.5279, lng: 72.7899, rating: null, reviews: 0, status: "pending", promoUntil: null, contact: "Азизбек" });
+  venues.push({ ...venues[0], id: "v90", name: "Чайхана «Сулайман»", category: "meals", address: "ул. Курманжан-Датка, 5", lat: 40.5279, lng: 72.7899, rating: null, reviews: 0, verified: false, status: "pending", promoUntil: null, contact: "Азизбек" });
   return {
     day,
     venues,
-    boxes: demoBoxes.map(([venueId, price, value, total, left, s, e, note], i) => ({
-      id: `b${i + 1}`, venueId, category: venues.find((v) => v.id === venueId)!.category, note, price, value, total, left, start: bishkekISO(day, s), end: bishkekISO(day, e), hidden: false,
+    boxes: demoBoxes.map(([venueId, price, value, total, left, s, e, note, title, days], i) => ({
+      id: `b${i + 1}`, venueId, kind: days == null ? ("surprise" as const) : ("item" as const), title: title ?? "", bestBefore: days == null ? null : bishkekDay(new Date(Date.now() + days * 864e5)), category: venues.find((v) => v.id === venueId)!.category, note, price, value, total, left, start: bishkekISO(day, s), end: bishkekISO(day, e), hidden: false,
     })),
     orders: [
       ["4821", "Айгерим", 1], ["7350", "Нурлан", 2], ["1946", "Bekzod", 1],
     ].map(([code, name, qty], i) => ({
-      token: `seed${i}`, id: `seed${i}`, code: String(code), status: "reserved" as const, payment: i === 2 ? ("unpaid" as const) : ("paid" as const), qty: Number(qty), amount: 100 * Number(qty), commission: 10 * Number(qty), name: String(name), phone: "+996555000000", stars: null, createdAt: now(), payBy: null, boxId: "b1",
+      token: `seed${i}`, id: `seed${i}`, code: String(code), status: "reserved" as const, payment: i === 2 ? ("unpaid" as const) : ("paid" as const), qty: Number(qty), amount: 100 * Number(qty), commission: 10 * Number(qty), name: String(name), phone: "+996555000000", stars: null, createdAt: now(), payBy: null, seen: true, problem: null, problemOpen: false, boxId: "b1",
     })),
     reviews: Object.fromEntries(venues.map((v) => [v.id, v.reviews ? demoReviews.map(([name, stars, comment]) => ({ name, stars, comment, createdAt: yesterday })) : []])),
     payouts: [{ id: "p1", day: bishkekDay(new Date(Date.now() - 864e5)), gross: 600, commission: 60, net: 540, boxes: 6, status: "sent", venueName: venues[0].name }],
@@ -35,7 +35,7 @@ function seed(): DB {
   };
 }
 
-const KEY = "bb:demo-db";
+const KEY = "bb:demo-db2";
 function load(): DB {
   const raw = localStorage.getItem(KEY);
   if (raw) {
@@ -73,13 +73,13 @@ const MINE = "v1";
 
 function insertBox(db: DB, b: BoxInput) {
   if (!(b.start < b.end) || isOver(b)) fail("bad_window");
-  if (b.value < b.price * 2 || b.price < 50 || b.qty < 1) fail("bad_input");
+  if (b.price < 50 || b.qty < 1 || (b.kind === "item" ? b.value * 4 < b.price * 5 || b.title.length < 2 || !b.bestBefore || b.bestBefore < bishkekDay(new Date(b.end)) : b.value < b.price * 2)) fail("bad_input");
   db.closed = db.closed.filter((v) => v !== MINE);
-  db.boxes.unshift({ id: uid(), venueId: MINE, category: b.category, note: b.note, price: b.price, value: b.value, total: b.qty, left: b.qty, start: b.start, end: b.end, hidden: false });
+  db.boxes.unshift({ id: uid(), venueId: MINE, kind: b.kind, title: b.title, bestBefore: b.bestBefore, category: b.category, note: b.note, price: b.price, value: b.value, total: b.qty, left: b.qty, start: b.start, end: b.end, hidden: false });
 }
 const lastOf = (db: DB): BoxInput | null => {
   const r = db.boxes.find((b) => b.venueId === MINE);
-  return r ? { price: r.price, value: r.value, qty: r.total, start: r.start, end: r.end, note: r.note, category: r.category } : null;
+  return r ? { kind: r.kind, title: r.title, bestBefore: r.bestBefore, price: r.price, value: r.value, qty: r.total, start: r.start, end: r.end, note: r.note, category: r.category } : null;
 };
 
 export const demoApi: Api = {
@@ -88,7 +88,7 @@ export const demoApi: Api = {
   boxes: (city) => tx((db) => db.boxes.filter((b) => !b.hidden && !isOver(b) && venueOf(db, b.venueId).city === city && venueOf(db, b.venueId).status === "active").map((b) => toBox(db, b))),
   box: (id) => tx((db) => { const r = db.boxes.find((b) => b.id === id && !b.hidden); return r ? toBox(db, r) : null; }),
   reviews: (id) => tx((db) => db.reviews[id] ?? []),
-  applyVenue: (v) => tx((db) => { db.venues.push({ ...v, id: uid(), rating: null, reviews: 0, status: "pending", promoUntil: null, demo: true, boxesToday: 0 }); }),
+  applyVenue: (v) => tx((db) => { db.venues.push({ ...v, id: uid(), rating: null, reviews: 0, verified: false, status: "pending", promoUntil: null, demo: true, boxesToday: 0 }); }),
 
   reserve: ({ boxId, qty, name, phone }) =>
     tx((db) => {
@@ -98,7 +98,7 @@ export const demoApi: Api = {
       if (db.orders.filter((o) => o.phone === phone && (o.status === "reserved" || o.status === "awaiting_payment")).length >= 2) fail("limit");
       r.left -= qty;
       const promo = !!venueOf(db, r.venueId).promoUntil;
-      const o = { token: uid(), id: uid(), code: String(Math.floor(1000 + Math.random() * 9000)), status: "awaiting_payment" as const, payment: "unpaid" as const, qty, amount: r.price * qty, commission: commission(r.price, qty, promo), name, phone, stars: null, createdAt: now(), payBy: new Date(Date.now() + 10 * 6e4).toISOString(), boxId };
+      const o = { token: uid(), id: uid(), code: String(Math.floor(1000 + Math.random() * 9000)), status: "awaiting_payment" as const, payment: "unpaid" as const, qty, amount: r.price * qty, commission: commission(r.price, qty, promo), name, phone, stars: null, createdAt: now(), payBy: new Date(Date.now() + 10 * 6e4).toISOString(), seen: false, problem: null, problemOpen: false, boxId };
       db.orders.unshift(o);
       return toOrder(db, o);
     }),
@@ -113,6 +113,7 @@ export const demoApi: Api = {
       if (o.payment === "paid") o.payment = "refund_due";
       r.left += o.qty;
     }),
+  report: (token, text) => tx((db) => { const o = db.orders.find((x) => x.token === token)!; o.problem = text; o.problemOpen = true; }),
   rate: (token, stars, comment) =>
     tx((db) => {
       const o = db.orders.find((x) => x.token === token)!;
@@ -126,7 +127,11 @@ export const demoApi: Api = {
   partner: () =>
     tx((db) => {
       const boxes = db.boxes.filter((b) => b.venueId === MINE).map((b) => toBox(db, b));
-      return { venue: venueOf(db, MINE), closedToday: db.closed.includes(MINE), boxes, last: lastOf(db), orders: db.orders.filter((o) => boxes.some((b) => b.id === o.boxId) && o.status !== "awaiting_payment").map((o) => ({ ...toOrder(db, o), token: "" })), payouts: db.payouts, telegramCode: null };
+      const mine = db.orders.filter((o) => boxes.some((b) => b.id === o.boxId) && o.status !== "awaiting_payment");
+      mine.forEach((o) => (o.seen = true));
+      const done = mine.filter((o) => o.status === "picked_up");
+      const week = { boxes: 14 + done.reduce((a, o) => a + o.qty, 0), earned: 1260 + done.reduce((a, o) => a + o.amount - o.commission, 0), noShow: 1, buyers: 11 + done.length };
+      return { role: "partner", week, venue: venueOf(db, MINE), closedToday: db.closed.includes(MINE), boxes, last: lastOf(db), orders: mine.map((o) => ({ ...toOrder(db, o), token: "" })), payouts: db.payouts, telegramCode: null };
     }),
   publish: (_t, b) => tx((db) => insertBox(db, b)),
   repeatLast: () => tx((db) => insertBox(db, lastOf(db) ?? fail("no_last"))),
@@ -139,6 +144,13 @@ export const demoApi: Api = {
       o.status = "picked_up";
       return before;
     }),
+  cancelBooking: (_t, id) =>
+    tx((db) => {
+      const o = db.orders.find((x) => x.id === id)!;
+      o.status = "cancelled";
+      if (o.payment === "paid") o.payment = "refund_due";
+    }),
+  newCashierLink: async () => uid(),
 
   admin: () =>
     tx((db) => {
@@ -148,6 +160,7 @@ export const demoApi: Api = {
         boxes: db.boxes.filter((b) => !isOver(b)).map((b) => toBox(db, b)),
         payouts: db.payouts,
         refunds: db.orders.filter((o) => o.payment === "refund_due").map((o) => toOrder(db, o)),
+        attention: db.orders.filter((o) => o.problemOpen).map((o) => toOrder(db, o)),
         stats: { activeVenues: db.venues.filter((v) => v.status === "active").length, listed: db.boxes.reduce((a, b) => a + b.total, 0), pickedUp: done.reduce((a, o) => a + o.qty, 0), noShow: 0, revenue: done.reduce((a, o) => a + o.amount, 0), commission: done.reduce((a, o) => a + o.commission, 0), avgRating: 4.6 },
         paymentMode: "test",
       };
@@ -157,6 +170,13 @@ export const demoApi: Api = {
       const v = venueOf(db, id);
       if (v.status === "pending" && status === "active" && db.venues.filter((x) => x.promoUntil).length < PROMO_VENUES) v.promoUntil = in2Months();
       v.status = status;
+    }),
+  setVerified: (_t, id, on) => tx((db) => { venueOf(db, id).verified = on; }),
+  resolveProblem: (_t, id, refund) =>
+    tx((db) => {
+      const o = db.orders.find((x) => x.id === id)!;
+      o.problemOpen = false;
+      if (refund) Object.assign(o, { status: "cancelled", payment: o.payment === "paid" ? "refund_due" : o.payment });
     }),
   newVenueLink: async () => uid(),
   hideBox: (_t, id, hidden) => tx((db) => { db.boxes.find((b) => b.id === id)!.hidden = hidden; }),

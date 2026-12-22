@@ -78,7 +78,8 @@
     "emptyFilterText": "Clear the filters or try another category.",
     "reset": "Clear filters",
     "invite": "Invite a venue",
-    "loadFail": "Couldn’t load the boxes"
+    "loadFail": "Couldn’t load the boxes",
+    "favs": "Favourites"
   },
   "start": {
     "title": "Choose your language and city",
@@ -101,7 +102,15 @@
     "gone": "Box not found",
     "goneText": "It was picked up or the venue took it down.",
     "toList": "See all boxes",
-    "share": "Share"
+    "share": "Share",
+    "verified": "Verified venue",
+    "verifiedText": "We visited and checked the address and how food is stored",
+    "product": "About this product",
+    "bestBefore": "Best before {date}",
+    "exact": "You get exactly this product, not a surprise.",
+    "guarantee": "Didn’t get your box? We refund you in full.",
+    "fav": "Add to favourites",
+    "unfav": "Remove from favourites"
   },
   "pay": {
     "title": "Reservation",
@@ -151,7 +160,17 @@
     "thanks": "Thanks for the rating!",
     "payNow": "Go to payment",
     "payAt": "Pay at pickup: {sum}",
-    "paid": "Paid: {sum}"
+    "paid": "Paid: {sum}",
+    "seen": "The venue has seen your booking",
+    "unseen": "Booked. Waiting for the venue to open it.",
+    "problem": "I didn’t get my box",
+    "problemText": "Tell us what happened. We’ll contact the venue and refund you if the box wasn’t handed over.",
+    "problemPh": "For example: the venue was closed",
+    "problemSend": "Send",
+    "problemOpen": "We’re looking into it and will reach you by phone.",
+    "problemDone": "Your report has been reviewed",
+    "saved": "You’ve saved {sum}",
+    "savedBoxes": "Boxes rescued: {n}"
   },
   "status": {
     "awaiting_payment": "Awaiting payment",
@@ -235,7 +254,25 @@
     "promo": "10% commission until {date}",
     "telegram": "Telegram alerts",
     "telegramText": "We’ll message you about every new booking",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "kindBox": "Surprise box",
+    "kindItem": "Exact product",
+    "itemName": "What are you selling",
+    "itemNamePh": "For example: kefir 2.5%, 0.9 l",
+    "bestBefore": "Best before",
+    "itemWorth": "Usual price",
+    "itemWorthHint": "The discount must be at least 20%",
+    "qtyItem": "How many",
+    "cant": "Can’t hand it over",
+    "cantText": "The customer will see the cancellation and we refund any payment. It’s best to call them too.",
+    "week": "Last 7 days",
+    "wEarned": "You earned",
+    "wBoxes": "Handed over",
+    "wBuyers": "Customers",
+    "wNoShow": "Not collected",
+    "cashier": "Link for the cashier",
+    "cashierText": "It shows only bookings and code entry, not your earnings. A new link switches off the old one.",
+    "cashierBtn": "Create link"
   },
   "admin": {
     "title": "Admin",
@@ -265,14 +302,21 @@
     "markSent": "Mark as sent",
     "markRefunded": "Mark refunded",
     "noAccess": "Open admin with your link",
-    "nothing": "Nothing here"
+    "nothing": "Nothing here",
+    "attention": "Needs a call",
+    "unseen": "The venue hasn’t opened this booking and pickup is close",
+    "callVenue": "Call the venue",
+    "refund": "Refund",
+    "dismiss": "Close without refund",
+    "verify": "Mark as verified",
+    "unverify": "Remove verified mark"
   },
   "error": {
     "sold_out": "Someone got there first. This box is gone.",
     "limit": "You can have two active reservations per phone number.",
     "too_many": "Too many attempts. Try again later.",
     "closed": "The pickup window has closed.",
-    "too_late": "Pickup has started, so it can’t be cancelled.",
+    "too_late": "It is too late to do this.",
     "bad_code": "That code isn’t in today’s bookings.",
     "bad_input": "Check the highlighted fields.",
     "bad_phone": "Enter the full number, e.g. 0555 123 456",

@@ -1,6 +1,6 @@
 "use client";
 import clsx from "clsx";
-import { Navigation, Phone, Star } from "lucide-react";
+import { Check, Navigation, Phone, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/routing";
@@ -10,6 +10,7 @@ import { dayMonth, isOpen, isOver, windowText } from "@/lib/time";
 import type { Order } from "@/lib/types";
 import { Ornament } from "./art";
 import { TestPay } from "./checkout";
+import { useBoxName } from "./box-card";
 import { useOrders } from "./orders";
 import { btn, Button, Empty, Notice, PageHead, Sheet, useErrorText, useSom } from "./ui";
 
@@ -18,6 +19,7 @@ export function OrderTicket({ token }: { token: string }) {
   const som = useSom();
   const errorText = useErrorText();
   const { data, mutate, offline } = useOrders();
+  const name = useBoxName();
   const [ask, setAsk] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -27,6 +29,9 @@ export function OrderTicket({ token }: { token: string }) {
   if (!o) return <Empty title={t("detail.gone")}><Link href="/orders" className={btn("soft")}>{t("order.title")}</Link></Empty>;
   const live = o.status === "reserved";
   const canCancel = live && new Date(o.box.start) > new Date();
+
+  const started = new Date(o.box.start) <= new Date();
+  const canReport = o.problem === null && started && (live || o.status === "no_show") && Date.now() - +new Date(o.box.end) < 864e5;
 
   async function cancel() {
     setBusy(true);
@@ -59,26 +64,62 @@ export function OrderTicket({ token }: { token: string }) {
           <div className="relative mx-6 border-t-2 border-dashed border-current/30" />
           <div className="relative space-y-3 px-6 py-6">
             <div className="flex items-baseline justify-between gap-3"><p className="text-lg font-bold">{o.box.venue.name}</p><p className="shrink-0">{t("order.boxes", { n: o.qty })}</p></div>
+            <p>{name(o.box)}</p>
             <p>{o.box.venue.address}</p>
             <p className="font-semibold">{dayMonth(o.box.start)}, {windowText(o.box)}</p>
             <p>{o.payment === "refund_due" || o.payment === "refunded" ? t(`status.${o.payment}`) : t(o.payment === "paid" ? "order.paid" : "order.payAt", { sum: som(o.amount) })}</p>
           </div>
         </div>
       )}
+      {live && !o.problemOpen && <p className="mt-3 flex items-center gap-2 px-2 text-[15px] font-medium text-muted">{o.seen && <Check className="size-5 shrink-0 text-brand" />}{t(o.seen ? "order.seen" : "order.unseen")}</p>}
+      {o.problem !== null && <div className="mt-3"><Notice tone="brand">{t(o.problemOpen ? "order.problemOpen" : "order.problemDone")}</Notice></div>}
       {error && <div className="mt-4"><Notice>{error}</Notice></div>}
       {live && (
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="mt-4 flex flex-wrap gap-2 *:flex-1">
           <a href={routeUrl(o.box.venue)} target="_blank" rel="noopener" className={btn("primary", "px-3! text-[15px]!")}><Navigation className="size-4 shrink-0" />{t("detail.route")}</a>
-          <a href={`tel:${o.box.venue.phone}`} className={btn("ghost", "px-3! text-[15px]!")}><Phone className="size-4 shrink-0" />{t("detail.call")}</a>
-          {canCancel && <Button variant="danger" className="col-span-2 mt-2" onClick={() => setAsk(true)}>{t("order.cancel")}</Button>}
+          {!o.box.venue.demo && <a href={`tel:${o.box.venue.phone}`} className={btn("ghost", "px-3! text-[15px]!")}><Phone className="size-4 shrink-0" />{t("detail.call")}</a>}
+          {canCancel && <Button variant="danger" className="mt-2 basis-full" onClick={() => setAsk(true)}>{t("order.cancel")}</Button>}
         </div>
       )}
+      {canReport && <Report token={token} onDone={mutate} />}
       {o.status === "picked_up" && <Rate order={o} onDone={mutate} />}
       <Sheet open={ask} onClose={() => setAsk(false)} title={t("order.cancelAsk")}>
         <p className="mb-5 text-muted">{t(o.payment === "paid" ? "order.cancelRefund" : "order.cancelText")}</p>
         <div className="grid gap-2"><Button variant="danger" busy={busy} onClick={cancel}>{t("order.cancel")}</Button><Button variant="ghost" onClick={() => setAsk(false)}>{t("order.keep")}</Button></div>
       </Sheet>
     </div>
+  );
+}
+
+function Report({ token, onDone }: { token: string; onDone: () => Promise<unknown> }) {
+  const t = useTranslations("order");
+  const errorText = useErrorText();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function send() {
+    setBusy(true);
+    setError("");
+    try {
+      await api.report(token, text.trim());
+      await onDone();
+      setOpen(false);
+    } catch (e) {
+      setError(errorText(e));
+    }
+    setBusy(false);
+  }
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="mt-3 min-h-12 w-full font-medium text-muted underline">{t("problem")}</button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t("problem")}>
+        <p className="mb-4 text-muted">{t("problemText")}</p>
+        <textarea className="field h-28 py-3" maxLength={300} placeholder={t("problemPh")} aria-label={t("problemPh")} value={text} onChange={(e) => setText(e.target.value)} />
+        {error && <div className="mt-3"><Notice>{error}</Notice></div>}
+        <Button className="mt-4 w-full" busy={busy} onClick={send}>{t("problemSend")}</Button>
+      </Sheet>
+    </>
   );
 }
 

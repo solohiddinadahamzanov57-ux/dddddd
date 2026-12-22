@@ -7,7 +7,7 @@ import { takeTokenFromHash, useDevice } from "@/lib/device";
 import { dayMonth, windowText } from "@/lib/time";
 import type { AdminVenue } from "@/lib/types";
 import { Wordmark } from "./art";
-import { Button, Empty, Notice, Rating, Sheet, useErrorText, useSom } from "./ui";
+import { btn, Button, Empty, LinkSheet, Notice, partnerLink, Rating, useErrorText, useSom } from "./ui";
 
 export function Admin() {
   const t = useTranslations();
@@ -20,7 +20,6 @@ export function Admin() {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [link, setLink] = useState("");
-  const [copied, setCopied] = useState(false);
   if (loadError && !s) return <Empty title={t("app.offline")} text={t("error.unknown")}><Button onClick={() => mutate()}>{t("app.retry")}</Button></Empty>;
   if (s === undefined) return <div className="pulse mx-auto mt-20 h-80 max-w-5xl bg-sunken sm:rounded-3xl" />;
   if (s === null) return <Empty title={t("admin.noAccess")} />;
@@ -37,9 +36,7 @@ export function Admin() {
     setBusy("");
   };
   const showLink = async (v: AdminVenue) => {
-    const secret = await api.newVenueLink(token, v.id);
-    setCopied(false);
-    setLink(`${location.origin}/${document.documentElement.lang}/partner/app#${secret}`);
+    setLink(partnerLink(await api.newVenueLink(token, v.id)));
   };
   const small = "min-h-11! px-4! text-[15px]!";
   const act = (key: string, label: string, fn: () => Promise<unknown>, variant: "soft" | "ghost" | "danger" | "primary" = "ghost") => <Button key={key} variant={variant} className={small} busy={busy === key} onClick={() => run(key, fn)}>{label}</Button>;
@@ -57,6 +54,13 @@ export function Admin() {
         {stats.map(([k, v], i) => <div key={k} className={`bg-surface p-4 ${i === 0 ? "sm:col-span-2 max-sm:col-span-2" : ""}`}><dt className="text-sm text-muted">{k}</dt><dd className={`mt-1 font-extrabold ${i === 0 ? "text-4xl text-brand" : "text-2xl"}`}>{v}</dd></div>)}
       </dl>
       <div className="mt-8 grid gap-x-8 gap-y-8 lg:grid-cols-2">
+        <Group title={t("admin.attention")} n={s.attention.length} empty={t("admin.nothing")}>
+          {s.attention.map((o) => <Row key={o.id} title={`${o.box.venue.name} · ${windowText(o.box)}`} sub={`${o.name} · ${o.phone} · ${som(o.amount)}`} sub2={<b className="text-danger">{o.problemOpen ? o.problem || t("order.problem") : t("admin.unseen")}</b>}>
+            <a href={`tel:${o.box.venue.phone}`} className={btn("primary", small)}>{t("admin.callVenue")}</a>
+            {o.problemOpen && act(`r${o.id}`, t("admin.refund"), () => api.resolveProblem(token, o.id, true), "soft")}
+            {o.problemOpen && act(`d${o.id}`, t("admin.dismiss"), () => api.resolveProblem(token, o.id, false))}
+          </Row>)}
+        </Group>
         <Group title={t("admin.pending")} n={pending.length} empty={t("admin.nothing")}>
           {pending.map((v) => <Row key={v.id} title={v.name} sub={`${t(`city.${v.city}`)}, ${v.address}`} sub2={<>{v.contact} · <a className="underline" href={`https://wa.me/${v.phone.slice(1)}`} target="_blank" rel="noopener">{v.phone}</a></>}>
             {act(`ok${v.id}`, t("admin.approve"), async () => { await api.setVenueStatus(token, v.id, "active"); await showLink(v); }, "primary")}
@@ -74,15 +78,11 @@ export function Admin() {
         </Group>
         <Group title={t("admin.venues")} n={s.venues.length - pending.length} empty={t("admin.nothing")}>
           {s.venues.filter((v) => v.status !== "pending").map((v) => <Row key={v.id} title={v.name} sub={`${t(`city.${v.city}`)}, ${v.address}`} sub2={<Rating value={v.rating} count={v.reviews} />}>
-            {v.status === "active" ? <>{act(`l${v.id}`, t("admin.link"), () => showLink(v), "soft")}{act(`b${v.id}`, t("admin.block"), () => api.setVenueStatus(token, v.id, "blocked"), "danger")}</> : act(`u${v.id}`, t("admin.unblock"), () => api.setVenueStatus(token, v.id, "active"), "soft")}
+            {v.status === "active" ? <>{act(`l${v.id}`, t("admin.link"), () => showLink(v), "soft")}{act(`v${v.id}`, t(v.verified ? "admin.unverify" : "admin.verify"), () => api.setVerified(token, v.id, !v.verified))}{act(`b${v.id}`, t("admin.block"), () => api.setVenueStatus(token, v.id, "blocked"), "danger")}</> : act(`u${v.id}`, t("admin.unblock"), () => api.setVenueStatus(token, v.id, "active"), "soft")}
           </Row>)}
         </Group>
       </div>
-      <Sheet open={!!link} onClose={() => setLink("")} title={t("admin.linkTitle")}>
-        <p className="rounded-2xl bg-surface p-4 text-sm break-all">{link}</p>
-        <p className="my-4 text-muted">{t("admin.linkText")}</p>
-        <Button className="w-full" onClick={() => navigator.clipboard.writeText(link).then(() => setCopied(true))}>{t(copied ? "admin.copied" : "admin.copy")}</Button>
-      </Sheet>
+      <LinkSheet link={link} onClose={() => setLink("")} title={t("admin.linkTitle")} text={t("admin.linkText")} />
     </main>
   );
 }
