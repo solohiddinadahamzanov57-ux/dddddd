@@ -1,0 +1,105 @@
+// Clicks through buyer, venue and admin on a phone-sized screen with on-device demo data.
+// Usage: BASE=http://localhost:3000 SHOTS=/some/dir node e2e/flow.mjs
+import { createRequire } from "node:module";
+import assert from "node:assert/strict";
+const { chromium } = createRequire("/")(process.env.PLAYWRIGHT ?? "playwright");
+const BASE = process.env.BASE ?? "http://localhost:3000";
+const browser = await chromium.launch();
+const errors = [];
+async function open(opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", timezoneId: "Asia/Seoul", ...opts });
+  const page = await ctx.newPage();
+  await page.clock.install({ time: new Date("2026-12-22T12:45:00Z") }); // 18:45 in Bishkek
+  page.setDefaultTimeout(8000);
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => m.type() === "error" && !/tile|Failed to load resource/.test(m.text()) && errors.push(m.text()));
+  return page;
+}
+const shot = async (p, n, full) => process.env.SHOTS && (await p.waitForTimeout(400), await p.screenshot({ path: `${process.env.SHOTS}/${n}.png`, fullPage: full }));
+
+async function buyer() {
+const p = await open();
+await p.goto(`${BASE}/ru`);
+await shot(p, "01-welcome");
+await p.getByRole("button", { name: "Показать боксы" }).click();
+await p.getByText("Все боксы").waitFor();
+await shot(p, "02-home");
+await p.getByRole("button", { name: "Карта" }).click();
+await p.locator(".pin").first().click();
+await shot(p, "03-map");
+await p.getByRole("button", { name: "Список" }).click();
+await p.getByRole("link", { name: /Кондитерская «Пахлава»/ }).first().click();
+await p.getByText("Что может быть внутри").waitFor();
+await shot(p, "04-box", true);
+await p.getByRole("button", { name: /Забронировать/ }).click();
+await p.getByRole("button", { name: /Оплатить/ }).click();
+await p.getByText("Введите номер целиком").first().waitFor();
+await p.getByLabel("Ваше имя").fill("Тест");
+await p.getByLabel("Телефон").fill("0555 123 456");
+await shot(p, "05-checkout");
+await p.getByRole("button", { name: "Оплатить 250 сом" }).click();
+await p.getByRole("button", { name: "Имитировать оплату" }).click();
+await p.getByText("Назовите код на кассе").waitFor();
+await shot(p, "06-ticket");
+await p.getByRole("button", { name: "Отменить бронь" }).click();
+await p.getByRole("dialog").getByRole("button", { name: "Отменить бронь" }).click();
+await p.getByText("Возврат оформляется").waitFor();
+await p.goto(`${BASE}/ru/orders`);
+await p.getByText("Прошлые").waitFor();
+await shot(p, "07-orders");
+await p.goto(`${BASE}/ru/profile`);
+await shot(p, "08-profile", true);
+}
+
+async function venueAndAdmin() {
+const p = await open();
+await p.goto(`${BASE}/ru/partner`);
+await p.waitForTimeout(500);
+await shot(p, "09-join", true);
+await p.goto(`${BASE}/ru/partner/app`);
+await p.getByRole("button", { name: /Выставить как вчера/ }).click();
+await p.getByText("Забронировано 0 из 6").waitFor();
+await shot(p, "10-desk");
+await p.getByRole("button", { name: "Новый бокс" }).click();
+await shot(p, "11-newbox");
+await p.getByRole("button", { name: "Закрыть" }).click();
+await p.getByRole("tab", { name: /Брони/ }).click();
+await p.getByLabel("Введите код покупателя").fill("0000");
+await p.getByRole("button", { name: "Выдать" }).click();
+await p.getByText("Код не найден").waitFor();
+await p.getByLabel("Введите код покупателя").fill("4821");
+await p.getByRole("button", { name: "Выдать" }).click();
+await p.getByText("Выдано: Айгерим").waitFor();
+await shot(p, "12-bookings");
+await p.goto(`${BASE}/ru/admin`);
+await p.getByRole("button", { name: "Одобрить" }).click();
+await p.getByText("Ссылка на кабинет").waitFor();
+await p.getByRole("button", { name: "Закрыть" }).click();
+await shot(p, "13-admin");
+}
+
+async function language(l) {
+  const p = await open();
+  await p.goto(`${BASE}/${l}`);
+  await p.evaluate(() => localStorage.setItem("bb:welcomed", "1"));
+  for (const path of ["", "/profile", "/partner/app", "/box/b1"]) {
+    await p.goto(`${BASE}/${l}${path}`);
+    await p.waitForTimeout(500);
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.ok(over <= 0, `${l}${path} overflows by ${over}px`);
+    if (path === "" || path === "/box/b1") await shot(p, `20-${l}${path.replaceAll("/", "-")}`);
+  }
+}
+
+async function desktop() {
+const d = await open({ viewport: { width: 1360, height: 850 }, colorScheme: "dark" });
+await d.goto(`${BASE}/en`);
+await d.getByRole("button", { name: "Show boxes" }).click();
+await d.getByText("All boxes").waitFor();
+await shot(d, "30-desktop-dark");
+}
+
+await Promise.all([buyer(), venueAndAdmin(), language("ky"), language("uz"), language("en"), desktop()]);
+await browser.close();
+assert.deepEqual([...new Set(errors)], []);
+console.log("flow ok");

@@ -1,0 +1,248 @@
+app.tagline|Вкусное спасаем вместе|Даамдууну чогуу сактайбыз|Mazali taomni birga asraymiz|Good food, saved together
+app.description|Сюрприз-боксы из пекарен, кафе и магазинов Кыргызстана со скидкой от 50%|Кыргызстандын наабайканаларынан, кафелеринен жана дүкөндөрүнөн 50%дан арзан сюрприз-бокстор|Qirgʻiziston nonvoyxona, kafe va doʻkonlaridan 50% dan arzon syurpriz-bokslar|Surprise boxes from bakeries, cafes and shops across Kyrgyzstan at 50% off or more
+app.som|сом|сом|som|som
+app.demo|Тестовая версия: заведения вымышлены|Сыноо версиясы: жайлар ойдон чыгарылган|Sinov versiyasi: joylar toʻqima|Test version: the venues are made up
+app.back|Назад|Артка|Orqaga|Back
+app.close|Закрыть|Жабуу|Yopish|Close
+app.retry|Повторить|Кайталоо|Qayta urinish|Try again
+app.offline|Нет связи|Байланыш жок|Aloqa yoʻq|You're offline
+app.offlineText|Проверьте интернет. Код брони сохранён в «Моих боксах».|Интернетти текшериңиз. Брондун коду «Боксторумда» сакталган.|Internetni tekshiring. Bron kodi «Bokslarim»da saqlangan.|Check your connection. Your pickup code is saved in My boxes.
+nav.discover|Боксы|Бокстор|Bokslar|Boxes
+nav.orders|Мои боксы|Боксторум|Bokslarim|My boxes
+nav.profile|Профиль|Профиль|Profil|Profile
+city.osh|Ош|Ош|Oʻsh|Osh
+city.bishkek|Бишкек|Бишкек|Bishkek|Bishkek
+city.jalal-abad|Джалал-Абад|Жалал-Абад|Jalolobod|Jalal-Abad
+city.karakol|Каракол|Каракол|Qorakoʻl|Karakol
+city.tokmok|Токмок|Токмок|Toʻqmoq|Tokmok
+city.uzgen|Узген|Өзгөн|Oʻzgan|Uzgen
+city.kara-balta|Кара-Балта|Кара-Балта|Qora-Bolta|Kara-Balta
+city.balykchy|Балыкчы|Балыкчы|Baliqchi|Balykchy
+city.naryn|Нарын|Нарын|Norin|Naryn
+city.talas|Талас|Талас|Talas|Talas
+city.batken|Баткен|Баткен|Botken|Batken
+city.kyzyl-kiya|Кызыл-Кия|Кызыл-Кыя|Qizilqiya|Kyzyl-Kiya
+cat.all|Все|Баары|Hammasi|All
+cat.bakery|Выпечка|Нан|Non|Bakery
+cat.samsa|Самса|Самса|Somsa|Samsa
+cat.sweets|Десерты|Таттуулар|Shirinliklar|Desserts
+cat.coffee|Кофейни|Кофейня|Qahvaxona|Coffee shops
+cat.meals|Горячее|Ысык тамак|Issiq taom|Hot meals
+cat.grocery|Продукты|Азык-түлүк|Oziq-ovqat|Groceries
+box.bakery|Бокс с выпечкой|Нан боксу|Non boksi|Bakery box
+box.samsa|Бокс с самсой|Самса боксу|Somsa boksi|Samsa box
+box.sweets|Сладкий бокс|Таттуу бокс|Shirin boks|Sweet box
+box.coffee|Бокс из кофейни|Кофейня боксу|Qahvaxona boksi|Coffee shop box
+box.meals|Горячий бокс|Ысык тамак боксу|Issiq taom boksi|Hot meal box
+box.grocery|Продуктовый бокс|Азык-түлүк боксу|Oziq-ovqat boksi|Grocery box
+inside.bakery|Лепёшки, булочки, хлеб или пирожки сегодняшней выпечки.|Бүгүн бышырылган нан, токоч же пирожкилер.|Bugun yopilgan non, bulochka yoki pirojkilar.|Flatbreads, buns, loaves or pies baked today.
+inside.samsa|Самса с мясом, курицей, тыквой или сыром. Что останется к вечеру.|Эт, тоок, ашкабак же сыр салынган самса. Кечинде эмне калса, ошол.|Goʻshtli, tovuqli, qovoqli yoki pishloqli somsa. Kechga nima qolsa, oʻsha.|Samsa with meat, chicken, pumpkin or cheese: whatever is left by evening.
+inside.sweets|Пирожные, куски торта, печенье или пахлава.|Пирожный, торт, печенье же пахлава.|Pirojniy, tort boʻlaklari, pechenye yoki paxlava.|Pastries, slices of cake, cookies or baklava.
+inside.coffee|Круассаны, сэндвичи и десерты с витрины. Напитки не входят.|Витринадагы круассан, сэндвич жана десерттер. Суусундук кирбейт.|Vitrinadagi kruassan, sendvich va desertlar. Ichimlik kirmaydi.|Croissants, sandwiches and desserts from the counter. Drinks not included.
+inside.meals|Порция готовой еды: плов, лагман, салаты или гарнир.|Даяр тамак: палоо, лагман, салат же гарнир.|Tayyor taom: osh, lagʻmon, salat yoki garnir.|A portion of cooked food: plov, lagman, salads or sides.
+inside.grocery|Фрукты, овощи, молочное и другие продукты, у которых скоро выйдет срок.|Мөөнөтү жакындап калган жемиш, жашылча, сүт азыктары жана башка азыктар.|Muddati yaqinlashgan meva, sabzavot, sut va boshqa mahsulotlar.|Fruit, vegetables, dairy and other food close to its date.
+home.hello|Что спасём сегодня?|Бүгүн эмнени сактайбыз?|Bugun nimani asraymiz?|What shall we save today?
+home.search|Заведение или улица|Жай же көчө|Joy yoki koʻcha|Venue or street
+home.openNow|Забрать сейчас|Азыр алса болот|Hozir olish mumkin|Pick up now
+home.soon|Скоро закончатся|Жакында бүтөт|Tez orada tugaydi|Going fast
+home.all|Все боксы|Бардык бокстор|Barcha bokslar|All boxes
+home.list|Список|Тизме|Roʻyxat|List
+home.map|Карта|Карта|Xarita|Map
+home.left|Осталось {n}|{n} калды|{n} ta qoldi|{n} left
+home.soldOut|Разобрали|Түгөндү|Tugadi|Sold out
+home.today|Сегодня|Бүгүн|Bugun|Today
+home.tomorrow|Завтра|Эртең|Ertaga|Tomorrow
+home.now|Сейчас|Азыр|Hozir|Now
+home.until|до {time}|{time} чейин|{time} gacha|until {time}
+home.km|{n} км|{n} км|{n} km|{n} km
+home.m|{n} м|{n} м|{n} m|{n} m
+home.near|Рядом со мной|Мага жакын|Menga yaqin|Near me
+home.geoFail|Не удалось определить место. Разрешите доступ к геолокации.|Жайгашкан жер аныкталган жок. Геолокацияга уруксат бериңиз.|Joylashuv aniqlanmadi. Geolokatsiyaga ruxsat bering.|Couldn't get your location. Allow location access.
+home.emptyCity|В городе {city} боксов пока нет|{city}: азырынча бокс жок|{city}: hozircha boks yoʻq|No boxes in {city} yet
+home.emptyCityText|Заведения выставляют остатки ближе к вечеру. Знаете пекарню или кафе? Пришлите им ссылку.|Жайлар калганын кечке жуук чыгарат. Наабайкана же кафе билесизби? Аларга шилтеме жөнөтүңүз.|Joylar qolganini kechga yaqin chiqaradi. Nonvoyxona yoki kafe bilasizmi? Ularga havola yuboring.|Venues list leftovers towards evening. Know a bakery or cafe? Send them the link.
+home.emptyFilter|Ничего не нашлось|Эч нерсе табылган жок|Hech narsa topilmadi|Nothing found
+home.emptyFilterText|Уберите фильтр или посмотрите другую категорию.|Чыпканы алып салыңыз же башка категорияны караңыз.|Filtrni olib tashlang yoki boshqa turkumni koʻring.|Clear the filters or try another category.
+home.reset|Сбросить фильтры|Чыпканы тазалоо|Filtrni tozalash|Clear filters
+home.invite|Пригласить заведение|Жайды чакыруу|Joyni taklif qilish|Invite a venue
+home.loadFail|Не удалось загрузить боксы|Бокстор жүктөлгөн жок|Bokslar yuklanmadi|Couldn't load the boxes
+start.title|Выберите язык и город|Тил менен шаарды тандаңыз|Til va shaharni tanlang|Choose your language and city
+start.language|Язык|Тил|Til|Language
+start.city|Город|Шаар|Shahar|City
+start.go|Показать боксы|Боксторду көрсөтүү|Bokslarni koʻrsatish|Show boxes
+detail.value|обычная цена|кадимки баасы|odatdagi narxi|usual price
+detail.pickup|Забрать|Алып кетүү|Olib ketish|Pick up
+detail.inside|Что может быть внутри|Ичинде эмне болушу мүмкүн|Ichida nima boʻlishi mumkin|What could be inside
+detail.surprise|Точный состав станет известен при выдаче: заведение собирает бокс из того, что осталось.|Так курамы алып жатканда белгилүү болот: жай боксту калгандан чогултат.|Aniq tarkibi olishda maʼlum boʻladi: joy boksni qolganidan yigʻadi.|You'll see the exact contents at pickup: the venue packs whatever is left.
+detail.allergy|Аллергия? Спросите состав у заведения до брони.|Аллергия барбы? Брондоодон мурун курамын жайдан сураңыз.|Allergiya bormi? Bron qilishdan oldin tarkibini joydan soʻrang.|Allergies? Ask the venue about ingredients before you book.
+detail.call|Позвонить|Чалуу|Qoʻngʻiroq qilish|Call
+detail.route|Маршрут в 2ГИС|2ГИСтеги жол|2GIS da yoʻl|Route in 2GIS
+detail.reviews|Отзывы|Пикирлер|Sharhlar|Reviews
+detail.noReviews|Отзывов пока нет|Азырынча пикир жок|Hozircha sharh yoʻq|No reviews yet
+detail.new|Новое место|Жаңы жай|Yangi joy|New
+detail.reserve|Забронировать|Брондоо|Bron qilish|Reserve
+detail.gone|Бокс не найден|Бокс табылган жок|Boks topilmadi|Box not found
+detail.goneText|Его уже забрали или заведение сняло его с продажи.|Аны алып кетишкен же жай сатуудан алып салган.|Uni olib ketishgan yoki joy sotuvdan olgan.|It was picked up or the venue took it down.
+detail.toList|К списку боксов|Бокстордун тизмесине|Bokslar roʻyxatiga|See all boxes
+detail.share|Поделиться|Бөлүшүү|Ulashish|Share
+pay.title|Бронь|Брондоо|Bron|Reservation
+pay.qty|Количество|Саны|Soni|Quantity
+pay.name|Ваше имя|Атыңыз|Ismingiz|Your name
+pay.phone|Телефон|Телефон|Telefon|Phone
+pay.phoneHint|Заведение позвонит, только если что-то изменится|Жай бир нерсе өзгөрсө гана чалат|Joy faqat biror narsa oʻzgarsa qoʻngʻiroq qiladi|The venue will only call if something changes
+pay.method|Оплата|Төлөм|Toʻlov|Payment
+pay.mbank|MBank|MBank|MBank|MBank
+pay.mbankHint|Оплата сразу, в приложении|Дароо, колдонмодо төлөө|Darhol, ilovada toʻlash|Pay now, in the app
+pay.atPickup|При получении|Алып жатканда|Olishda|At pickup
+pay.atPickupHint|Наличными или по QR заведения|Накталай же жайдын QR коду менен|Naqd yoki joyning QR kodi orqali|Cash or the venue's QR code
+pay.total|Итого|Жалпы|Jami|Total
+pay.payBtn|Оплатить {sum}|{sum} төлөө|{sum} toʻlash|Pay {sum}
+pay.reserveBtn|Забронировать за {sum}|{sum} брондоо|{sum} ga bron qilish|Reserve for {sum}
+pay.cancelRule|Отменить можно бесплатно до {time}.|{time} чейин акысыз жокко чыгарса болот.|{time} gacha bepul bekor qilish mumkin.|Free cancellation until {time}.
+pay.noCancel|Выдача уже идёт, отменить бронь будет нельзя.|Берүү башталды, бронду жокко чыгарууга болбойт.|Berish boshlangan, bronni bekor qilib boʻlmaydi.|Pickup has started, so this can't be cancelled.
+pay.agree|Бронируя, вы принимаете|Брондоо менен сиз кабыл аласыз:|Bron qilish bilan siz qabul qilasiz:|By reserving you accept the
+pay.testTitle|Тестовая оплата|Сыноо төлөмү|Sinov toʻlovi|Test payment
+pay.testText|Здесь откроется MBank. Сейчас это проверка: деньги не списываются.|Бул жерде MBank ачылат. Азыр бул сыноо: акча алынбайт.|Bu yerda MBank ochiladi. Hozir bu sinov: pul yechilmaydi.|MBank will open here. This is a test: no money is taken.
+pay.testBtn|Имитировать оплату|Төлөмдү имитациялоо|Toʻlovni imitatsiya qilish|Simulate payment
+pay.hold|Бокс за вами до {time}|Бокс {time} чейин сизде|Boks {time} gacha sizda|Held for you until {time}
+order.title|Мои боксы|Боксторум|Bokslarim|My boxes
+order.active|Активные|Активдүү|Faol|Active
+order.past|Прошлые|Мурунку|Oldingi|Past
+order.empty|Здесь будут ваши боксы|Боксторуңуз ушул жерде болот|Bokslaringiz shu yerda boʻladi|Your boxes will show up here
+order.emptyText|Забронируйте первый и получите код для выдачи.|Биринчисин брондоп, алуу кодун алыңыз.|Birinchisini bron qiling va olish kodini oling.|Reserve your first one to get a pickup code.
+order.find|Найти бокс|Бокс табуу|Boks topish|Find a box
+order.code|Код выдачи|Алуу коду|Olish kodi|Pickup code
+order.codeHint|Назовите код на кассе|Кодду кассада айтыңыз|Kodni kassada ayting|Say this code at the counter
+order.opensIn|Выдача начнётся через {time}|Берүү {time} кийин башталат|Berish {time} dan keyin boshlanadi|Pickup opens in {time}
+order.closesIn|Можно забирать, осталось {time}|Алса болот, {time} калды|Olish mumkin, {time} qoldi|Ready to collect, {time} left
+order.over|Окно выдачи закончилось|Алуу убактысы бүттү|Olish vaqti tugadi|The pickup window has closed
+order.hm|{h} ч {m} мин|{h} с {m} мүн|{h} soat {m} daq|{h} h {m} min
+order.min|{m} мин|{m} мүн|{m} daq|{m} min
+order.boxes|{n} шт.|{n} даана|{n} dona|×{n}
+order.cancel|Отменить бронь|Бронду жокко чыгаруу|Bronni bekor qilish|Cancel reservation
+order.cancelAsk|Отменить бронь?|Бронду жокко чыгарасызбы?|Bronni bekor qilasizmi?|Cancel this reservation?
+order.cancelText|Бокс вернётся в продажу.|Бокс кайра сатууга чыгат.|Boks yana sotuvga chiqadi.|The box will go back on sale.
+order.cancelRefund|Бокс вернётся в продажу, а деньги на ваш счёт MBank.|Бокс кайра сатууга чыгат, акча MBank эсебиңизге кайтат.|Boks yana sotuvga chiqadi, pul MBank hisobingizga qaytadi.|The box will go back on sale and the money to your MBank account.
+order.keep|Оставить|Калтыруу|Qoldirish|Keep it
+order.rate|Как вам бокс?|Бокс жактыбы?|Boks yoqdimi?|How was your box?
+order.comment|Что было внутри? (необязательно)|Ичинде эмне бар экен? (милдеттүү эмес)|Ichida nima bor ekan? (ixtiyoriy)|What was inside? (optional)
+order.send|Отправить оценку|Баа жөнөтүү|Baho yuborish|Send rating
+order.thanks|Спасибо за оценку!|Бааңыз үчүн рахмат!|Bahoingiz uchun rahmat!|Thanks for the rating!
+order.payNow|Перейти к оплате|Төлөөгө өтүү|Toʻlovga oʻtish|Go to payment
+order.payAt|Оплата при получении: {sum}|Алып жатканда төлөө: {sum}|Olishda toʻlanadi: {sum}|Pay at pickup: {sum}
+order.paid|Оплачено: {sum}|Төлөндү: {sum}|Toʻlandi: {sum}|Paid: {sum}
+status.awaiting_payment|Ждёт оплаты|Төлөм күтүлүүдө|Toʻlov kutilmoqda|Awaiting payment
+status.reserved|Забронирован|Брондолду|Bron qilingan|Reserved
+status.picked_up|Забрали|Алынды|Olib ketildi|Collected
+status.cancelled|Отменён|Жокко чыкты|Bekor qilingan|Cancelled
+status.no_show|Не забрали|Алынган жок|Olib ketilmadi|Not collected
+status.refund_due|Возврат оформляется|Акча кайтарылууда|Pul qaytarilmoqda|Refund in progress
+status.refunded|Деньги возвращены|Акча кайтарылды|Pul qaytarildi|Refunded
+profile.theme|Тема|Тема|Mavzu|Theme
+profile.auto|Как в телефоне|Телефондогудай|Telefondagidek|Same as phone
+profile.light|Светлая|Жарык|Yorugʻ|Light
+profile.dark|Тёмная|Караңгы|Qorongʻi|Dark
+profile.partner|У вас пекарня, кафе или магазин?|Наабайкана, кафе же дүкөнүңүз барбы?|Nonvoyxona, kafe yoki doʻkoningiz bormi?|Run a bakery, cafe or shop?
+profile.partnerText|Продавайте остатки вечером, а не выбрасывайте|Калганын таштабай, кечинде сатыңыз|Qolganini tashlamang, kechqurun soting|Sell your leftovers in the evening instead of binning them
+profile.partnerApp|Кабинет заведения|Жайдын кабинети|Joy kabineti|Venue dashboard
+profile.how|Как это работает|Бул кантип иштейт|Bu qanday ishlaydi|How it works
+profile.how1|Забронируйте бокс рядом|Жакын жердеги боксту брондоңуз|Yaqin joydagi boksni bron qiling|Reserve a box nearby
+profile.how2|Приходите в указанное время|Көрсөтүлгөн убакытта келиңиз|Koʻrsatilgan vaqtda keling|Come during the pickup window
+profile.how3|Назовите код и заберите|Кодду айтып, алып кетиңиз|Kodni aytib, olib keting|Say your code and take it home
+profile.terms|Правила сервиса|Сервис эрежелери|Xizmat qoidalari|Terms of service
+profile.privacy|Конфиденциальность|Купуялык|Maxfiylik|Privacy
+join.title|Остатки к вечеру? Продайте их за 10 секунд|Кечинде калдыбы? 10 секундда сатыңыз|Kechga qoldimi? 10 soniyada soting|Leftovers by evening? Sell them in 10 seconds
+join.text|Соберите бокс из того, что не продалось. Мы приведём покупателя, он заберёт сам.|Сатылбай калганынан бокс чогултуңуз. Биз кардар алып келебиз, ал өзү алып кетет.|Sotilmay qolganidan boks yigʻing. Biz xaridor olib kelamiz, u oʻzi olib ketadi.|Pack what didn't sell. We bring the customer, and they collect it themselves.
+join.promo|Первым 15 заведениям: 10% вместо 20% на 2 месяца|Алгачкы 15 жайга: 2 ай 20% ордуна 10%|Dastlabki 15 joyga: 2 oy 20% oʻrniga 10%|First 15 venues: 10% instead of 20% for 2 months
+join.calcTitle|Сколько вы получите|Канча аласыз|Qancha olasiz|What you'll earn
+join.calcPrice|Цена бокса|Бокстун баасы|Boks narxi|Box price
+join.calcQty|Боксов за вечер|Кечинде канча бокс|Kechqurun nechta boks|Boxes per evening
+join.calcMonth|вам за 30 вечеров|30 кечте сизге|30 kechada sizga|to you over 30 evenings
+join.calcFee|После комиссии 20%, не меньше 20 сом с бокса|20% комиссиядан кийин, бокстон кеминде 20 сом|20% komissiyadan keyin, boksdan kamida 20 som|After 20% commission, at least 20 som per box
+join.formTitle|Подключить заведение|Жайды кошуу|Joyni ulash|Add your venue
+join.name|Название|Аталышы|Nomi|Venue name
+join.type|Что продаёте|Эмне сатасыз|Nima sotasiz|What you sell
+join.address|Адрес|Дарек|Manzil|Address
+join.pin|Точка на карте: нажмите, чтобы поставить|Картадагы чекит: коюу үчүн басыңыз|Xaritadagi nuqta: qoʻyish uchun bosing|Map pin: tap to place it
+join.contact|Контактное лицо|Байланышуучу адам|Aloqa uchun shaxs|Contact person
+join.phone|Телефон (WhatsApp)|Телефон (WhatsApp)|Telefon (WhatsApp)|Phone (WhatsApp)
+join.safe|Продаём только еду в пределах срока годности и отвечаем за её качество|Мөөнөтү өтпөгөн тамакты гана сатабыз жана сапатына жооп беребиз|Faqat yaroqlilik muddati oʻtmagan taomni sotamiz va sifatiga javob beramiz|We only sell food within its use-by date and are responsible for its quality
+join.send|Отправить заявку|Арыз жөнөтүү|Ariza yuborish|Send application
+join.done|Заявка отправлена|Арыз жөнөтүлдү|Ariza yuborildi|Application sent
+join.doneText|Мы проверим данные и пришлём ссылку на кабинет в WhatsApp.|Маалыматты текшерип, кабинетке шилтемени WhatsApp аркылуу жөнөтөбүз.|Maʼlumotni tekshirib, kabinet havolasini WhatsApp orqali yuboramiz.|We'll check the details and send your dashboard link on WhatsApp.
+desk.noAccess|Откройте кабинет по вашей ссылке|Кабинетти өз шилтемеңиз менен ачыңыз|Kabinetni oʻz havolangiz orqali oching|Open the dashboard with your link
+desk.noAccessText|Личная ссылка приходит в WhatsApp после одобрения заявки. Если она не работает, попросите новую.|Жеке шилтеме арыз бекитилгенден кийин WhatsAppка келет. Иштебесе, жаңысын сураңыз.|Shaxsiy havola ariza tasdiqlangach WhatsAppga keladi. Ishlamasa, yangisini soʻrang.|Your personal link arrives on WhatsApp once you're approved. If it doesn't work, ask for a new one.
+desk.today|Сегодня|Бүгүн|Bugun|Today
+desk.bookings|Брони|Брондор|Bronlar|Bookings
+desk.money|Выплаты|Төлөмдөр|Toʻlovlar|Payouts
+desk.repeat|Выставить как вчера|Кечээгидей чыгаруу|Kechagidek chiqarish|Same as last time
+desk.new|Новый бокс|Жаңы бокс|Yangi boks|New box
+desk.none|Сегодня боксов нет|Бүгүн бокс жок|Bugun boks yoʻq|No boxes today
+desk.closed|Вы отметили, что сегодня боксов нет|Бүгүн бокс жок деп белгиледиңиз|Bugun boks yoʻq deb belgiladingiz|You've marked today as no boxes
+desk.reopen|Передумали|Ойлонуп калдым|Fikrim oʻzgardi|Changed my mind
+desk.empty|Сегодня ещё ничего не выставлено|Бүгүн азырынча эч нерсе чыга элек|Bugun hali hech narsa chiqarilmagan|Nothing listed today yet
+desk.price|Цена для покупателя|Кардар үчүн баа|Xaridor uchun narx|Customer price
+desk.worth|Содержимое стоит не меньше|Ичиндегинин баасы кеминде|Ichidagisi kamida turadi|Contents worth at least
+desk.worthHint|Минимум вдвое дороже цены бокса|Бокстун баасынан кеминде эки эсе кымбат|Boks narxidan kamida ikki barobar qimmat|At least twice the box price
+desk.qty|Сколько боксов|Канча бокс|Nechta boks|How many boxes
+desk.window|Окно выдачи|Алуу убактысы|Olish vaqti|Pickup window
+desk.note|Комментарий для покупателя|Кардарга эскертүү|Xaridorga izoh|Note for the customer
+desk.notePh|Например: обычно 4–6 штук|Мисалы: адатта 4–6 даана|Masalan: odatda 4–6 dona|For example: usually 4–6 pieces
+desk.publish|Выставить|Чыгаруу|Chiqarish|Publish
+desk.youGet|Вы получите {sum} с бокса|Ар бир бокстон {sum} аласыз|Har boksdan {sum} olasiz|You get {sum} per box
+desk.sold|Забронировано {a} из {b}|{b} ичинен {a} брондолду|{b} tadan {a} tasi bron|{a} of {b} reserved
+desk.remove|Снять с продажи|Сатуудан алуу|Sotuvdan olish|Take off sale
+desk.enterCode|Введите код покупателя|Кардардын кодун киргизиңиз|Xaridor kodini kiriting|Enter the customer's code
+desk.give|Выдать|Берүү|Berish|Hand over
+desk.given|Выдано: {name}, {n} шт.|Берилди: {name}, {n} даана|Berildi: {name}, {n} dona|Handed over: {name}, ×{n}
+desk.takeCash|Возьмите оплату: {sum}|Төлөм алыңыз: {sum}|Toʻlov oling: {sum}|Collect payment: {sum}
+desk.prepaid|Уже оплачено|Төлөнгөн|Toʻlangan|Already paid
+desk.noBookings|Броней пока нет|Азырынча брон жок|Hozircha bron yoʻq|No bookings yet
+desk.payoutInfo|Каждую ночь считаем выданные боксы, оплаченные через MBank, и переводим вашу долю.|Ар түнү MBank аркылуу төлөнгөн, берилген боксторду эсептеп, үлүшүңүздү которобуз.|Har kecha MBank orqali toʻlangan va berilgan bokslarni hisoblab, ulushingizni oʻtkazamiz.|Every night we total the collected boxes paid through MBank and transfer your share.
+desk.noPayouts|Первая выплата появится ночью после первой выдачи|Биринчи төлөм биринчи берүүдөн кийинки түнү чыгат|Birinchi toʻlov birinchi berishdan keyingi kechada chiqadi|Your first payout appears the night after your first handover
+desk.pending|Ожидает перевода|Которууну күтүүдө|Oʻtkazma kutilmoqda|Awaiting transfer
+desk.sent|Переведено|Которулду|Oʻtkazildi|Transferred
+desk.fee|комиссия {sum}|комиссия {sum}|komissiya {sum}|commission {sum}
+desk.promo|Комиссия 10% до {date}|{date} чейин комиссия 10%|{date} gacha komissiya 10%|10% commission until {date}
+desk.telegram|Уведомления в Telegram|Telegram билдирүүлөрү|Telegram xabarlari|Telegram alerts
+desk.telegramText|Сообщим о каждой новой брони|Ар бир жаңы брон тууралуу кабарлайбыз|Har bir yangi bron haqida xabar beramiz|We'll message you about every new booking
+desk.logout|Выйти|Чыгуу|Chiqish|Sign out
+admin.title|Админка|Админка|Admin|Admin
+admin.pending|Заявки|Арыздар|Arizalar|Applications
+admin.venues|Заведения|Жайлар|Joylar|Venues
+admin.boxes|Боксы в продаже|Сатуудагы бокстор|Sotuvdagi bokslar|Boxes on sale
+admin.payouts|Выплаты|Төлөмдөр|Toʻlovlar|Payouts
+admin.refunds|Возвраты|Кайтаруулар|Qaytarishlar|Refunds
+admin.approve|Одобрить|Бекитүү|Tasdiqlash|Approve
+admin.block|Заблокировать|Бөгөттөө|Bloklash|Block
+admin.unblock|Разблокировать|Бөгөттөн чыгаруу|Blokdan chiqarish|Unblock
+admin.link|Новая ссылка|Жаңы шилтеме|Yangi havola|New link
+admin.linkTitle|Ссылка на кабинет|Кабинетке шилтеме|Kabinet havolasi|Dashboard link
+admin.linkText|Отправьте её только владельцу. Старая ссылка больше не работает.|Аны ээсине гана жөнөтүңүз. Эски шилтеме иштебейт.|Uni faqat egasiga yuboring. Eski havola ishlamaydi.|Send it only to the owner. The previous link no longer works.
+admin.copy|Скопировать|Көчүрүү|Nusxalash|Copy
+admin.copied|Скопировано|Көчүрүлдү|Nusxalandi|Copied
+admin.hide|Скрыть|Жашыруу|Yashirish|Hide
+admin.show|Показать|Көрсөтүү|Koʻrsatish|Show
+admin.week|За 7 дней|7 күндө|7 kunda|Last 7 days
+admin.sActive|Активные заведения|Активдүү жайлар|Faol joylar|Active venues
+admin.sListed|Выставлено боксов|Чыгарылган бокстор|Chiqarilgan bokslar|Boxes listed
+admin.sPicked|Выдано|Берилди|Berildi|Collected
+admin.sNoShow|Неявки|Келбегендер|Kelmaganlar|No-shows
+admin.sRevenue|Оборот|Жүгүртүү|Aylanma|Sales
+admin.sFee|Ваша комиссия|Сиздин комиссия|Sizning komissiyangiz|Your commission
+admin.sRating|Средняя оценка|Орточо баа|Oʻrtacha baho|Average rating
+admin.markSent|Отметить переводом|Которулду деп белгилөө|Oʻtkazildi deb belgilash|Mark as sent
+admin.markRefunded|Возврат сделан|Кайтарылды|Qaytarildi|Mark refunded
+admin.noAccess|Откройте админку по вашей ссылке|Админканы өз шилтемеңиз менен ачыңыз|Adminni oʻz havolangiz orqali oching|Open admin with your link
+admin.nothing|Пусто|Бош|Boʻsh|Nothing here
+error.sold_out|Кто-то успел раньше. Этот бокс закончился.|Башка бирөө үлгүрдү. Бул бокс түгөндү.|Boshqa birov ulgurdi. Bu boks tugadi.|Someone got there first. This box is gone.
+error.limit|На один номер можно держать две активные брони.|Бир номерге эки активдүү брон болот.|Bir raqamga ikkita faol bron mumkin.|You can have two active reservations per phone number.
+error.too_many|Слишком много попыток. Попробуйте позже.|Аракет өтө көп. Кийинчерээк кайталаңыз.|Urinishlar juda koʻp. Keyinroq urinib koʻring.|Too many attempts. Try again later.
+error.closed|Окно выдачи уже закончилось.|Алуу убактысы бүттү.|Olish vaqti tugagan.|The pickup window has closed.
+error.too_late|Выдача началась, отменить уже нельзя.|Берүү башталды, жокко чыгарууга болбойт.|Berish boshlandi, bekor qilib boʻlmaydi.|Pickup has started, so it can't be cancelled.
+error.bad_code|Код не найден среди сегодняшних броней.|Код бүгүнкү брондордо табылган жок.|Kod bugungi bronlarda topilmadi.|That code isn't in today's bookings.
+error.bad_input|Проверьте выделенные поля.|Белгиленген талааларды текшериңиз.|Belgilangan maydonlarni tekshiring.|Check the highlighted fields.
+error.bad_phone|Введите номер целиком, например 0555 123 456|Номерди толук жазыңыз, мисалы 0555 123 456|Raqamni toʻliq kiriting, masalan 0555 123 456|Enter the full number, e.g. 0555 123 456
+error.bad_window|Окончание должно быть позже начала и ещё не наступить.|Аягы башталышынан кийин жана келечекте болушу керек.|Tugash vaqti boshlanishidan keyin va kelajakda boʻlishi kerak.|The end must be after the start and still ahead.
+error.no_last|Прошлого бокса ещё нет. Создайте первый.|Мурунку бокс жок. Биринчисин түзүңүз.|Oldingi boks yoʻq. Birinchisini yarating.|There's no previous box yet. Create your first.
+error.expired|Время на оплату вышло. Забронируйте ещё раз.|Төлөө убактысы бүттү. Кайра брондоңуз.|Toʻlov vaqti tugadi. Qayta bron qiling.|The time to pay ran out. Reserve again.
+error.unknown|Не получилось. Проверьте интернет и повторите.|Болбой калды. Интернетти текшерип, кайталаңыз.|Boʻlmadi. Internetni tekshirib, qayta urining.|That didn't work. Check your connection and try again.

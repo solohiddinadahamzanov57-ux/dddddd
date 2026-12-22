@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f2f5ef; --surface: #ffffff; --sunken: #e8ede4; --ink: #14261c; --muted: #596a5f; --line: #dbe3d8;
+  --brand: #14693f; --on-brand: #ffffff; --brand-soft: #d9eedf; --price: #c2410c; --sun: #ffc94d; --on-sun: #14261c;
+  --danger: #b42318; --danger-soft: #fde8e4;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0e1711; --surface: #17231b; --sunken: #1f2e24; --ink: #edf4ee; --muted: #a0b3a6; --line: #2b3b31;
+  --brand: #55cc8b; --on-brand: #06210f; --brand-soft: #1d3a29; --price: #ff9d62; --sun: #ffc94d; --on-sun: #14261c;
+  --danger: #ff9a8d; --danger-soft: #40211d;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-sunken: var(--sunken); --color-ink: var(--ink);
+  --color-muted: var(--muted); --color-line: var(--line); --color-brand: var(--brand); --color-on-brand: var(--on-brand);
+  --color-brand-soft: var(--brand-soft); --color-price: var(--price); --color-sun: var(--sun); --color-on-sun: var(--on-sun);
+  --color-danger: var(--danger); --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-onest), sans-serif;
+  --shadow-float: 0 6px 24px -6px rgb(10 40 22 / 0.28);
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+button, a, label { touch-action: manipulation; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+.safe-b { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+
+@layer components {
+.field { width: 100%; min-height: 3.25rem; border-radius: 0.875rem; border: 1.5px solid var(--line); background: var(--surface); padding: 0 1rem; font-size: 1rem; }
+.field::placeholder { color: var(--muted); }
+.field:focus { outline: none; border-color: var(--brand); }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+}
+
+dialog { max-width: none; max-height: none; }
+dialog::backdrop { background: rgb(6 20 12 / 0.55); }
+dialog[open] { animation: sheet 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes sheet { from { transform: translateY(40px); opacity: 0; } }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+
+.leaflet-container { font: inherit; background: var(--sunken); }
+.leaflet-tile-pane { filter: saturate(0.55); }
+[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.4) brightness(0.9); }
+.leaflet-container .leaflet-control-attribution { font-size: 11px; }
+.pin { display: flex; width: max-content; transform: translate(-50%, -100%); border-radius: 999px; border: 2px solid var(--surface); background: var(--brand); color: var(--on-brand); padding: 5px 11px; font: 700 14px var(--font-onest); box-shadow: 0 3px 10px rgb(0 0 0 / 0.3); white-space: nowrap; }
+.pin.on { background: var(--sun); color: var(--on-sun); }
+.pin.off { background: var(--surface); color: var(--muted); }
+
+/* The pickup ticket: notches punched out where the stub tears off. */
+.ticket { --cut: 16rem; mask: radial-gradient(circle 11px at 0 var(--cut), #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 11px at 100% var(--cut), #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
