@@ -173,8 +173,9 @@ async function transfer() {
   await p.goto(`${BASE}/ru/admin`);
   await p.evaluate(() => { localStorage.setItem("bb:welcomed", "1"); localStorage.setItem("bb:city", "osh"); });
   await p.getByLabel("Скриншот QR из приложения банка").setInputFiles({ name: "qr.gif", mimeType: "image/gif", buffer: png });
+  await p.getByLabel("Номер телефона в MBank").fill("0700 000 999");
   await p.getByLabel("Имя получателя в банке").fill("Тест Т.");
-  await p.getByRole("button", { name: "Мой QR" }).click();
+  await p.getByRole("button", { name: "Перевод мне" }).click();
   await p.getByRole("button", { name: "Сохранить", exact: true }).click();
   await p.getByRole("button", { name: "Сохранено" }).waitFor();
   await shot(p, "50-launch-qr", true);
@@ -186,6 +187,7 @@ async function transfer() {
     await p.getByRole("button", { name: /Оплатить/ }).click();
     await p.getByText("Получатель: Тест Т.").waitFor();
     assert.equal(await p.getByRole("link", { name: "Открыть в приложении банка" }).getAttribute("href"), "https://bank.example/qr/#0002010102");
+    await p.getByText("+996 700 000 999").waitFor();
     if (ok) await shot(p, "51-qr-pay");
     await p.getByLabel("Имя отправителя в банке").fill("Айгерим К.");
     await p.getByRole("button", { name: "Я оплатил(а)" }).click();

@@ -376,7 +376,7 @@ error.too_far|Слишком далеко: возим до 15 км от заве
 error.quote_expired|Цена доставки устарела. Узнайте её ещё раз.|Жеткирүү баасы эскирди. Кайра билиңиз.|Yetkazish narxi eskirdi. Qaytadan biling.|The delivery price has expired. Get it again.
 error.changed|Сумма изменилась. Проверьте её ещё раз.|Сумма өзгөрдү. Кайра текшериңиз.|Summa oʻzgardi. Qayta tekshiring.|The amount has changed. Check it again.
 order.dIncl|Из них доставка: {sum}|Анын ичинде жеткирүү: {sum}|Shundan yetkazish: {sum}|Including delivery: {sum}
-pay.qrHint|Переводом по QR из приложения банка|Банктын колдонмосунан QR аркылуу которуу|Bank ilovasidan QR orqali oʻtkazma|QR transfer from your bank app
+pay.qrHint|Переводом из приложения банка|Банктын колдонмосунан которуу|Bank ilovasidan oʻtkazma|Transfer from your bank app
 pay.qrTo|Получатель: {name}|Алуучу: {name}|Oluvchi: {name}|Recipient: {name}
 pay.qrAlt|QR-код для оплаты|Төлөө үчүн QR код|Toʻlov uchun QR kod|Payment QR code
 pay.qrOpen|Открыть в приложении банка|Банктын колдонмосунда ачуу|Bank ilovasida ochish|Open in your bank app
@@ -404,9 +404,9 @@ admin.checkOk|Деньги пришли|Акча келди|Pul keldi|Money arri
 admin.checkNo|Перевода нет|Котормо жок|Oʻtkazma yoʻq|No transfer
 admin.telegram|Получать переводы в Telegram|Котормолорду Telegram аркылуу алуу|Oʻtkazmalarni Telegramda olish|Get transfer alerts in Telegram
 admin.sOwed|Вы должны заведениям|Жайларга карызыңыз|Joylarga qarzingiz|You owe venues
-admin.p_qr|Мой QR|Менин QR|Mening QR|My QR
-admin.qr|Ваш QR для оплаты|Төлөө үчүн сиздин QR|Toʻlov uchun QR kodingiz|Your payment QR
-admin.qrText|Его увидят все покупатели. Деньги приходят на ваш счёт, а вы подтверждаете каждый перевод здесь.|Аны бардык кардарлар көрөт. Акча сиздин эсепке түшөт, ар бир котормону ушул жерде ырастайсыз.|Uni barcha xaridorlar koʻradi. Pul hisobingizga tushadi, har bir oʻtkazmani shu yerda tasdiqlaysiz.|Every buyer will see it. Money goes to your account and you confirm each transfer here.
+admin.p_qr|Перевод мне|Мага которуу|Menga oʻtkazma|Transfer to me
+admin.qr|Куда переводят покупатели|Кардарлар кайда которот|Xaridorlar qayerga oʻtkazadi|Where buyers send money
+admin.qrText|Укажите QR, номер телефона или и то и другое: их увидят все покупатели. Деньги приходят на ваш счёт, а вы подтверждаете каждый перевод здесь.|QR, телефон номерин же экөөнү тең көрсөтүңүз: аларды бардык кардарлар көрөт. Акча сиздин эсепке түшөт, ар бир котормону ушул жерде ырастайсыз.|QR, telefon raqami yoki ikkalasini kiriting: ularni barcha xaridorlar koʻradi. Pul hisobingizga tushadi, har bir oʻtkazmani shu yerda tasdiqlaysiz.|Add a QR, a phone number or both: every buyer will see them. Money goes to your account and you confirm each transfer here.
 admin.qrFile|Скриншот QR из приложения банка|Банк колдонмосунан QR скриншоту|Bank ilovasidan QR skrinshoti|Screenshot of the QR from your bank app
 admin.qrName|Имя получателя в банке|Банктагы алуучунун аты|Bankdagi oluvchi ismi|Recipient name in the bank
 admin.qrNameHint|Покупатель сверит его перед переводом|Кардар которуудан мурун текшерет|Xaridor oʻtkazishdan oldin solishtiradi|The buyer checks it before sending
@@ -421,3 +421,7 @@ install.app1|Откройте меню этого окна: три точки в
 install.app2|Выберите «Открыть в браузере» и установите приложение оттуда|«Браузерде ачуу» дегенди тандап, колдонмону ошол жерден орнотуңуз|«Brauzerda ochish» ni tanlab, ilovani oʻsha yerdan oʻrnating|Choose “Open in browser” and install the app from there
 install.menu1|Откройте меню браузера: обычно это три точки в углу|Браузердин менюсун ачыңыз: көбүнчө бурчтагы үч чекит|Brauzer menyusini oching: odatda burchakdagi uch nuqta|Open the browser menu: usually three dots in the corner
 install.menu2|Выберите «Установить приложение» или «Добавить на главный экран»|«Колдонмону орнотуу» же «Башкы экранга кошуу» дегенди тандаңыз|«Ilovani oʻrnatish» yoki «Asosiy ekranga qoʻshish» ni tanlang|Choose “Install app” or “Add to Home screen”
+pay.phoneTo|Перевод в MBank по номеру|MBank’ка номер боюнча которуу|MBank’ga raqam orqali oʻtkazma|MBank transfer to this number
+pay.phoneCopy|Скопировать номер|Номерди көчүрүү|Raqamni nusxalash|Copy number
+pay.phoneSteps|Переведите ровно {sum} по этому номеру и сверьте имя получателя. Потом вернитесь сюда и сообщите об оплате.|Бул номерге так {sum} которуп, алуучунун атын текшериңиз. Анан бул жерге кайтып, төлөм жөнүндө билдириңиз.|Shu raqamga aynan {sum} oʻtkazing va oluvchi ismini tekshiring. Keyin shu yerga qaytib, toʻlov haqida xabar bering.|Transfer exactly {sum} to this number and check the recipient’s name. Then come back here and tell us you’ve paid.
+admin.payPhone|Номер телефона в MBank|MBank’тагы телефон номери|MBank’dagi telefon raqami|Phone number in MBank

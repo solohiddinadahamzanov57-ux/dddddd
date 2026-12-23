@@ -1,5 +1,5 @@
 "use client";
-import { Clock, Download, Smartphone } from "lucide-react";
+import { Check, Clock, Copy, Download, Smartphone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import useSWR, { useSWRConfig } from "swr";
@@ -50,12 +50,14 @@ export async function readQr(file: Blob): Promise<string | null> {
   return null;
 }
 
-/** Transfer to our QR code. The buyer says it is sent, a person checks the account. */
+/** Transfer to our QR code or phone number. The buyer says it is sent, a person checks the account. */
 export function QrPay({ order, config }: { order: Order; config: ShopConfig }) {
   const t = useTranslations();
   const som = useSom();
   const text = config.qr?.text ?? "";
   const png = useMemo(() => (text ? qrPng(text) : ""), [text]);
+  const phone = config.qr?.phone ?? "";
+  const [copied, setCopied] = useState(false);
   const sum = som(order.amount + (order.delivery?.fee ?? 0));
   if (order.claim === "checking") {
     return (
@@ -74,12 +76,17 @@ export function QrPay({ order, config }: { order: Order; config: ShopConfig }) {
         <p className="mt-1 text-[15px] text-muted">{t("pay.qrTo", { name: config.qr?.name ?? "" })}</p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {png && <img src={png} alt={t("pay.qrAlt")} className="mx-auto mt-4 w-52 rounded-xl" />}
-        <div className="mt-4 grid gap-2">
+        {phone && <div className="mt-4 rounded-2xl bg-sunken p-4">
+          <p className="text-[15px] text-muted">{t("pay.phoneTo")}</p>
+          <p className="my-1 text-xl font-bold">{phone.replace(/^\+996(\d{3})(\d{3})(\d{3})$/, "+996 $1 $2 $3")}</p>
+          <button type="button" onClick={() => navigator.clipboard.writeText(phone).then(() => setCopied(true))} className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand">{copied ? <Check className="size-5" /> : <Copy className="size-5" />}{t(copied ? "admin.copied" : "pay.phoneCopy")}</button>
+        </div>}
+        <div className="mt-4 grid gap-2 empty:hidden">
           {/^https:\/\//.test(text) && <a href={text} target="_blank" rel="noopener" className={btn("primary")}><Smartphone className="size-5" />{t("pay.qrOpen")}</a>}
           {png && <a href={png} download="berekebox-qr.png" className={btn("soft")}><Download className="size-5" />{t("pay.qrSave")}</a>}
         </div>
       </div>
-      <p className="text-[15px] text-pretty text-muted">{t("pay.qrSteps", { sum })}</p>
+      <p className="text-[15px] text-pretty text-muted">{t(text ? "pay.qrSteps" : "pay.phoneSteps", { sum })}</p>
       {order.payBy && <p className="text-center font-medium">{t("pay.hold", { time: hhmm(order.payBy) })}</p>}
       <Claim order={order} />
     </div>

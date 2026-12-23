@@ -81,8 +81,8 @@ export type PaymentMode = "at_pickup" | "test" | "online" | "qr";
 
 export type DeliveryMode = "off" | "test" | "on";
 export type ShopConfig = { payment: PaymentMode; delivery: DeliveryMode; /** Phone, "" when unset. */ support: string; /** Legal name of the seller of the service. */ operator: string; qr: PayQr | null };
-/** What our payment QR says, and whose name the bank shows. */
-export type PayQr = { text: string; name: string };
+/** What our payment QR says ("" without one), whose name the bank shows, and a phone for transfers ("" without one). */
+export type PayQr = { text: string; name: string; phone: string };
 /** Which services have their keys on the app server. */
 export type ServerStatus = { server: boolean; finik: "beta" | "prod" | null; yandex: boolean };
 

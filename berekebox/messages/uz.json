@@ -152,7 +152,7 @@
     "goPay": "{sum} toʻlash",
     "finikText": "Toʻlov Finik himoyalangan sahifasida bankingiz ilovasi orqali oʻtadi.",
     "waiting": "Toʻladingizmi? Tasdiq bir necha soniyada keladi, sahifa oʻzi yangilanadi.",
-    "qrHint": "Bank ilovasidan QR orqali oʻtkazma",
+    "qrHint": "Bank ilovasidan oʻtkazma",
     "qrTo": "Oluvchi: {name}",
     "qrAlt": "Toʻlov uchun QR kod",
     "qrOpen": "Bank ilovasida ochish",
@@ -167,7 +167,10 @@
     "rejectedText": "Bron bekor qilindi. Pul yechilgan boʻlsa, bank cheki bilan bizga yozing.",
     "lateChecking": "Oʻtkazmani tekshiryapmiz. Pul kelgan boʻlsa, qaytaramiz.",
     "late": "Toʻlab qoʻydingizmi?",
-    "lateText": "Bron vaqti tugadi. Pul oʻtkazgan boʻlsangiz, xabar bering, qaytaramiz."
+    "lateText": "Bron vaqti tugadi. Pul oʻtkazgan boʻlsangiz, xabar bering, qaytaramiz.",
+    "phoneTo": "MBank’ga raqam orqali oʻtkazma",
+    "phoneCopy": "Raqamni nusxalash",
+    "phoneSteps": "Shu raqamga aynan {sum} oʻtkazing va oluvchi ismini tekshiring. Keyin shu yerga qaytib, toʻlov haqida xabar bering."
   },
   "order": {
     "title": "Bokslarim",
@@ -413,13 +416,14 @@
     "checkNo": "Oʻtkazma yoʻq",
     "telegram": "Oʻtkazmalarni Telegramda olish",
     "sOwed": "Joylarga qarzingiz",
-    "p_qr": "Mening QR",
-    "qr": "Toʻlov uchun QR kodingiz",
-    "qrText": "Uni barcha xaridorlar koʻradi. Pul hisobingizga tushadi, har bir oʻtkazmani shu yerda tasdiqlaysiz.",
+    "p_qr": "Menga oʻtkazma",
+    "qr": "Xaridorlar qayerga oʻtkazadi",
+    "qrText": "QR, telefon raqami yoki ikkalasini kiriting: ularni barcha xaridorlar koʻradi. Pul hisobingizga tushadi, har bir oʻtkazmani shu yerda tasdiqlaysiz.",
     "qrFile": "Bank ilovasidan QR skrinshoti",
     "qrName": "Bankdagi oluvchi ismi",
     "qrNameHint": "Xaridor oʻtkazishdan oldin solishtiradi",
-    "qrBad": "Rasmdagi QR oʻqilmadi. Skrinshotni kod chetlaridan kesing."
+    "qrBad": "Rasmdagi QR oʻqilmadi. Skrinshotni kod chetlaridan kesing.",
+    "payPhone": "MBank’dagi telefon raqami"
   },
   "error": {
     "sold_out": "Boshqa birov ulgurdi. Bu boks tugadi.",

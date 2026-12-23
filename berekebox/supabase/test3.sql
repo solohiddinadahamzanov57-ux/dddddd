@@ -1,4 +1,4 @@
--- Transfers to the platform's QR code and venue balances. Runs after test2.sql on the same scratch database.
+-- Transfers to the platform's QR code and venue balances. Runs after 0006 and test2.sql on the same scratch database.
 delete from public.orders;
 delete from public.payouts;
 update public.venues set promo_until = null;
@@ -6,6 +6,10 @@ select public.admin_venue_link('adm', :'v1') as p1 \gset
 set role anon;
 select pg_temp.fails($q$select public.admin_pay_qr('nope','https://bank/qr','Я')$q$, 'forbidden');
 select pg_temp.fails($q$select public.admin_config('adm','qr','off','','','https://a.b')$q$, 'bad_input'); -- no QR yet
+select pg_temp.fails($q$select public.admin_pay_qr('adm','','Я','')$q$, 'bad_input');
+select pg_temp.fails($q$select public.admin_pay_qr('adm','','Азиз','0555')$q$, 'bad_input');
+select public.admin_pay_qr('adm', '', 'Азиз А.', '+996700000999');
+select pg_temp.ok(public.shop_config()->'qr' = '{"text":"","name":"Азиз А.","phone":"+996700000999"}', 'phone without a QR');
 select public.admin_pay_qr('adm', 'https://bank.example/qr/#000201', 'Азиз А.');
 select public.admin_config('adm', 'qr', 'off', '', '', 'https://a.b');
 select pg_temp.ok(public.shop_config()->'qr'->>'name' = 'Азиз А.', 'buyers see the QR');

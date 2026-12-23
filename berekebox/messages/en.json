@@ -152,7 +152,7 @@
     "goPay": "Pay {sum}",
     "finikText": "You pay on Finik’s secure page with your bank’s app.",
     "waiting": "Already paid? Confirmation takes a few seconds and this page updates by itself.",
-    "qrHint": "QR transfer from your bank app",
+    "qrHint": "Transfer from your bank app",
     "qrTo": "Recipient: {name}",
     "qrAlt": "Payment QR code",
     "qrOpen": "Open in your bank app",
@@ -167,7 +167,10 @@
     "rejectedText": "The booking was cancelled. If money left your account, message us with the bank receipt.",
     "lateChecking": "Checking your transfer. If the money arrived, we’ll return it.",
     "late": "Already paid?",
-    "lateText": "The hold ran out. If you sent the money, tell us and we’ll return it."
+    "lateText": "The hold ran out. If you sent the money, tell us and we’ll return it.",
+    "phoneTo": "MBank transfer to this number",
+    "phoneCopy": "Copy number",
+    "phoneSteps": "Transfer exactly {sum} to this number and check the recipient’s name. Then come back here and tell us you’ve paid."
   },
   "order": {
     "title": "My boxes",
@@ -413,13 +416,14 @@
     "checkNo": "No transfer",
     "telegram": "Get transfer alerts in Telegram",
     "sOwed": "You owe venues",
-    "p_qr": "My QR",
-    "qr": "Your payment QR",
-    "qrText": "Every buyer will see it. Money goes to your account and you confirm each transfer here.",
+    "p_qr": "Transfer to me",
+    "qr": "Where buyers send money",
+    "qrText": "Add a QR, a phone number or both: every buyer will see them. Money goes to your account and you confirm each transfer here.",
     "qrFile": "Screenshot of the QR from your bank app",
     "qrName": "Recipient name in the bank",
     "qrNameHint": "The buyer checks it before sending",
-    "qrBad": "Can’t read a QR in this picture. Crop the screenshot around the code."
+    "qrBad": "Can’t read a QR in this picture. Crop the screenshot around the code.",
+    "payPhone": "Phone number in MBank"
   },
   "error": {
     "sold_out": "Someone got there first. This box is gone.",

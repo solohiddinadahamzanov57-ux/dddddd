@@ -22,7 +22,9 @@ export function Launch({ s, token, onDone }: { s: AdminState; token: string; onD
   const [ask, setAsk] = useState(false);
   const edit = (p: Partial<ShopConfig>) => { set({ ...c, ...p }); setSaved(false); };
   const canOnline = !!ready?.server && (s.live ? ready.finik === "prod" : !!ready.finik);
-  const canQr = !!c.qr?.text && c.qr.name.trim().length > 1;
+  const qr = c.qr ?? { text: "", name: "", phone: "" };
+  const payPhone = qr.phone ? normalizePhone(qr.phone) : "";
+  const canQr = !!(qr.text || payPhone) && payPhone !== null && qr.name.trim().length > 1;
   const startWith = s.config.payment === "qr" ? "qr" : s.config.payment === "online" && ready?.finik === "prod" ? "online" : "at_pickup";
   const phone = c.support ? normalizePhone(c.support) : "";
 
@@ -55,10 +57,10 @@ export function Launch({ s, token, onDone }: { s: AdminState; token: string; onD
       </ul>
       <form className="mt-6 space-y-5" noValidate onSubmit={async (e) => {
         e.preventDefault();
-        if (phone === null) return setError(t("error.bad_phone"));
+        if (phone === null || payPhone === null) return setError(t("error.bad_phone"));
         if (await run("save", async () => {
-          const q = c.qr && canQr ? { text: c.qr.text, name: c.qr.name.trim() } : null;
-          if (q && (q.text !== s.config.qr?.text || q.name !== s.config.qr.name)) await api.savePayQr(token, q);
+          const q = canQr ? { text: qr.text, name: qr.name.trim(), phone: payPhone! } : null;
+          if (q && (q.text !== s.config.qr?.text || q.name !== s.config.qr.name || q.phone !== s.config.qr.phone)) await api.savePayQr(token, q);
           await api.saveConfig(token, { ...c, support: phone });
         })) setSaved(true);
       }}>
@@ -77,10 +79,11 @@ export function Launch({ s, token, onDone }: { s: AdminState; token: string; onD
             if (!file) return;
             setError("");
             const text = await readQr(file);
-            if (text) edit({ qr: { text, name: c.qr?.name ?? "" } });
+            if (text) edit({ qr: { ...qr, text } });
             else setError(t("admin.qrBad"));
           }} /></Field>
-          {c.qr?.text && <Field label={t("admin.qrName")} hint={t("admin.qrNameHint")}><input className="field" maxLength={80} value={c.qr.name} onChange={(e) => edit({ qr: { text: c.qr!.text, name: e.target.value } })} /></Field>}
+          <Field label={t("admin.payPhone")}><input className="field" type="tel" maxLength={24} placeholder="0555 123 456" value={qr.phone} onChange={(e) => edit({ qr: { ...qr, phone: e.target.value } })} /></Field>
+          <Field label={t("admin.qrName")} hint={t("admin.qrNameHint")}><input className="field" maxLength={80} value={qr.name} onChange={(e) => edit({ qr: { ...qr, name: e.target.value } })} /></Field>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t("admin.support")}><input className="field" type="tel" maxLength={24} placeholder="0555 123 456" value={c.support} onChange={(e) => edit({ support: e.target.value })} /></Field>
